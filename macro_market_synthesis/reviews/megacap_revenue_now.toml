@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/megacap_revenue_now"
+target_hash = "sha256:616bd72aa46593d49a52328ffd5e8b1f6517829ea67721c9592d303f547cb978"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:14Z"

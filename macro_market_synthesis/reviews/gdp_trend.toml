@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/gdp_trend"
+target_hash = "sha256:5b3a7ed43b44f0c9648284df48b7a80d2684a8fdc13aaed3ccf2ca52733a5bfe"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:27Z"

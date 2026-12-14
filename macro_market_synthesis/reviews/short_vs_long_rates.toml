@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/short_vs_long_rates"
+target_hash = "sha256:b71010b7c43a8fedae3ca75a1e473432de2cf2afbde4bd91e8b2555f879d49f1"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:22Z"

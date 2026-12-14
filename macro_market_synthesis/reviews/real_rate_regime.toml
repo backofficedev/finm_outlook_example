@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/real_rate_regime"
+target_hash = "sha256:7cb3cb1d22ba055e6a39cda18def15ba9ef00d485bad54cf0daf297cb35f77e7"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:22Z"

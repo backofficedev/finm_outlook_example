@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/policy_transmission_check"
+target_hash = "sha256:30ce1f83599c03683a10ba2cc2632e808ac40be51d3fa6d728fcc37f41d16932"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:21Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/term_structure_summary"
+target_hash = "sha256:df6a600b1f0ab0e14e4445769fe726b846c0c51df28212abf030ef2118856665"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:23Z"

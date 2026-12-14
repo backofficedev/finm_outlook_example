@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/pce_growth"
+target_hash = "sha256:3b8399db5884f3207c46c9848acd643ac743e7d8650fa036a096c049b0521657"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:29Z"

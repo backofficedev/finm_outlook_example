@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/hyperscaler_capex_now"
+target_hash = "sha256:92083ddef80f27fb8dd7ccdc34ae26fbf15271f0b133d2b17b6e6b2a3d2d369c"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:13Z"

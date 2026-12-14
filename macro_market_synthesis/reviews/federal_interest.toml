@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/federal_interest"
+target_hash = "sha256:fd22f87f594fd6e6e4a5947d49a0b918a25c6f6e2abe482191287d3d9e00cbbd"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:26Z"

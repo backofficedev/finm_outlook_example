@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/small_bank_cre_rate"
+target_hash = "sha256:718092fa26db579de578ac3b9db809edc5324d732ea1e98e3934794dce44720b"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:19Z"

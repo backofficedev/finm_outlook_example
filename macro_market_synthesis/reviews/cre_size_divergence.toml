@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/cre_size_divergence"
+target_hash = "sha256:01df7a772611d7512b87c171c83c4a3697ac61763f014d5d8f0b445287732d69"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:17Z"

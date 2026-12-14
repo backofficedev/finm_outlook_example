@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/consumer_income_gap"
+target_hash = "sha256:5d175442501a0d2b0d6ad4b284d7a146651558d1d041a9c1159913205216e7d3"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:24Z"

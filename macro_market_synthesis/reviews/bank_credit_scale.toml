@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/bank_credit_scale"
+target_hash = "sha256:261ef944b66bc457077d4ccd046f10a423ae76d120c0ba6fd284cf5d7e1b7d53"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:16Z"

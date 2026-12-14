@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/labor_cooling_balance"
+target_hash = "sha256:610512c015099e6e9d18c1761da927bee0f52020c377b59a404a1c7abc25ad66"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:29Z"

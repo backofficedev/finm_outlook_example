@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/deposit_recovery"
+target_hash = "sha256:b2e2bb038338bbfef974e6be0b4117d38f91c9864448dee68f874a08148ab432"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:17Z"

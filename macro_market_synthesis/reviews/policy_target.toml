@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/policy_target"
+target_hash = "sha256:441ac5884256a9822bfce1e2e008729b39989f2b81819574e454b96231111895"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:21Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/ai_profit_capture"
+target_hash = "sha256:0d8ab480fd88c2c467b2c29d2d8cea9d72b137283d6dd3ecffb3e0ef2b1ca025"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:11Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/plumbing_resilience"
+target_hash = "sha256:b5f6f2f191c4ef98eecadd813cec40d8e8479f5a145c937e61aeb71cc4b6a392"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:18Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/real_wages"
+target_hash = "sha256:a46c027df5badffa73f7b43e030a4225fd8b20c20da7460cec7d3481af89dcc5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:30Z"

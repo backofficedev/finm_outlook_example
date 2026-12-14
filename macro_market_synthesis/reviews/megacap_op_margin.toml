@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/megacap_op_margin"
+target_hash = "sha256:3fd862770e183dfc847dc0ce58bae7444b825734ce308a97fedac7f24a776ad9"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:14Z"

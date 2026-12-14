@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/gdp_swings"
+target_hash = "sha256:b527a21949e20d6f04124783d559554fe712c766191f9fb3f4c077e3f52d63a3"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:27Z"

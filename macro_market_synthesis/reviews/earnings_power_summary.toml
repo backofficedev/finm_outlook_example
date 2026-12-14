@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/earnings_power_summary"
+target_hash = "sha256:f3384ba400659108ca58bde9572d6e38c1593f1a38e62def9d99201ff45c293f"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:12Z"

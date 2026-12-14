@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/reserves_floor"
+target_hash = "sha256:b5ff3460270614a355595e93037273528baeb949d7926131cc272d09d573ab9f"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:19Z"

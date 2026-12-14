@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/dpi_growth"
+target_hash = "sha256:e36ffa0e024854f53771cda0cffc9ced26717adf64ad8b1da9d884271ac7d20b"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:25Z"

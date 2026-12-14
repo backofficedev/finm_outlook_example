@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/synth_banking_cre_stress"
+target_hash = "sha256:9f279766c864c9e16f14b4028122bbf9c089a22735184682a833307ec75321b4"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:02Z"

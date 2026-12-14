@@ -1,0 +1,13 @@
+domain,metric,label,value,unit
+real_economy,gdp_trend_10y,10Y Avg Real GDP (%),2.8,pct
+real_economy,cpi_headline,Headline CPI YoY (%),3.7,pct
+real_economy,unemp_now,Unemployment Rate (%),4.0,pct
+real_economy,fed_interest_pct_gdp,Federal Interest / GDP (%),4.0,pct
+edgar_fundamentals,margin_gap_pp,Mega-Cap Margin Lead (pp),24.2,pp
+edgar_fundamentals,hyperscaler_capex_b,Hyperscaler CapEx ($B),357.5,USD:B
+rates_and_curve,target_mid,FOMC Target Midpoint (%),4.12,pct
+rates_and_curve,tips_10y,10Y TIPS Real Yield (%),2.79,pct
+rates_and_curve,slope_10y2y_bps,10Y-2Y Slope (bps),25.2,bps
+financial_system,mmf_t,Money Market Funds ($T),8.47,USD:T
+financial_system,deposits_t,Bank Deposits ($T),19.93,USD:T
+financial_system,large_bank_cre,Large-Bank CRE Delinq (%),1.6,pct

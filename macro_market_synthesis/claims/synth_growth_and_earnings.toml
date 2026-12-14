@@ -1,0 +1,3 @@
+margin_gap_pp = { value = 24.2, unit = "pp" }
+mega_ni_now = { value = 604.2, unit = "USD:B" }
+unemp_now = { value = 4.0, unit = "pct" }

@@ -1,0 +1,3 @@
+mmf_now = { value = 8.47, unit = "USD:T" }
+reserves_now = { value = 3.04, unit = "USD:T" }
+slope_now = { value = 25.2, unit = "bps" }

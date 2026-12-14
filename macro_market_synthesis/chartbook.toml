@@ -1,0 +1,89 @@
+[project]
+requires_chartbook = ">=0.7.0.dev0"
+name = "Macro & Market Synthesis"
+description = "Tier 2 (mode = results) — Cross-domain analytical synthesis linking FRED Real Economy, SEC EDGAR Fundamentals, Fed/NY Fed Rates, and OFR Financial System."
+contributors = ["Jeremiah Bejarano", "FINM 32900"]
+copyright = "2026"
+os_compatibility = ["Windows", "Linux", "MacOS"]
+
+[scripts]
+build = "python src/build_synthesis.py"
+
+[dependencies]
+real_economy = { path = "../real_economy", mode = "results" }
+edgar_fundamentals = { path = "../edgar_fundamentals", mode = "results" }
+rates_and_curve = { path = "../rates_and_curve", mode = "results" }
+financial_system = { path = "../financial_system", mode = "results" }
+
+[tables.cross_domain_dashboard]
+name = "Cross-Domain Public-Data Dashboard"
+description = "Unified scorecard across FRED, SEC EDGAR, Federal Reserve GSW/NY Fed, and OFR."
+path = "./_output/cross_domain_dashboard.tex"
+data_path = "./tables/cross_domain_dashboard.csv"
+key_cols = ["domain", "metric"]
+depends_on = [
+    "real_economy:table/real_economy_indicators",
+    "edgar_fundamentals:table/edgar_company_scorecard",
+    "rates_and_curve:table/rates_curve_indicators",
+    "financial_system:table/financial_system_indicators",
+]
+tags = ["Synthesis", "Dashboard"]
+
+[charts.cross_domain_scorecard]
+name = "Cross-Domain 2026 Scorecard"
+description = "Headline macro, corporate 10-K, yield-curve, and banking indicators from public sources."
+path = "./_output/cross_domain_scorecard.html"
+preview_path = "./_output/cross_domain_scorecard.png"
+depends_on = ["table/cross_domain_dashboard"]
+units = "Mixed (%, pp, bps, $B/$T)"
+frequency = "Snapshot"
+tags = ["Synthesis", "Scorecard"]
+
+[claims.synth_macro_inflation_regime]
+name = "Trend growth meets sticky headline inflation and a consumer-income gap"
+body = "Real GDP swung [8.1 pp](#gdp_spread_pp) around its [2.8%](#gdp_trend) trend while headline CPI exceeded core by [0.8 pp](#wedge_pp) and PCE outpaced DPI by [0.9 pp](#gap_pp)."
+depends_on = ["real_economy:claim/gdp_dispersion", "real_economy:claim/inflation_wedge", "real_economy:claim/consumer_income_gap"]
+data_path = "./claims/synth_macro_inflation_regime.toml"
+tags = ["Synthesis", "Macro"]
+
+[claims.synth_capex_vs_real_rates]
+name = "AI CapEx surge scales despite positive 10Y TIPS real yields"
+body = "Hyperscaler CapEx scaled [5.15](#hc_mult)x to [$357.5B](#hc_capex_now) even as 10Y TIPS real yields held at [2.79%](#tips_10y)."
+depends_on = ["edgar_fundamentals:claim/hyperscaler_capex_surge", "rates_and_curve:claim/real_rate_regime"]
+data_path = "./claims/synth_capex_vs_real_rates.toml"
+tags = ["Synthesis", "Equities", "Rates"]
+
+[claims.synth_curve_and_funding]
+name = "Positive 10Y-2Y curve coexists with ample reserves and $T MMFs"
+body = "A [+25.2 bps](#slope_now) Treasury curve coexists with [$3.04T](#reserves_now) in bank reserves and [$8.47T](#mmf_now) in money market funds."
+depends_on = ["rates_and_curve:claim/curve_normalization_summary", "financial_system:claim/liquidity_migration_summary"]
+data_path = "./claims/synth_curve_and_funding.toml"
+tags = ["Synthesis", "Rates", "Plumbing"]
+
+[claims.synth_banking_cre_stress]
+name = "Large-bank CRE delinquencies test deposits and bank credit"
+body = "Ample [$19.93T](#deposits_now) deposits cushion [1.6%](#large_bank_cre) large-bank CRE delinquencies ([+0.29 pp](#cre_gap) vs. small banks)."
+depends_on = ["financial_system:claim/banking_stability_link", "financial_system:claim/cre_size_divergence"]
+data_path = "./claims/synth_banking_cre_stress.toml"
+tags = ["Synthesis", "Financial System"]
+
+[claims.synth_growth_and_earnings]
+name = "Mega-cap margin lead fuels profits alongside a cooling labor market"
+body = "Mega-cap margins beat bellwethers by [24.2 pp](#margin_gap_pp) with [$604.2B](#mega_ni_now) net income alongside [4.0%](#unemp_now) unemployment."
+depends_on = ["edgar_fundamentals:claim/margin_concentration_gap", "edgar_fundamentals:claim/earnings_power_summary", "real_economy:claim/labor_cooling_balance"]
+data_path = "./claims/synth_growth_and_earnings.toml"
+tags = ["Synthesis", "Equities", "Macro"]
+
+[claims.synth_fiscal_and_term_rates]
+name = "Rising federal debt service intersects higher long-end Treasury yields"
+body = "Federal interest at [4.0%](#int_gdp_now) of GDP intersects [5.43%](#gsw_30y) 30-year Treasury yields and [2.1%](#be_now) 10Y breakevens."
+depends_on = ["real_economy:claim/fiscal_housing_pressure", "rates_and_curve:claim/term_structure_summary"]
+data_path = "./claims/synth_fiscal_and_term_rates.toml"
+tags = ["Synthesis", "Fiscal", "Rates"]
+
+[[policy.reviews]]
+kinds = ["claim"]
+scope = "definition"
+min_count = 1
+match = { reviewer_type = "human" }
+label = "A person approved how the claim is defined"

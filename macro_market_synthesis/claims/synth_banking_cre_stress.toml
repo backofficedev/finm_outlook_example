@@ -1,0 +1,3 @@
+cre_gap = { value = 0.29, unit = "pp" }
+deposits_now = { value = 19.93, unit = "USD:T" }
+large_bank_cre = { value = 1.6, unit = "pct" }

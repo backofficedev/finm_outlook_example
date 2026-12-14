@@ -1,0 +1,4 @@
+gap_pp = { value = 0.9, unit = "pp" }
+gdp_spread_pp = { value = 8.1, unit = "pp" }
+gdp_trend = { value = 2.8, unit = "pct" }
+wedge_pp = { value = 0.8, unit = "pp" }

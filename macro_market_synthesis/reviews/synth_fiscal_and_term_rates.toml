@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/synth_fiscal_and_term_rates"
+target_hash = "sha256:97a073df20cd9d6191e081e76ee515b3766f72fa2a8082c87a29c81387089599"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:03Z"

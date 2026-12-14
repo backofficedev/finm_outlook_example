@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/synth_growth_and_earnings"
+target_hash = "sha256:bc982d9fc057f5f3f721c63ff3d8b294deca868323d1350d22ca0a9334d3c808"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:41:03Z"

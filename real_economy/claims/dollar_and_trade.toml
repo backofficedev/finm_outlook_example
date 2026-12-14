@@ -1,2 +1,2 @@
 dollar_now = { value = 124.7, unit = "index" }
-trade_bal = { value = -120.3, unit = "USD:B" }
+trade_bal = { value = 120.3, unit = "USD:B" }

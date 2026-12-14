@@ -117,7 +117,7 @@ tags = ["Equities", "EDGAR"]
 
 [claims.hyperscaler_capex_surge]
 name = "Hyperscaler CapEx scaled 5.15x since FY2019"
-body = "AI and cloud infrastructure spending scaled [5.15x](#hc_mult) to [$357.5B](#hc_capex_now) by FY2025."
+body = "AI and cloud infrastructure spending scaled [5.15](#hc_mult)x to [$357.5B](#hc_capex_now) by FY2025."
 depends_on = ["claim/hyperscaler_capex_now"]
 data_path = "./claims/hyperscaler_capex_surge.toml"
 tags = ["Equities", "EDGAR"]

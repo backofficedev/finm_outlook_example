@@ -1,2 +1,2 @@
-houst_now = { value = 1.31, unit = "M" }
+houst_now = { value = 1.31, unit = "millions" }
 int_gdp_now = { value = 4.0, unit = "pct" }

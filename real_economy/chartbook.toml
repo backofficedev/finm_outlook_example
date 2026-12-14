@@ -198,14 +198,14 @@ tags = ["Real Economy"]
 
 [claims.jolts_flows]
 name = "Monthly hires (5.4M) outpace quits (3.3M) and layoffs (1.6M)"
-body = "JOLTS shows [5.4M](#hires_now) hires, [3.3M](#quits_now) quits, and [1.6M](#layoffs_now) layoffs per month."
+body = "JOLTS shows [5.4](#hires_now)M hires, [3.3](#quits_now)M quits, and [1.6](#layoffs_now)M layoffs per month."
 depends_on = ["dataframe/fred_real_economy"]
 data_path = "./claims/jolts_flows.toml"
 tags = ["Real Economy"]
 
 [claims.labor_cooling_balance]
 name = "Hires-to-quits ratio of 1.64x alongside 4.0% joblessness"
-body = "A [1.64x](#hq_ratio) hires-to-quits ratio pairs with [4.0%](#unemp_now) unemployment."
+body = "A [1.64](#hq_ratio)x hires-to-quits ratio pairs with [4.0%](#unemp_now) unemployment."
 depends_on = ["claim/unemp_level", "claim/jolts_flows"]
 data_path = "./claims/labor_cooling_balance.toml"
 tags = ["Real Economy"]
@@ -219,14 +219,14 @@ tags = ["Real Economy"]
 
 [claims.dollar_and_trade]
 name = "Broad dollar at 124.7 with a $120.3B monthly trade deficit"
-body = "The nominal broad dollar stands at [124.7](#dollar_now) alongside a [$120.3B](#trade_bal) monthly trade balance (-120.3B)."
+body = "The nominal broad dollar stands at [124.7](#dollar_now) alongside a [$120.3B](#trade_bal) monthly trade deficit."
 depends_on = ["dataframe/fred_real_economy"]
 data_path = "./claims/dollar_and_trade.toml"
 tags = ["Real Economy"]
 
 [claims.housing_activity]
 name = "Housing starts at 1.31M SAAR vs. 1.3M permits"
-body = "Census housing starts run at [1.31M](#houst_now) SAAR against [1.3M](#permit_now) building permits."
+body = "Census housing starts run at [1.31](#houst_now)M SAAR against [1.3](#permit_now)M building permits."
 depends_on = ["dataframe/fred_real_economy"]
 data_path = "./claims/housing_activity.toml"
 tags = ["Real Economy"]
@@ -240,7 +240,7 @@ tags = ["Real Economy"]
 
 [claims.fiscal_housing_pressure]
 name = "4.0% federal interest/GDP coincides with 1.31M housing starts"
-body = "Higher debt service ([4.0%](#int_gdp_now) of GDP) coincides with [1.31M](#houst_now) housing starts."
+body = "Higher debt service ([4.0%](#int_gdp_now) of GDP) coincides with [1.31](#houst_now)M housing starts."
 depends_on = ["claim/federal_interest", "claim/housing_activity"]
 data_path = "./claims/fiscal_housing_pressure.toml"
 tags = ["Real Economy"]

@@ -1,0 +1,12 @@
+.doit-db.sqlite
+__pycache__/
+docs/
+_output/*.png
+reports/*.aux
+reports/*.log
+reports/*.toc
+reports/*.out
+reports/*.pdf
+reports/chartbook-values.tex
+reports/fact-check.tex
+reports/fact-check.xlsx

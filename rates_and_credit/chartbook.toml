@@ -1,0 +1,272 @@
+[project]
+requires_chartbook = ">=0.7.0.dev0"
+name = "Rates & Credit"
+description = "Part 02B: Policy rates, Treasury duration, yield curve slope, OTR liquidity, corporate credit, and CDS."
+contributors = ["Jeremiah Bejarano", "FINM 32900"]
+copyright = "2026"
+os_compatibility = ["Windows", "Linux", "MacOS"]
+
+[scripts]
+build = "python src/build_rates_and_credit.py"
+
+[dataframes.rates_credit]
+name = "Rates & Credit Dataset"
+description = "Part 02B: Policy rates, Treasury duration, yield curve slope, OTR liquidity, corporate credit, and CDS."
+path = "./_data/rates_credit.parquet"
+date_col = "date"
+sources = ["FRED", "OFR", "CRSP", "Markit"]
+tags = ["Rates & Credit"]
+
+[tables.rates_credit_indicators]
+name = "Rates & Credit Summary Indicators"
+description = "Key Mid-Year 2026 indicators for Rates & Credit."
+path = "./_output/rates_credit_indicators.tex"
+data_path = "./tables/rates_credit_indicators.csv"
+key_cols = ["section", "part"]
+depends_on = ["dataframe/rates_credit"]
+tags = ["Rates & Credit"]
+
+
+[charts.outlook_rates_vs_target]
+name = "Money market rates sit on target"
+description = "SOFR & EFFR vs. Fed Target Midpoint (Percent)."
+path = "./_output/outlook_rates_vs_target.html"
+preview_path = "./_output/outlook_rates_vs_target.png"
+depends_on = ["dataframe/rates_credit"]
+units = "Percent"
+frequency = "Monthly"
+tags = ["Rates & Credit"]
+
+
+[claims.policy_stepdown]
+name = "Fed target midpoint stepped down from 5.38% to 3.63%"
+body = "The federal funds target fell from [5.38%](#target_peak) to [3.63%](#target_mid) by mid-2026."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/policy_stepdown.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.sofr_inside_band]
+name = "SOFR sits cleanly at -2.0 bps to target midpoint"
+body = "SOFR averaged [-2.0 bps](#sofr_spread) inside the target range."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/sofr_inside_band.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.smooth_policy_transmission]
+name = "Rate cuts to 3.63% transmitted smoothly to SOFR (-2 bps)"
+body = "Cuts from [5.38%](#target_peak) to [3.63%](#target_mid) kept SOFR at [-2.0 bps](#sofr_spread)."
+depends_on = ["claim/policy_stepdown", "claim/sofr_inside_band"]
+data_path = "./claims/smooth_policy_transmission.toml"
+tags = ["Rates & Credit", "Derived"]
+
+
+[charts.outlook_treasury_duration]
+name = "Bills have beaten bonds for six years"
+description = "T-Bills vs. 5Y Treasury Cumulative Return ($1) (Dollars)."
+path = "./_output/outlook_treasury_duration.html"
+preview_path = "./_output/outlook_treasury_duration.png"
+depends_on = ["dataframe/rates_credit"]
+units = "Dollars"
+frequency = "Monthly"
+tags = ["Rates & Credit"]
+
+
+[claims.bills_outperform]
+name = "Treasury bills grew $1 to $1.19 vs. $1.08 for 5Y notes"
+body = "Since 2020, T-bills reached [$1.19](#bills_dollar) while 5-year notes reached [$1.08](#notes_dollar)."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/bills_outperform.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.bill_carry]
+name = "Short bills earned 4.5% average carry during tightening"
+body = "Short-dated Treasury bills averaged [4.5%](#bill_yield) annualized yield."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/bill_carry.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.bills_edge]
+name = "Bills beat intermediate notes by $0.11 per dollar"
+body = "T-bills ([$1.19](#bills_dollar)) beat 5-year notes ([$1.08](#notes_dollar)) on [4.5%](#bill_yield) carry."
+depends_on = ["claim/bills_outperform", "claim/bill_carry"]
+data_path = "./claims/bills_edge.toml"
+tags = ["Rates & Credit", "Derived"]
+
+
+[charts.outlook_treasury_long_duration]
+name = "Longer-duration bonds' recovery has stalled"
+description = "10Y-30Y Treasury Drawdown & Recovery ($1) (Dollars)."
+path = "./_output/outlook_treasury_long_duration.html"
+preview_path = "./_output/outlook_treasury_long_duration.png"
+depends_on = ["dataframe/rates_credit"]
+units = "Dollars"
+frequency = "Monthly"
+tags = ["Rates & Credit"]
+
+
+[claims.long_bond_recovery]
+name = "Long bonds stalled near $1.04 after 2022 losses"
+body = "Long-duration Treasuries sat near [$1.04](#long_dollar) in 2026 after a [-30.2%](#dd_2022) drawdown."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/long_bond_recovery.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.long_bond_drawdown]
+name = "Long Treasuries remained 13.3% below prior peaks"
+body = "Longer-duration Treasuries stayed [-13.3%](#dd_recent) below high-water marks."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/long_bond_drawdown.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.duration_drag]
+name = "Stalled long-bond recovery (-13.3%) contrasts with $1.19 bills"
+body = "A [-13.3%](#dd_recent) remaining drawdown left long bonds trailing [$1.19](#bills_dollar) bills."
+depends_on = ["claim/long_bond_drawdown", "claim/bills_outperform"]
+data_path = "./claims/duration_drag.toml"
+tags = ["Rates & Credit", "Derived"]
+
+
+[charts.outlook_yield_curve]
+name = "The curve has flattened from the front"
+description = "10Y-2Y Treasury Yield Curve Slope (Basis Points)."
+path = "./_output/outlook_yield_curve.html"
+preview_path = "./_output/outlook_yield_curve.png"
+depends_on = ["dataframe/rates_credit"]
+units = "Basis Points"
+frequency = "Monthly"
+tags = ["Rates & Credit"]
+
+
+[claims.curve_uninversion]
+name = "The 10y-2y curve un-inverted by 130 bps to +60 bps"
+body = "From [-70 bps](#slope_trough) in 2022--2024, the 10y-2y slope steepened to [+60 bps](#slope_mid)."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/curve_uninversion.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.front_end_led]
+name = "Curve steepening was driven by 130 bps front-end repricing"
+body = "Front-end cuts drove a [130 bps](#steepen_bps) swing in the curve."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/front_end_led.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.curve_policy_link]
+name = "Policy cuts to 3.63% drove the +60 bps curve slope"
+body = "Easing to [3.63%](#target_mid) lifted the 10y-2y slope to [+60 bps](#slope_mid)."
+depends_on = ["claim/curve_uninversion", "claim/policy_stepdown"]
+data_path = "./claims/curve_policy_link.toml"
+tags = ["Rates & Credit", "Derived"]
+
+
+[charts.outlook_otr_premium]
+name = "The price of Treasury liquidity is normal"
+description = "On-the-Run vs. Off-the-Run 10Y Spread (Basis Points)."
+path = "./_output/outlook_otr_premium.html"
+preview_path = "./_output/outlook_otr_premium.png"
+depends_on = ["dataframe/rates_credit"]
+units = "Basis Points"
+frequency = "Monthly"
+tags = ["Rates & Credit"]
+
+
+[claims.otr_normal]
+name = "10-year OTR liquidity premium sits at a calm 3.0 bps"
+body = "The on-the-run Treasury premium averaged [3.0 bps](#otr_now) in 2026."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/otr_normal.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.otr_stress_comp]
+name = "OTR spread stayed well below 2020 stress (8.5-10 bps)"
+body = "Liquidity costs remained far below the [8.5 bps](#otr_2020)--[10.0 bps](#otr_stress) stress episodes."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/otr_stress_comp.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.treasury_plumbing_ok]
+name = "Normal OTR spreads (3.0 bps) confirm healthy Treasury liquidity"
+body = "Calm OTR spreads ([3.0 bps](#otr_now)) match smooth SOFR funding ([-2.0 bps](#sofr_spread))."
+depends_on = ["claim/otr_normal", "claim/sofr_inside_band"]
+data_path = "./claims/treasury_plumbing_ok.toml"
+tags = ["Rates & Credit", "Derived"]
+
+
+[charts.outlook_corp_credit]
+name = "Credit risk paid off during the easing cycle"
+description = "IG & HY Corporate Bond Returns ($1) (Dollars)."
+path = "./_output/outlook_corp_credit.html"
+preview_path = "./_output/outlook_corp_credit.png"
+depends_on = ["dataframe/rates_credit"]
+units = "Dollars"
+frequency = "Monthly"
+tags = ["Rates & Credit"]
+
+
+[claims.hy_outperforms_ig]
+name = "High-yield bonds grew to $1.10 vs. $1.04 for IG"
+body = "High-yield corporate credit reached [$1.10](#hy_dollar) versus [$1.04](#ig_dollar) for investment grade."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/hy_outperforms_ig.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.hy_annualized]
+name = "High-yield credit delivered 10.4% annualized gains"
+body = "High-yield bonds returned [10.4%](#hy_ann) annualized through the easing cycle."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/hy_annualized.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.credit_easing_winner]
+name = "Credit risk (10.4% HY) beat long Treasuries"
+body = "HY credit ([$1.10](#hy_dollar), [10.4%](#hy_ann)) outperformed [$1.04](#long_dollar) long bonds."
+depends_on = ["claim/hy_outperforms_ig", "claim/hy_annualized", "claim/long_bond_recovery"]
+data_path = "./claims/credit_easing_winner.toml"
+tags = ["Rates & Credit", "Derived"]
+
+
+[charts.outlook_cds_returns]
+name = "Riskier credit paid more through the rate shock"
+description = "CDX IG vs. HY Cumulative Excess Return (Percent)."
+path = "./_output/outlook_cds_returns.html"
+preview_path = "./_output/outlook_cds_returns.png"
+depends_on = ["dataframe/rates_credit"]
+units = "Percent"
+frequency = "Monthly"
+tags = ["Rates & Credit"]
+
+
+[claims.cdx_hy_vs_ig]
+name = "CDX HY gained 11.7% vs. 1.9% for CDX IG"
+body = "High-yield CDS indices returned [11.7%](#cdx_hy) versus [1.9%](#cdx_ig) for investment grade."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/cdx_hy_vs_ig.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.cdx_spread_carry]
+name = "HY credit protection sellers captured a 9.8 pp excess spread"
+body = "Default-free carry produced a [9.8 pp](#cds_gap_pp) cumulative CDS spread."
+depends_on = ["dataframe/rates_credit"]
+data_path = "./claims/cdx_spread_carry.toml"
+tags = ["Rates & Credit"]
+
+
+[claims.credit_risk_consistent]
+name = "Both cash HY ($1.10) and CDX HY (+11.7%) rewarded credit risk"
+body = "CDX HY ([11.7%](#cdx_hy)) confirmed the cash HY rally ([$1.10](#hy_dollar))."
+depends_on = ["claim/cdx_hy_vs_ig", "claim/hy_outperforms_ig"]
+data_path = "./claims/credit_risk_consistent.toml"
+tags = ["Rates & Credit", "Derived"]

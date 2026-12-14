@@ -96,6 +96,13 @@ depends_on = ["financial_system:claim/qt_runoff", "financial_system:claim/reserv
 data_path = "./claims/exec_system_plumbing.toml"
 tags = ["Executive", "Financial System"]
 
+[claims.exec_macro_equity_synthesis]
+name = "Wide GDP swings (5.8 pp) and $0.50 mega-cap lead define the 2026 regime"
+body = "Real GDP absorbed a [5.8 pp](#gdp_spread_pp) post-pandemic swing around its [2.7%](#gdp_trend) trend while mega-cap equities built a [$0.50](#vw_ew_gap) lead per dollar ([$1.84](#vw_dollar) vs. [$1.34](#ew_dollar))."
+depends_on = ["real_economy:claim/gdp_dispersion", "equities_and_vol:claim/concentration_summary"]
+data_path = "./claims/exec_macro_equity_synthesis.toml"
+tags = ["Executive", "Synthesis"]
+
 [notes.executive_summary]
 name = "Executive Summary"
 description = "Cross-pipeline synthesis of the 27-section Summer 2026 Economic & Market Outlook."

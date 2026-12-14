@@ -57,6 +57,13 @@ claims.write("exec_system_plumbing", {
     "deposits_now": claims.val(cget("financial_system:claim/deposit_recovery#deposits_now"), unit="USD:T"),
     "large_bank_cre": claims.val(cget("financial_system:claim/large_bank_cre_rate#large_bank_cre"), unit="pct"),
 })
+claims.write("exec_macro_equity_synthesis", {
+    "gdp_spread_pp": claims.val(cget("real_economy:claim/gdp_dispersion#spread_pp"), unit="pp"),
+    "gdp_trend": claims.val(cget("real_economy:claim/gdp_dispersion#trend_10y"), unit="pct"),
+    "vw_ew_gap": claims.val(cget("equities_and_vol:claim/concentration_summary#vw_ew_gap"), unit="USD"),
+    "vw_dollar": claims.val(cget("equities_and_vol:claim/concentration_summary#vw_dollar"), unit="USD"),
+    "ew_dollar": claims.val(cget("equities_and_vol:claim/concentration_summary#ew_dollar"), unit="USD"),
+})
 
 rows = [
     {"domain": "real_economy", "metric": "gdp_trend_10y", "value": cget("real_economy:claim/gdp_trend#trend_10y"), "unit": "pct"},

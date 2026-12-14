@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.6.19)  14 DEC 2026 13:44
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.6.19)  14 DEC 2026 14:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2425,10 +2425,10 @@ Package rerunfilecheck Info: File `finm_midterm_report.out' has not changed.
 (rerunfilecheck)             Checksum: 9CCBF03512FFEEE729EB6B16A8F065DC;7829.
  ) 
 Here is how much of TeX's memory you used:
- 30564 strings out of 474256
- 711396 string characters out of 5742727
+ 30589 strings out of 474256
+ 712703 string characters out of 5742727
  1931557 words of memory out of 5000000
- 52693 multiletter control sequences out of 15000+600000
+ 52718 multiletter control sequences out of 15000+600000
  559475 words of font info for 113 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  99i,12n,116p,710b,655s stack positions out of 10000i,1000n,20000p,200000b,200000s

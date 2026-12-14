@@ -1102,21 +1102,19 @@ Package hyperref Info: Link coloring ON on input line 4.
 
 
 
-! Package xcolor Error: Undefined color `outlooknavy'.
+Package hyperref Warning: Rerun to get /PageLabels entry.
 
-See the xcolor package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.8 ...{32}\selectfont\sffamily\color{outlooknavy}
-                                                  \textbf{2026 Economic \& M...
- 
+(./finm_midterm_report.toc
+! Undefined control sequence.
+l.1 \babel@toc
+               {english}{}\relax 
 Here is how much of TeX's memory you used:
- 28198 strings out of 474256
- 624568 string characters out of 5742727
+ 28205 strings out of 474256
+ 624877 string characters out of 5742727
  1919557 words of memory out of 5000000
  50441 multiletter control sequences out of 15000+600000
- 558621 words of font info for 61 fonts, out of 8000000 for 9000
+ 558653 words of font info for 65 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  99i,1n,116p,470b,292s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
 No pages of output.

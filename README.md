@@ -41,6 +41,6 @@ done
 (cd midterm_report && chartbook run && chartbook audit --check && chartbook snapshot)
 
 # 3. Build the unified multi-pipeline catalog site and standalone report site
-chartbook catalog build -o /tmp/finm-outlook/catalog-site
-(cd midterm_report && CHARTBOOK_SITE_CATALOG_URL=http://127.0.0.1:8000/catalog-site chartbook build --no-run -o /tmp/finm-outlook/midterm-report-site)
+chartbook catalog build
+(cd midterm_report && CHARTBOOK_SITE_CATALOG_URL=http://127.0.0.1:8000/catalog-site chartbook docs build)
 ```

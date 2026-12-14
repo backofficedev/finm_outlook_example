@@ -16,7 +16,7 @@ Either way, the gap itself is the thing to monitor. A narrowing led by the equal
 
 ![The average stock still trails the market](cb:equities_and_vol:chart/outlook_equity_market)
 
-*Growth of \$1, value- and equal-weighted CRSP market portfolios — Sources: CRSP monthly stock file via WRDS, loaded from the ftsfr \texttt{wrds\_crsp\_compustat*
+*Growth of $1, value- and equal-weighted CRSP market portfolios — Sources: CRSP monthly stock file via WRDS, loaded from the ftsfr `wrds_crsp_compustat` pipeline. Monthly data through December 2024.*
 
 ## Section 12: Breadth has yet to confirm the rally
 
@@ -30,7 +30,7 @@ What to watch is the direction of the line from here. A push through the 60s wou
 
 ![Barely half of stocks are up over the past year](cb:equities_and_vol:chart/outlook_equity_breadth)
 
-*Share of CRSP stocks with a positive trailing 12-month return, percent — Sources: CRSP monthly stock file via WRDS, loaded from the ftsfr \texttt{wrds\_crsp\_compustat*
+*Share of CRSP stocks with a positive trailing 12-month return, percent — Sources: CRSP monthly stock file via WRDS, loaded from the ftsfr `wrds_crsp_compustat` pipeline. Monthly data through December 2024.*
 
 ## Section 13: The concentration extends to earnings
 
@@ -66,7 +66,7 @@ The economics beneath the puzzle matter for this outlook. Option prices embed a 
 
 ![Selling index insurance has been the winning side](cb:equities_and_vol:chart/outlook_option_returns)
 
-*Average monthly leverage-adjusted return by moneyness (strike over index), percent — Sources: OptionMetrics via WRDS, loaded from the ftsfr \texttt{options*
+*Average monthly leverage-adjusted return by moneyness (strike over index), percent — Sources: OptionMetrics via WRDS, loaded from the ftsfr `options` pipeline. Monthly data, January 1996 through December 2019. Restricted to the moneyness range validated against the He–Kelly–Manela (2017) option test assets.*
 
 ## Section 23: Large-cap value has left its historical range
 
@@ -78,4 +78,4 @@ Read this as a statement about the value sort's current composition, not a broad
 
 ![Large-cap value has left its historical range](cb:equities_and_vol:chart/outlook_factor_style_returns)
 
-*Trailing 12-month return by size and value/growth corner, percent — Sources: Fama-French 25 size/B-M portfolios via Ken French's data library, loaded from the ftsfr \texttt{ken\_french\_data\_library*
+*Trailing 12-month return by size and value/growth corner, percent — Sources: Fama-French 25 size/B-M portfolios via Ken French's data library, loaded from the ftsfr `ken_french_data_library` pipeline. Daily data through 30 June 2026.*

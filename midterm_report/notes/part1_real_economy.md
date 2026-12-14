@@ -110,7 +110,7 @@ Both facts push the same way: a softer dollar and a tariff wedge feed the import
 
 ![Trade flows swung hard; the dollar did not follow the script](cb:real_economy:chart/outlook_dollar_trade)
 
-*Nominal broad dollar index (top); goods and services trade balance, \$ billions (bottom) — Sources: Federal Reserve Board; U.S. Census Bureau and U.S. Bureau of Economic Analysis via FRED. Shaded band marks the 2025 tariff rounds. Dollar index is a monthly average of daily data through July 2026; trade balance is monthly through May 2026.*
+*Nominal broad dollar index (top); goods and services trade balance, $ billions (bottom) — Sources: Federal Reserve Board; U.S. Census Bureau and U.S. Bureau of Economic Analysis via FRED. Shaded band marks the 2025 tariff rounds. Dollar index is a monthly average of daily data through July 2026; trade balance is monthly through May 2026.*
 
 ## Section 9: Rates fell but mortgages stayed locked in
 

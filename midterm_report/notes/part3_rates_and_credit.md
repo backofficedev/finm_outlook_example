@@ -16,7 +16,7 @@ The rates themselves earn attention only if they misbehave. SOFR printing persis
 
 ![Overnight rates have followed the target range down](cb:rates_and_credit:chart/outlook_rates_vs_target)
 
-*SOFR and EFFR vs.\ the federal funds target range, percent — Sources: Federal Reserve Bank of New York; Federal Reserve Board via FRED. Daily data through July 2026.*
+*SOFR and EFFR vs. the federal funds target range, percent — Sources: Federal Reserve Bank of New York; Federal Reserve Board via FRED. Daily data through July 2026.*
 
 ## Section 16: Bills have beaten bonds for six years
 
@@ -30,7 +30,7 @@ One honest limitation: the portfolios shown here stop at five years of maturity,
 
 ![Six years on, bills are still ahead of bonds](cb:rates_and_credit:chart/outlook_treasury_duration)
 
-*Growth of \$1 in equal-weighted Treasury portfolios by remaining maturity — Sources: CRSP Treasury files via WRDS, loaded from the ftsfr \texttt{crsp\_treasury*
+*Growth of $1 in equal-weighted Treasury portfolios by remaining maturity — Sources: CRSP Treasury files via WRDS, loaded from the ftsfr `crsp_treasury` pipeline. Monthly data through June 2026.*
 
 ## Section 17: Longer-duration bonds' recovery has stalled
 
@@ -44,7 +44,7 @@ Almost all of it arrived at once. Thirty-year bonds lost [30.2 percent](cb:rates
 
 ![Ten-year notes recovered; thirty-year bonds did not](cb:rates_and_credit:chart/outlook_treasury_long_duration)
 
-*Growth of \$1 in equal-weighted portfolios of 10-year notes and 30-year bonds — Sources: CRSP Treasury files via WRDS, loaded from the ftsfr \texttt{crsp\_treasury*
+*Growth of $1 in equal-weighted portfolios of 10-year notes and 30-year bonds — Sources: CRSP Treasury files via WRDS, loaded from the ftsfr `crsp_treasury` pipeline. Monthly data through June 2026.*
 
 ## Section 18: The curve has flattened from the front
 
@@ -58,7 +58,7 @@ The signal is the change in shape, not the level: the curve remains upward-slopi
 
 ![Easing expectations have been priced back out](cb:rates_and_credit:chart/outlook_yield_curve)
 
-*Zero-coupon Treasury yields by years to maturity, percent: latest vs.\ six and twelve months earlier — Sources: Federal Reserve Board, Gürkaynak--Sack--Wright zero-coupon yields, loaded from the ftsfr \texttt{fed\_yield\_curve*
+*Zero-coupon Treasury yields by years to maturity, percent: latest vs. six and twelve months earlier — Sources: Federal Reserve Board, Gürkaynak–Sack–Wright zero-coupon yields, loaded from the ftsfr `fed_yield_curve` pipeline. Daily data through July 2026.*
 
 ## Section 19: The price of Treasury liquidity is normal
 
@@ -72,7 +72,7 @@ The level also reflects coupon and curve-fitting effects, so we place more weigh
 
 ![The price of liquidity sits at its decade norm](cb:rates_and_credit:chart/outlook_otr_premium)
 
-*10-year on-the-run premium over the GSW fitted curve, basis points — Sources: CRSP Treasury files via WRDS; Federal Reserve Svensson yield-curve parameters; loaded from the ftsfr \texttt{crsp\_treasury*
+*10-year on-the-run premium over the GSW fitted curve, basis points — Sources: CRSP Treasury files via WRDS; Federal Reserve Svensson yield-curve parameters; loaded from the ftsfr `crsp_treasury` pipeline. Daily data, January 2017–June 2026; 21-day smoothing.*
 
 ## Section 21: Credit risk paid off during the easing cycle
 
@@ -86,7 +86,7 @@ Caveat: the public corporate bond data end in December 2024, because the spread 
 
 ![The widest spreads earned the most as easing began](cb:rates_and_credit:chart/outlook_corp_credit)
 
-*Growth of \$1 in value-weighted corporate bond portfolios sorted by credit spread — Sources: Open Source Bond Asset Pricing (TRACE), loaded from the ftsfr \texttt{corp\_bond\_returns*
+*Growth of $1 in value-weighted corporate bond portfolios sorted by credit spread — Sources: Open Source Bond Asset Pricing (TRACE), loaded from the ftsfr `corp_bond_returns` pipeline. Monthly data through December 2024.*
 
 ## Section 22: Riskier credit paid more through the rate shock
 
@@ -98,6 +98,6 @@ The gap reflects the compensation embedded in riskier credits rather than a unif
 
 The exhibit's data end in November 2023, so it does not establish where protection trades today or how the subsequent easing cycle changed the price of credit risk. The ftsfr pipeline behind the exhibit pulls the Markit annual tables only through 2023, so extending that pull, not refreshing the local vintage, is what a current credit-market signal requires.
 
-![High-spread CDS portfolios earned the most in 2022--23](cb:rates_and_credit:chart/outlook_cds_returns)
+![High-spread CDS portfolios earned the most in 2022–23](cb:rates_and_credit:chart/outlook_cds_returns)
 
-*Growth of \$1 in five-year CDS portfolios by credit-spread quintile — Sources: Markit CDS via WRDS, loaded from the ftsfr \texttt{cds\_returns*
+*Growth of $1 in five-year CDS portfolios by credit-spread quintile — Sources: Markit CDS via WRDS, loaded from the ftsfr `cds_returns` pipeline. Monthly data, January 2022 through November 2023.*

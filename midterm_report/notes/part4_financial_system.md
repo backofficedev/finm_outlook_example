@@ -16,7 +16,7 @@ How would we know if "ample" stopped being ample? Not from this chart first: Cop
 
 ![Quantitative tightening has largely run its course](cb:financial_system:chart/outlook_fed_balance_sheet)
 
-*Federal Reserve total assets and bank reserves, \$ trillions — Sources: Federal Reserve Board H.4.1 release via FRED. Weekly assets and monthly reserves, through July 2026.*
+*Federal Reserve total assets and bank reserves, $ trillions — Sources: Federal Reserve Board H.4.1 release via FRED. Weekly assets and monthly reserves, through July 2026.*
 
 ## Section 25: Money funds stayed large as ON RRP drained
 
@@ -30,7 +30,7 @@ The risk is not that money funds lack cash. The risk is that their cash is now i
 
 ![Money funds stayed large as ON RRP drained](cb:financial_system:chart/outlook_mmf_on_rrp)
 
-*Money market fund investments and ON RRP usage, \$ trillions — Sources: Office of Financial Research Short-Term Funding Monitor; Federal Reserve Bank of New York via FRED. Money market fund data through June 2026; ON RRP data through July 2026.*
+*Money market fund investments and ON RRP usage, $ trillions — Sources: Office of Financial Research Short-Term Funding Monitor; Federal Reserve Bank of New York via FRED. Money market fund data through June 2026; ON RRP data through July 2026.*
 
 ## Section 26: The deposit base has healed
 
@@ -44,7 +44,7 @@ Deposits are the banking system's cheapest and stickiest funding, and a base tha
 
 ![Deposits have recovered to new highs](cb:financial_system:chart/outlook_banking)
 
-*Deposits and bank credit at all commercial banks, \$ trillions — Sources: Federal Reserve Board H.8 release via FRED. Weekly data through July 2026.*
+*Deposits and bank credit at all commercial banks, $ trillions — Sources: Federal Reserve Board H.8 release via FRED. Weekly data through July 2026.*
 
 ## Section 27: Commercial real estate stress is diverging by bank size
 

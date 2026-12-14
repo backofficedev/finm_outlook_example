@@ -6,8 +6,6 @@ contributors = ["Jeremiah Bejarano", "FINM 32900"]
 copyright = "2026"
 os_compatibility = ["Windows", "Linux", "MacOS"]
 
-repo_url = "https://github.com/backofficedev/finm_outlook_example"
-
 [scripts]
 build = "python src/build_financial_system.py"
 

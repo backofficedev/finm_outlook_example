@@ -1,0 +1,2 @@
+int_gdp_2015 = { value = 2.3, unit = "pct" }
+int_gdp_2026 = { value = 3.8, unit = "pct" }

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/on_rrp_drain"
+target_hash = "sha256:4239767a2428a90526185df797a1b762ca94933ea6ad5ae9b1d59b5f2370c6e5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:59:05Z"

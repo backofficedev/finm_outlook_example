@@ -1,0 +1,2 @@
+layoffs_rate = { value = 1.1, unit = "pct" }
+quits_rate = { value = 2.0, unit = "pct" }

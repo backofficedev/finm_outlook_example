@@ -1,0 +1,2 @@
+dd_2022 = { value = -30.2, unit = "pct" }
+long_dollar = { value = 1.04, unit = "USD" }

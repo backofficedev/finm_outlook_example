@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/bills_edge"
+target_hash = "sha256:e5414dde8d17cf9daa566bd359d341128e5ff4b2f33f6cbadcd38ba5127f8392"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:57Z"

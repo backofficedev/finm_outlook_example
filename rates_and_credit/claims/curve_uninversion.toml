@@ -1,0 +1,2 @@
+slope_mid = { value = 60.0, unit = "bps" }
+slope_trough = { value = -70.0, unit = "bps" }

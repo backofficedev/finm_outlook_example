@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/mortgage_lockin_link"
+target_hash = "sha256:9f9546e5f59e3c7e15fe9cb853bc8e2a2accd314bd4b99cbcd22c3821acc3bca"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:48Z"

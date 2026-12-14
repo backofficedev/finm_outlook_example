@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/vol_mean_reversion"
+target_hash = "sha256:24c5680bb6438e313b4631e82bbdcdf2117d221d85609b1f96b2b39b86ddb6f5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:56Z"

@@ -1,0 +1,3 @@
+margin_gap = { value = 9.5, unit = "pp" }
+median_margin = { value = 9.4, unit = "pct" }
+top_margin = { value = 18.9, unit = "pct" }

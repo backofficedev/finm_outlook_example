@@ -1,0 +1,4 @@
+otr_2020 = { value = 8.5, unit = "bps" }
+otr_now = { value = 3.0, unit = "bps" }
+otr_stress = { value = 10.0, unit = "bps" }
+sofr_spread = { value = -2.0, unit = "bps" }

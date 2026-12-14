@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/curve_uninversion"
+target_hash = "sha256:7c67e2513738bdbc63aeb9cdb57c0d11fddc22d24d461f343289fa65e3033088"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:59Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/put_carry_drag"
+target_hash = "sha256:10971bc0835dcfbbeb1a5afede28f5b4a866ea9eef4b8095dc1ebbe79e3eb461"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:54Z"

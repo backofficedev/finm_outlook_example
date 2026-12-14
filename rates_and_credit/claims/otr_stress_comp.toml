@@ -1,0 +1,2 @@
+otr_2020 = { value = 8.5, unit = "bps" }
+otr_stress = { value = 10.0, unit = "bps" }

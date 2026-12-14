@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/bills_outperform"
+target_hash = "sha256:8f5fd8a2852802fd0391479718d923432999b03c50f0d6bdac957c68f802b4c5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:57Z"

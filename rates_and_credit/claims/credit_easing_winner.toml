@@ -1,0 +1,4 @@
+hy_ann = { value = 10.4, unit = "pct" }
+hy_dollar = { value = 1.1, unit = "USD" }
+ig_dollar = { value = 1.04, unit = "USD" }
+long_dollar = { value = 1.04, unit = "USD" }

@@ -1,0 +1,5 @@
+core_gap_pp = { value = 1.4, unit = "pp" }
+core_mid = { value = 2.9, unit = "pct" }
+goods_mid = { value = 1.1, unit = "pct" }
+mid_2026 = { value = 4.3, unit = "pct" }
+services_mid = { value = 3.2, unit = "pct" }

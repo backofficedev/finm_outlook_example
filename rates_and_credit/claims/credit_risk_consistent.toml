@@ -1,0 +1,4 @@
+cds_gap_pp = { value = 9.8, unit = "pp" }
+cdx_hy = { value = 11.7, unit = "pct" }
+cdx_ig = { value = 1.9, unit = "pct" }
+hy_dollar = { value = 1.1, unit = "USD" }

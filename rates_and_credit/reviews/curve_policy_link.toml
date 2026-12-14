@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/curve_policy_link"
+target_hash = "sha256:8dd974d6be5d501bf1ff4f264955eb44581979e1423363bbb1291b25cc702cf3"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:59Z"

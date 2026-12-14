@@ -1,0 +1,4 @@
+erosion_pp = { value = 1.2, unit = "pp" }
+nom_wage_yoy = { value = 3.8, unit = "pct" }
+real_wage_yoy = { value = 0.6, unit = "pct" }
+wage_2023 = { value = 1.8, unit = "pct" }

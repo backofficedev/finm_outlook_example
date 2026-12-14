@@ -1,0 +1,3 @@
+deficit_2024 = { value = 80.0, unit = "USD:B" }
+deficit_2025 = { value = 60.0, unit = "USD:B" }
+deficit_peak = { value = 133.0, unit = "USD:B" }

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/large_bank_cre_rate"
+target_hash = "sha256:b77784b4172d927b05f4fc7158639b7866909ae00af05b8bf72f8e22a7ccc618"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:59:04Z"

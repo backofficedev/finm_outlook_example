@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/banking_stability_link"
+target_hash = "sha256:e9a28e5972d8552d9bf2e8930215a3ee1cff8ad1c072acf4c40083d58e304abd"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:59:03Z"

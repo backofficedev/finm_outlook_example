@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/gdp_swings"
+target_hash = "sha256:05705efb040e57a9f5070004db69f8c327bdb61074e9dd1653455d6a7205b1a1"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:45Z"

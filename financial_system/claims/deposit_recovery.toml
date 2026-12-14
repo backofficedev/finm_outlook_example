@@ -1,0 +1,2 @@
+deposits_now = { value = 17.2, unit = "USD:T" }
+growth_pct = { value = 5.0, unit = "pct" }

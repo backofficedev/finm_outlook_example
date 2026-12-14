@@ -1,0 +1,15 @@
+section,part,value,unit
+fed_balance_sheet,assets_peak,9.0,USD:T
+fed_balance_sheet,assets_now,6.6,USD:T
+fed_balance_sheet,reserves_now,3.0,USD:T
+mmf_on_rrp,mmf_now,8.0,USD:T
+mmf_on_rrp,on_rrp_peak,2.5,USD:T
+mmf_on_rrp,on_rrp_now,0.2,USD:T
+banking,deposits_now,17.2,USD:T
+banking,outflow_2023,1.0,USD:T
+banking,growth_pct,5.0,pct
+banking,reserves_now,3.0,USD:T
+commercial_real_estate,large_bank_cre,1.94,pct
+commercial_real_estate,large_prev,1.78,pct
+commercial_real_estate,small_bank_cre,1.08,pct
+commercial_real_estate,cre_gap,0.86,pp

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/breadth_cycle"
+target_hash = "sha256:5474519f4e6d7505ccaeef0605b8cda991807b04a369bc3f0909e9b2b3a7cc4d"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:51Z"

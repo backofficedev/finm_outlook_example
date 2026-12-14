@@ -1,0 +1,2 @@
+goods_mid = { value = 1.1, unit = "pct" }
+services_mid = { value = 3.2, unit = "pct" }

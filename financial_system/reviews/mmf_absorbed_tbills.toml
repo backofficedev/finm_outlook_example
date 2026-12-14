@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/mmf_absorbed_tbills"
+target_hash = "sha256:65c6bb2ff8998354619e380f473c30021db898ab22a6f11a01f427bf91e076ef"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:59:04Z"

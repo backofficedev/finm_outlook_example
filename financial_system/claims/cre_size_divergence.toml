@@ -1,0 +1,4 @@
+cre_gap = { value = 0.86, unit = "pp" }
+large_bank_cre = { value = 1.94, unit = "pct" }
+large_prev = { value = 1.78, unit = "pct" }
+small_bank_cre = { value = 1.08, unit = "pct" }

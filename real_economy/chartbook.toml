@@ -293,7 +293,7 @@ tags = ["Real Economy"]
 
 [claims.broad_dollar_fall]
 name = "Broad trade-weighted dollar fell 6.0%"
-body = "The broad dollar index declined [6.0%](#dollar_drop) over 2025--2026."
+body = "The broad dollar index declined [-6.0%](#dollar_drop) over 2025--2026."
 depends_on = ["dataframe/fred_real_economy"]
 data_path = "./claims/broad_dollar_fall.toml"
 tags = ["Real Economy"]
@@ -301,7 +301,7 @@ tags = ["Real Economy"]
 
 [claims.tariff_trade_summary]
 name = "Tariff front-running spiked the deficit before dollar fell 6%"
-body = "Front-running pushed the deficit to [$133B](#deficit_peak) while the dollar slid [6.0%](#dollar_drop)."
+body = "Front-running pushed the deficit to [$133B](#deficit_peak) while the dollar slid [-6.0%](#dollar_drop)."
 depends_on = ["claim/trade_deficit_swing", "claim/broad_dollar_fall"]
 data_path = "./claims/tariff_trade_summary.toml"
 tags = ["Real Economy", "Derived"]
@@ -328,7 +328,7 @@ tags = ["Real Economy"]
 
 [claims.housing_lockin]
 name = "Existing home turnover stayed depressed by lock-in"
-body = "Existing home sales remained [18.0%](#existing_drop) below pre-tightening norms due to a [2.8%](#lockin_gap) effective-rate gap."
+body = "Existing home sales remained [-18.0%](#existing_drop) below pre-tightening norms due to a [2.8%](#lockin_gap) effective-rate gap."
 depends_on = ["dataframe/fred_real_economy"]
 data_path = "./claims/housing_lockin.toml"
 tags = ["Real Economy"]

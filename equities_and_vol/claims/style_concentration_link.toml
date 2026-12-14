@@ -1,0 +1,5 @@
+extreme_pct = { value = 118.3, unit = "pct" }
+growth_spread = { value = 43.5, unit = "pct" }
+hist_mean = { value = 17.9, unit = "pct" }
+val_cum = { value = 37.1, unit = "pct" }
+vw_dollar = { value = 1.84, unit = "USD" }

@@ -1,0 +1,2 @@
+existing_drop = { value = -18.0, unit = "pct" }
+lockin_gap = { value = 2.8, unit = "pct" }

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/otr_stress_comp"
+target_hash = "sha256:1434804794ac5f511d1601e165cc3344eb149fa6b2cb0d2cd08cfb0535e29dc5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:59:01Z"

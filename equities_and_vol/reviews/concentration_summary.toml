@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/concentration_summary"
+target_hash = "sha256:a2455b8e2ffaaa8c639d54814d2562efde898e67ccff408b2367cb686cd126a5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:52Z"

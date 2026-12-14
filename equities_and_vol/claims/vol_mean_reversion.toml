@@ -1,0 +1,3 @@
+post_spike = { value = 20.0, unit = "pp" }
+vix_median = { value = 17.4, unit = "pp" }
+vix_spike = { value = 50.0, unit = "pp" }

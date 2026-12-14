@@ -1,0 +1,2 @@
+hy_dollar = { value = 1.1, unit = "USD" }
+ig_dollar = { value = 1.04, unit = "USD" }

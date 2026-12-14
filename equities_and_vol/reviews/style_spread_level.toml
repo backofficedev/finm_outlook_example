@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/style_spread_level"
+target_hash = "sha256:3bf3cb09592bafcc2dd1e8f88218f0d8fb42a345fa9c7dac0c856d6268f1b412"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T16:58:54Z"

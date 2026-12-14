@@ -1,0 +1,4 @@
+slope_mid = { value = 60.0, unit = "bps" }
+slope_trough = { value = -70.0, unit = "bps" }
+steepen_bps = { value = 130.0, unit = "bps" }
+target_mid = { value = 3.625, unit = "pct" }

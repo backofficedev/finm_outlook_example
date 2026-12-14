@@ -1,11 +1,11 @@
 {
   "schema": "chartbook/lock/v3",
-  "root": "midterm_report",
+  "root": "backofficedev/midterm_report",
   "records": [
     {
       "kind": "Pipeline",
       "version": "chartbook/v1",
-      "id": "midterm_report",
+      "id": "backofficedev/midterm_report",
       "dependencies": [
         {
           "id": "equities_and_vol",

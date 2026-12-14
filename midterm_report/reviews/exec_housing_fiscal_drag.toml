@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/exec_housing_fiscal_drag"
+target_hash = "sha256:e52458f9c61620e211c42155edfe544008384a5ef8d0cc0ce6fba22776a10641"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:22Z"

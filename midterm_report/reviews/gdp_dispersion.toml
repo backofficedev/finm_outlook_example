@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/gdp_dispersion"
+target_hash = "sha256:8ea88ed195bb2d7d52d59f1347b5c55ff270d0af891341195fb7bb6f42cd7d0d"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:42Z"

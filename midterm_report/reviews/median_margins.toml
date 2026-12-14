@@ -1,0 +1,8 @@
+[[review]]
+asset = "equities_and_vol:claim/median_margins"
+target_hash = "sha256:48ffaafba007eb981b487de8c411541228595131f6cd09f5f70c426e7f361459"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:51Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "equities_and_vol:claim/value_dispersion"
+target_hash = "sha256:4795427ce65a7e0e212971e3e46c2817f1f42744c11f2cfbdac0a99dd39695d1"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:53Z"

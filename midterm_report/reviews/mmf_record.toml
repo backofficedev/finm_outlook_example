@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/mmf_record"
+target_hash = "sha256:8c49736722fbfc273a768e399d935d65522094771b6bd17f1e2239d4cb71eb58"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:01:05Z"

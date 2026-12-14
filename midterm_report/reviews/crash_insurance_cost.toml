@@ -1,0 +1,8 @@
+[[review]]
+asset = "equities_and_vol:claim/crash_insurance_cost"
+target_hash = "sha256:0cf814f6088309459fcb03510a063ecb88d896d3c095402b4a36edecfafa8aa5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:51Z"

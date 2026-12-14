@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/core_services_goods"
+target_hash = "sha256:28fcc8835c90ef4de42502f8fd30a0183b8f7738fdf03ee2d912aa26e82ab0e2"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:40Z"

@@ -1,0 +1,2740 @@
+{
+  "schema": "chartbook/lock/v3",
+  "root": "midterm_report",
+  "records": [
+    {
+      "kind": "Pipeline",
+      "version": "chartbook/v1",
+      "id": "midterm_report",
+      "dependencies": [
+        {
+          "id": "equities_and_vol",
+          "via": "path",
+          "location": {
+            "kind": "path",
+            "path": "../equities_and_vol",
+            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "subdirectory": "equities_and_vol"
+          },
+          "mode": "results",
+          "pinned_from": "equities_and_vol",
+          "pinned_hash": "sha256:5243c1338ef96435eae4bffd6806335b728282af247b22413241e25a9c5bd6a7"
+        },
+        {
+          "id": "financial_system",
+          "via": "path",
+          "location": {
+            "kind": "path",
+            "path": "../financial_system",
+            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "subdirectory": "financial_system"
+          },
+          "mode": "results",
+          "pinned_from": "financial_system",
+          "pinned_hash": "sha256:2a4c170c4061b7b78a3b4e56d001cc2dd81767e8c3795e8053779cf86dd539de"
+        },
+        {
+          "id": "rates_and_credit",
+          "via": "path",
+          "location": {
+            "kind": "path",
+            "path": "../rates_and_credit",
+            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "subdirectory": "rates_and_credit"
+          },
+          "mode": "results",
+          "pinned_from": "rates_and_credit",
+          "pinned_hash": "sha256:6a5db03b6870df0708ce2c57dbb90f9d30031b7cfd02348a871f910cc93b4907"
+        },
+        {
+          "id": "real_economy",
+          "via": "path",
+          "location": {
+            "kind": "path",
+            "path": "../real_economy",
+            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "subdirectory": "real_economy"
+          },
+          "mode": "results",
+          "pinned_from": "real_economy",
+          "pinned_hash": "sha256:73b53639c87f70ce04ab03b44857ec68b106688d6bb903620a4e5de0b32a81e6"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/breadth_cycle",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "breadth_cycle"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/breadth_cycle.toml"
+      },
+      "spec_hash": "sha256:5474519f4e6d7505ccaeef0605b8cda991807b04a369bc3f0909e9b2b3a7cc4d",
+      "content_hash": "sha256:738b0798fbcda607446b72a309af1daa9a5a746f0ffc0b749057036310de174b",
+      "size_bytes": 254,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 92,
+          "content_hash": "sha256:41ad9d6cc64b12139677700c8e51da501bba74d528d262c229fab859c9c24e6f"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 162,
+          "content_hash": "sha256:5474519f4e6d7505ccaeef0605b8cda991807b04a369bc3f0909e9b2b3a7cc4d"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/breadth_lag_check",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "breadth_lag_check"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/breadth_lag_check.toml"
+      },
+      "spec_hash": "sha256:c800e6d8a943ff27792b8ce334dab566a3fc7cc9ab8d37e6602292d0c241924b",
+      "content_hash": "sha256:eb2ec7e883505e50040a0b0b2b792fddf3122ef1b84ebcdb5a5c0b1341bdbe2d",
+      "size_bytes": 420,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 227,
+          "content_hash": "sha256:c8e031edd008abf56d49237c27dc84a35bc74f6e4d793b255eb860f95faebb1c"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 193,
+          "content_hash": "sha256:c800e6d8a943ff27792b8ce334dab566a3fc7cc9ab8d37e6602292d0c241924b"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/breadth_level",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "breadth_level"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/breadth_level.toml"
+      },
+      "spec_hash": "sha256:398cd5d5d0bfaa91d4e1690edd420bd2a53a32fff2d546ec471f87b165883f2f",
+      "content_hash": "sha256:0b6575b5f823eec67517b98b08245ef9e9be848b9761ee6dc7e8330ea23b5e96",
+      "size_bytes": 277,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 92,
+          "content_hash": "sha256:5af399b7d9e819696f862bca9ec17d56a94baac470113bd10e6341c1c0068437"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 185,
+          "content_hash": "sha256:398cd5d5d0bfaa91d4e1690edd420bd2a53a32fff2d546ec471f87b165883f2f"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/concentration_summary",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "concentration_summary"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/concentration_summary.toml"
+      },
+      "spec_hash": "sha256:a2455b8e2ffaaa8c639d54814d2562efde898e67ccff408b2367cb686cd126a5",
+      "content_hash": "sha256:ce39fd27961180ecea8f226fa8992a5d2052752b75f8a369f33bfe75cd9dc2f3",
+      "size_bytes": 329,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 128,
+          "content_hash": "sha256:f974e99e07547f4fac741b7955e0e485d19cca4fa25c5b3ad25814491e455014"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 201,
+          "content_hash": "sha256:a2455b8e2ffaaa8c639d54814d2562efde898e67ccff408b2367cb686cd126a5"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/crash_insurance_cost",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "crash_insurance_cost"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/crash_insurance_cost.toml"
+      },
+      "spec_hash": "sha256:0cf814f6088309459fcb03510a063ecb88d896d3c095402b4a36edecfafa8aa5",
+      "content_hash": "sha256:c5ae7eec1d360d0202f6b38adb5ff93512dbdad254e7f0e94d0654665b7997fb",
+      "size_bytes": 350,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 178,
+          "content_hash": "sha256:6a5a8404486073ed7494c64b6d3ec49654f801e8448ddc885bce587e53ab12f8"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 172,
+          "content_hash": "sha256:0cf814f6088309459fcb03510a063ecb88d896d3c095402b4a36edecfafa8aa5"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/median_margins",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "median_margins"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/median_margins.toml"
+      },
+      "spec_hash": "sha256:48ffaafba007eb981b487de8c411541228595131f6cd09f5f70c426e7f361459",
+      "content_hash": "sha256:7163696e3852a2d8dcc33d2d18673c5cdeafab313a58c638d659a3db974bc659",
+      "size_bytes": 197,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 46,
+          "content_hash": "sha256:e876083af6423850983c0b1dedd6469b5ee6a4f0e24c572fa24487fc1adeeadc"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 151,
+          "content_hash": "sha256:48ffaafba007eb981b487de8c411541228595131f6cd09f5f70c426e7f361459"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/mega_cap_lead",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "mega_cap_lead"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/mega_cap_lead.toml"
+      },
+      "spec_hash": "sha256:e4000f37c71398fb7a1586d176a27c711f7500dc42e17ff9ef50fbd2633141f8",
+      "content_hash": "sha256:9a432afb43cac64b058ec0603ef7da8294a4219855f6704d3cc5e030d5e52b80",
+      "size_bytes": 197,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 42,
+          "content_hash": "sha256:ba51ba693772a9773d2992143428abd00e21ec3285f09d03d5b4a097991f1600"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 155,
+          "content_hash": "sha256:e4000f37c71398fb7a1586d176a27c711f7500dc42e17ff9ef50fbd2633141f8"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/profit_dispersion",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "profit_dispersion"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/profit_dispersion.toml"
+      },
+      "spec_hash": "sha256:05a995c31c2c68e81e4e8b81a1fedc3586446d80b35d6efa740ad450b09cd816",
+      "content_hash": "sha256:ce1a04c817ea410f0f2e7c08746707f73a5a6d9bcb1ec0fddf88e0efffb58651",
+      "size_bytes": 324,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 132,
+          "content_hash": "sha256:61ddba0767fe7e31b0f65684c4b69bce607df96da0d47e8bbe1b5f007dd70a2d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 192,
+          "content_hash": "sha256:05a995c31c2c68e81e4e8b81a1fedc3586446d80b35d6efa740ad450b09cd816"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/put_carry_drag",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "put_carry_drag"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/put_carry_drag.toml"
+      },
+      "spec_hash": "sha256:10971bc0835dcfbbeb1a5afede28f5b4a866ea9eef4b8095dc1ebbe79e3eb461",
+      "content_hash": "sha256:9113237dfe855ec55f577425c57445c0ad82843873b9534e3eceeb33d20c1dc7",
+      "size_bytes": 279,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 93,
+          "content_hash": "sha256:1d0be10ff32d18cdb26c3863e71eceda7eeb812b8101c6340ca6b9cb54e08bee"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 186,
+          "content_hash": "sha256:10971bc0835dcfbbeb1a5afede28f5b4a866ea9eef4b8095dc1ebbe79e3eb461"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/style_concentration_link",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "style_concentration_link"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/style_concentration_link.toml"
+      },
+      "spec_hash": "sha256:1eee5cb6f70e0382e26212e1b42c5984277a43d9908d9b87dc60ad627f23edaa",
+      "content_hash": "sha256:1dc7da202b3db9b2a33ffb755f3271081d6b0479b376fb65d7220821d0aee28a",
+      "size_bytes": 416,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 220,
+          "content_hash": "sha256:f405a5fea0b689c40af39a6a313633faf21b4d25cb62e46b393a874e7f180c78"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 196,
+          "content_hash": "sha256:1eee5cb6f70e0382e26212e1b42c5984277a43d9908d9b87dc60ad627f23edaa"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/style_spread_level",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "style_spread_level"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/style_spread_level.toml"
+      },
+      "spec_hash": "sha256:3bf3cb09592bafcc2dd1e8f88218f0d8fb42a345fa9c7dac0c856d6268f1b412",
+      "content_hash": "sha256:cae9720a007e5386e777838220dbb90b89a7f81a9f8a718a6680e1dc60d3f106",
+      "size_bytes": 269,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 90,
+          "content_hash": "sha256:f92fe6beb5593bf4b6028432ee252dae602d0cf90aeb105bed6c86719cb71776"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 179,
+          "content_hash": "sha256:3bf3cb09592bafcc2dd1e8f88218f0d8fb42a345fa9c7dac0c856d6268f1b412"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/top_margins",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "top_margins"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/top_margins.toml"
+      },
+      "spec_hash": "sha256:546b3140dbfb359171d3fb23352931941d8aaa16e1b034252246617b4c49e76f",
+      "content_hash": "sha256:36b577132fb2a0bad1599ed87051d1ce155b6a5525d146f54a159be2eafa53a8",
+      "size_bytes": 197,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 44,
+          "content_hash": "sha256:0b3ceb2cfcb41fd464b7fe8c38867e018ecffdfe31cb9ac08e2bcb4c0eaac008"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 153,
+          "content_hash": "sha256:546b3140dbfb359171d3fb23352931941d8aaa16e1b034252246617b4c49e76f"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/value_dispersion",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "value_dispersion"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/value_dispersion.toml"
+      },
+      "spec_hash": "sha256:4795427ce65a7e0e212971e3e46c2817f1f42744c11f2cfbdac0a99dd39695d1",
+      "content_hash": "sha256:2309ea2a6b9d145b0b09747e76155a35e1fbe1548223c652d92ad0b1fc918029",
+      "size_bytes": 255,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 87,
+          "content_hash": "sha256:1504781d0e1331d375d0e467b46341627bea952089e2ed888f144a320b2db69f"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 168,
+          "content_hash": "sha256:4795427ce65a7e0e212971e3e46c2817f1f42744c11f2cfbdac0a99dd39695d1"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/vix_baseline",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "vix_baseline"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/vix_baseline.toml"
+      },
+      "spec_hash": "sha256:b782fc3a75bf413fe28a31c90365b8085aae0c4bc91157648e25bd258b815505",
+      "content_hash": "sha256:c0ddc9891090efe2cb60f4ae095eef298fb335c77cb022a03a8f55c8c9aa96de",
+      "size_bytes": 255,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 85,
+          "content_hash": "sha256:014f6811da1b3e8a242252d7de8331f715eb923d375e38d2d83cb711b3e6838d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 170,
+          "content_hash": "sha256:b782fc3a75bf413fe28a31c90365b8085aae0c4bc91157648e25bd258b815505"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/vix_decay",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "vix_decay"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/vix_decay.toml"
+      },
+      "spec_hash": "sha256:12bf65ebb51fac6b448b9138a18c034a3182f3aa029c6eebcbc55e46d1480936",
+      "content_hash": "sha256:660c5ab2886c39d7b6a96a9c918d7e0d5b4041cbcedccd6ed6f1939515c761c9",
+      "size_bytes": 187,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 43,
+          "content_hash": "sha256:867e846e6f462f877f165108b984e22512e2aa87c3e08de892bca40d72529d85"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 144,
+          "content_hash": "sha256:12bf65ebb51fac6b448b9138a18c034a3182f3aa029c6eebcbc55e46d1480936"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/vol_mean_reversion",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "vol_mean_reversion"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/vol_mean_reversion.toml"
+      },
+      "spec_hash": "sha256:24c5680bb6438e313b4631e82bbdcdf2117d221d85609b1f96b2b39b86ddb6f5",
+      "content_hash": "sha256:6fee368a5c623d3d05e8e1a8a15a2ea03aca294197ba060822e89d4198cdc536",
+      "size_bytes": 293,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 128,
+          "content_hash": "sha256:9a0b6e9de71dfd45f3f098b231115b9f0843ae478f0da6c3569b19b8c6adca7d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 165,
+          "content_hash": "sha256:24c5680bb6438e313b4631e82bbdcdf2117d221d85609b1f96b2b39b86ddb6f5"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/vol_risk_premium",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "vol_risk_premium"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/vol_risk_premium.toml"
+      },
+      "spec_hash": "sha256:eaed5b108d217fa2dd8d1091f470d4ad6d9bc3e44b6b47e5ea6d34f0c1f77d68",
+      "content_hash": "sha256:ab07a93058fadfcbb97c33ca4d96c02c3ebdeb5dcafdf29773b1ce401c7127df",
+      "size_bytes": 185,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 42,
+          "content_hash": "sha256:107b908e436384da7e7b785e99215e11d70e31bb1ba10a4cc46a6b3f13b05380"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 143,
+          "content_hash": "sha256:eaed5b108d217fa2dd8d1091f470d4ad6d9bc3e44b6b47e5ea6d34f0c1f77d68"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:claim/vw_vs_ew_dollar",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "claim",
+        "name": "vw_vs_ew_dollar"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/vw_vs_ew_dollar.toml"
+      },
+      "spec_hash": "sha256:49289a92fc3a62e40e97d542b7e973de3a6b9536ba56e4f8c4019ce00fb6abaf",
+      "content_hash": "sha256:9b42397d7b8b50905fcf500cbac50083ec64f8aa8a46c56a8b04ff22d4700e50",
+      "size_bytes": 268,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 86,
+          "content_hash": "sha256:0d6890f32a99e3209a07c3f4c369baaf394ba851238bf084e7f5c60938faf655"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 182,
+          "content_hash": "sha256:49289a92fc3a62e40e97d542b7e973de3a6b9536ba56e4f8c4019ce00fb6abaf"
+        }
+      ]
+    },
+    {
+      "kind": "Table",
+      "version": "chartbook/v1",
+      "id": "equities_and_vol:table/equities_vol_indicators",
+      "ref": {
+        "pipeline": "equities_and_vol",
+        "kind": "table",
+        "name": "equities_vol_indicators"
+      },
+      "pipeline": "equities_and_vol",
+      "location": {
+        "kind": "table_bundle",
+        "data_format": "csv",
+        "data_path": "./tables/equities_vol_indicators.csv",
+        "display_path": "./_output/equities_vol_indicators.tex",
+        "key_cols": [
+          "section",
+          "part"
+        ]
+      },
+      "name": "Equities & Volatility Summary Indicators",
+      "description": "Key Mid-Year 2026 indicators for Equities & Volatility.",
+      "tags": [
+        "Equities & Volatility"
+      ],
+      "spec_hash": "sha256:2c1f90bdcf753a542ea0ebc6f162abeae2e2b5b25178104915d224ec21ee75e2",
+      "content_hash": "sha256:0b3578e70c6c90ac71af42f483bd2066abd3c054ff2e65542d852433aece0f69",
+      "size_bytes": 988,
+      "files": [
+        {
+          "path": "data.csv",
+          "size_bytes": 896,
+          "content_hash": "sha256:964c4ca9d0f33ded8162657dd1a6bbe1398e901139c5357749a2037442eab96d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 92,
+          "content_hash": "sha256:2c1f90bdcf753a542ea0ebc6f162abeae2e2b5b25178104915d224ec21ee75e2"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/ample_reserves_end_qt",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "ample_reserves_end_qt"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/ample_reserves_end_qt.toml"
+      },
+      "spec_hash": "sha256:d13937ec5f59b15ee63801c27ba1c02b073823ace06ac7418031876f0a6bf63b",
+      "content_hash": "sha256:eb55108f68bce8185304011b04e1e31603853e6e87cdd5caa8f4e8f63d5c15e3",
+      "size_bytes": 326,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 138,
+          "content_hash": "sha256:a7a0a4c292b89eca8676e0864fbbf5c4477012990e03e0ab8d9dcc8d4913fba0"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 188,
+          "content_hash": "sha256:d13937ec5f59b15ee63801c27ba1c02b073823ace06ac7418031876f0a6bf63b"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/banking_stability_link",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "banking_stability_link"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/banking_stability_link.toml"
+      },
+      "spec_hash": "sha256:e9a28e5972d8552d9bf2e8930215a3ee1cff8ad1c072acf4c40083d58e304abd",
+      "content_hash": "sha256:55b0591bf0576229253eb28290300e00b330a7b64a0ae28ebea4397320202571",
+      "size_bytes": 383,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 185,
+          "content_hash": "sha256:d4e8ff49acc0df439e35e06a91403b6616c0ac99c4cae5d61782e06174e5371d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 198,
+          "content_hash": "sha256:e9a28e5972d8552d9bf2e8930215a3ee1cff8ad1c072acf4c40083d58e304abd"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/cre_size_divergence",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "cre_size_divergence"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/cre_size_divergence.toml"
+      },
+      "spec_hash": "sha256:a1c241679fd3265fc042dff99d73a2808295ae9fc6b34b959768ec5e78692cfa",
+      "content_hash": "sha256:060927434adecb179c4311b46321a69d2868e8e4874e4d4163bf90316fe81afc",
+      "size_bytes": 396,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 180,
+          "content_hash": "sha256:9e4407787f45877f8c98a821e55076ddff1c4be96e132dd4e9fef89334c74185"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 216,
+          "content_hash": "sha256:a1c241679fd3265fc042dff99d73a2808295ae9fc6b34b959768ec5e78692cfa"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/deposit_outflow_past",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "deposit_outflow_past"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/deposit_outflow_past.toml"
+      },
+      "spec_hash": "sha256:95f5d2f84cb309846e35c1ab9d712eb9369f69f579ed6387a4d916c504667b75",
+      "content_hash": "sha256:2710ca48085e606c94552c9f0861d1c9df9161f9f77bb95b488467ba7429f92c",
+      "size_bytes": 208,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 47,
+          "content_hash": "sha256:c264a6979a3ec624cf7444ec4217870ea8e150fb311aee8fd96058a639ee853a"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 161,
+          "content_hash": "sha256:95f5d2f84cb309846e35c1ab9d712eb9369f69f579ed6387a4d916c504667b75"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/deposit_recovery",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "deposit_recovery"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/deposit_recovery.toml"
+      },
+      "spec_hash": "sha256:6d7d9cab77669423f064e2d449592ee62909e2aca25a700c89ab7ed53054cc47",
+      "content_hash": "sha256:cb85a67f15381fccce4472f026ac29efbb8df1ca66c326d3d587562056e828ec",
+      "size_bytes": 266,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 91,
+          "content_hash": "sha256:4f46f3ad027c6c5f901d5ea993a2d7177002258a1d78bbf01490ed14d79b502e"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 175,
+          "content_hash": "sha256:6d7d9cab77669423f064e2d449592ee62909e2aca25a700c89ab7ed53054cc47"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/large_bank_cre_rate",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "large_bank_cre_rate"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/large_bank_cre_rate.toml"
+      },
+      "spec_hash": "sha256:b77784b4172d927b05f4fc7158639b7866909ae00af05b8bf72f8e22a7ccc618",
+      "content_hash": "sha256:66ef61812d0b3dfd22938e6dacd68be103bb75ddd642b4debe0dc2902a53c3e0",
+      "size_bytes": 271,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 92,
+          "content_hash": "sha256:34d5a2cec925119cf3461013a92ea7de1719a2f6c930fa53d5863eb5140edfdf"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 179,
+          "content_hash": "sha256:b77784b4172d927b05f4fc7158639b7866909ae00af05b8bf72f8e22a7ccc618"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/mmf_absorbed_tbills",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "mmf_absorbed_tbills"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/mmf_absorbed_tbills.toml"
+      },
+      "spec_hash": "sha256:65c6bb2ff8998354619e380f473c30021db898ab22a6f11a01f427bf91e076ef",
+      "content_hash": "sha256:eddd7c6c8202f00b071441500f2986c22e906fa7e7da1d4a62cad84f98770bc9",
+      "size_bytes": 309,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 133,
+          "content_hash": "sha256:6eb4ed6b168237a9c56e48c39dd300cb891dbd2b178c537d014cacec77d9ddd4"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 176,
+          "content_hash": "sha256:65c6bb2ff8998354619e380f473c30021db898ab22a6f11a01f427bf91e076ef"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/mmf_record",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "mmf_record"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/mmf_record.toml"
+      },
+      "spec_hash": "sha256:8c49736722fbfc273a768e399d935d65522094771b6bd17f1e2239d4cb71eb58",
+      "content_hash": "sha256:f304ccd891cefd943d26d74c54de99c3f9db89d7e0ce704e1bcd74bbc1638957",
+      "size_bytes": 184,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 42,
+          "content_hash": "sha256:a0b587d095623417398c217cdb76622aaa966ba3606f3811152fc98810e26def"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 142,
+          "content_hash": "sha256:8c49736722fbfc273a768e399d935d65522094771b6bd17f1e2239d4cb71eb58"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/on_rrp_drain",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "on_rrp_drain"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/on_rrp_drain.toml"
+      },
+      "spec_hash": "sha256:4239767a2428a90526185df797a1b762ca94933ea6ad5ae9b1d59b5f2370c6e5",
+      "content_hash": "sha256:e4897fc5f4e92da1b05194e13a59d66523ad659c924fc6fb2c36ccd97c10de2a",
+      "size_bytes": 259,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 91,
+          "content_hash": "sha256:0d573a4a7e68d7a733f76d92b91989bad1b4a7a955c525b489cad51af816006e"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 168,
+          "content_hash": "sha256:4239767a2428a90526185df797a1b762ca94933ea6ad5ae9b1d59b5f2370c6e5"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/qt_runoff",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "qt_runoff"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/qt_runoff.toml"
+      },
+      "spec_hash": "sha256:c23b64f11ade9e0a537f6c62f1dbc64d6b859d8a48a0757f11846ea779c89c74",
+      "content_hash": "sha256:ebf59d34a4893e02f7e99e1a150d50fc63544313e4154a0fb814fdf06a9c9588",
+      "size_bytes": 270,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 91,
+          "content_hash": "sha256:2d9ed9517d102c8663dc72f7a25fc6c6528db6ef26583677c9628555ca694def"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 179,
+          "content_hash": "sha256:c23b64f11ade9e0a537f6c62f1dbc64d6b859d8a48a0757f11846ea779c89c74"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/reserves_floor",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "reserves_floor"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/reserves_floor.toml"
+      },
+      "spec_hash": "sha256:a2d8f5bf0132c2087717c10dc81f233501f1703d950aa422faabcc4d290a9b03",
+      "content_hash": "sha256:9d7092ffcc371ac065e95891478c38ff8ac049b1f1bb142d15e4371d9e415030",
+      "size_bytes": 210,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 47,
+          "content_hash": "sha256:ec4644ec50f008acf47736a8763a3d636f955a641724ec3f2737df229ce1815a"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 163,
+          "content_hash": "sha256:a2d8f5bf0132c2087717c10dc81f233501f1703d950aa422faabcc4d290a9b03"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "financial_system:claim/small_bank_cre_rate",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "claim",
+        "name": "small_bank_cre_rate"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/small_bank_cre_rate.toml"
+      },
+      "spec_hash": "sha256:e7894dff682c33bfc416d753c5ae885be56fbfbb3861d1bf6fc8a757e49c1789",
+      "content_hash": "sha256:946e04c591e697f8e02c5c5f7b2134240f078c37991c4e49ca3b9ad1a2b6b297",
+      "size_bytes": 203,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 48,
+          "content_hash": "sha256:2ff17e2d7814779d76287a7a934e20740dad92f7b7c87230677153552276c999"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 155,
+          "content_hash": "sha256:e7894dff682c33bfc416d753c5ae885be56fbfbb3861d1bf6fc8a757e49c1789"
+        }
+      ]
+    },
+    {
+      "kind": "Table",
+      "version": "chartbook/v1",
+      "id": "financial_system:table/financial_system_indicators",
+      "ref": {
+        "pipeline": "financial_system",
+        "kind": "table",
+        "name": "financial_system_indicators"
+      },
+      "pipeline": "financial_system",
+      "location": {
+        "kind": "table_bundle",
+        "data_format": "csv",
+        "data_path": "./tables/financial_system_indicators.csv",
+        "display_path": "./_output/financial_system_indicators.tex",
+        "key_cols": [
+          "section",
+          "part"
+        ]
+      },
+      "name": "Financial System Summary Indicators",
+      "description": "Key Mid-Year 2026 indicators for Financial System.",
+      "tags": [
+        "Financial System"
+      ],
+      "spec_hash": "sha256:562de45173ac49c271699afd00da87bc8e232b86ea74eaab5fc2955f68c05ff3",
+      "content_hash": "sha256:345241b2b1a88d62d5f56b7662462a619729545f8a162dd2b7719a2cac3dfc91",
+      "size_bytes": 631,
+      "files": [
+        {
+          "path": "data.csv",
+          "size_bytes": 535,
+          "content_hash": "sha256:9c2c033e59c2151d5cd909e34dd8f105b5153c2d8650402ba8b9660b5fcf74c0"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 96,
+          "content_hash": "sha256:562de45173ac49c271699afd00da87bc8e232b86ea74eaab5fc2955f68c05ff3"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/bill_carry",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "bill_carry"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/bill_carry.toml"
+      },
+      "spec_hash": "sha256:5922c93cb4bfa09763947f9cd93b8a0715f255a01f7fc08e23ee7461805a768d",
+      "content_hash": "sha256:b8874a18ee8bfe26609ecd2b22b6036a0461657bfffd35fa9ff60f8477af58a5",
+      "size_bytes": 189,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 43,
+          "content_hash": "sha256:6af89e494e84c9c2fa30c2bb878df8c080895575fce4e7d29fc11577de5faa1c"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 146,
+          "content_hash": "sha256:5922c93cb4bfa09763947f9cd93b8a0715f255a01f7fc08e23ee7461805a768d"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/bills_edge",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "bills_edge"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/bills_edge.toml"
+      },
+      "spec_hash": "sha256:e5414dde8d17cf9daa566bd359d341128e5ff4b2f33f6cbadcd38ba5127f8392",
+      "content_hash": "sha256:1f144f14afcd12ed5e2f5018fa500eb41bd2c1ec6366430271540120b3a26615",
+      "size_bytes": 332,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 135,
+          "content_hash": "sha256:8fec519c5b297b5fcc020de5714540cdb8bfc9a8fcc5f026265ec3daa6a1a82a"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 197,
+          "content_hash": "sha256:e5414dde8d17cf9daa566bd359d341128e5ff4b2f33f6cbadcd38ba5127f8392"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/bills_outperform",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "bills_outperform"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/bills_outperform.toml"
+      },
+      "spec_hash": "sha256:8f5fd8a2852802fd0391479718d923432999b03c50f0d6bdac957c68f802b4c5",
+      "content_hash": "sha256:0ecdf688141708294136c896abcf37d32ade7b682fec9bf4ce807f12ea4afdca",
+      "size_bytes": 266,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 92,
+          "content_hash": "sha256:0d108ca701c8bc7db4b664a421c541eab69b9a7d66aa4393e688e6ab2f53d604"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 174,
+          "content_hash": "sha256:8f5fd8a2852802fd0391479718d923432999b03c50f0d6bdac957c68f802b4c5"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/cdx_hy_vs_ig",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "cdx_hy_vs_ig"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/cdx_hy_vs_ig.toml"
+      },
+      "spec_hash": "sha256:81dc49aa228afd436b2bcd67990fe917176e9ca37cb900da019bafcc0b45eb0f",
+      "content_hash": "sha256:dd522003a449ec212c31ce30b7bf5c7c488faa807efb187c663d568c19ee0449",
+      "size_bytes": 245,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 79,
+          "content_hash": "sha256:58ab68e78c3c370d538a03085975edad33ee7fe4a08d9111b6c7026e6d5a65ab"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 166,
+          "content_hash": "sha256:81dc49aa228afd436b2bcd67990fe917176e9ca37cb900da019bafcc0b45eb0f"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/cdx_spread_carry",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "cdx_spread_carry"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/cdx_spread_carry.toml"
+      },
+      "spec_hash": "sha256:36b04a95caae5c95ee79510e22b30fbbbf36dff07b24c91e54c49891fbb0cccd",
+      "content_hash": "sha256:fe916d4682296342b33fc0c323ed923fa88b472861a38770a1f8343da54a7a77",
+      "size_bytes": 189,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 42,
+          "content_hash": "sha256:98b94914e6eade7f94ae7b9c70de3fb53a9dd99831939c932565c1940be27d1d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 147,
+          "content_hash": "sha256:36b04a95caae5c95ee79510e22b30fbbbf36dff07b24c91e54c49891fbb0cccd"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/credit_easing_winner",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "credit_easing_winner"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/credit_easing_winner.toml"
+      },
+      "spec_hash": "sha256:b19120758429cd8b1b25662fce52f1d047834614bcb0a433289ec8974a522bcb",
+      "content_hash": "sha256:3f6938e9c29c925b255822fcceb108d0de6a77d078b8df23e5d13c0b9d1ad910",
+      "size_bytes": 389,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 170,
+          "content_hash": "sha256:a68235bf435800349c50e51f6dffe5fc29263cfddf0307b8d24cac7fa8546afe"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 219,
+          "content_hash": "sha256:b19120758429cd8b1b25662fce52f1d047834614bcb0a433289ec8974a522bcb"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/credit_risk_consistent",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "credit_risk_consistent"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/credit_risk_consistent.toml"
+      },
+      "spec_hash": "sha256:b133630dcfed5ece1a300b1fdc9886cca03c6b8992553bdf33c6edde1c5e2978",
+      "content_hash": "sha256:1122cc8bf1185bc89d87839d0d12e25e711c1e2857f92a0f8f7ff46157df2f05",
+      "size_bytes": 334,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 163,
+          "content_hash": "sha256:be9bfdbff644da9e53b0d9bd094d5f2e68d9c1136869728e9501ff40a1b08810"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 171,
+          "content_hash": "sha256:b133630dcfed5ece1a300b1fdc9886cca03c6b8992553bdf33c6edde1c5e2978"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/curve_policy_link",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "curve_policy_link"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/curve_policy_link.toml"
+      },
+      "spec_hash": "sha256:8dd974d6be5d501bf1ff4f264955eb44581979e1423363bbb1291b25cc702cf3",
+      "content_hash": "sha256:9b9bccb453820ea6ea1ee14f072d67033c5db7f21ab38de3b923c0e6af3d87d9",
+      "size_bytes": 359,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 181,
+          "content_hash": "sha256:a8338c26bf28f804a9b94e78f47fec2c4ae6d1618b5e97278a5f1a22eee192ff"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 178,
+          "content_hash": "sha256:8dd974d6be5d501bf1ff4f264955eb44581979e1423363bbb1291b25cc702cf3"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/curve_uninversion",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "curve_uninversion"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/curve_uninversion.toml"
+      },
+      "spec_hash": "sha256:7c67e2513738bdbc63aeb9cdb57c0d11fddc22d24d461f343289fa65e3033088",
+      "content_hash": "sha256:c2e82c5d57314a47491e8e6d471884576abc80ad3bcab17599afc07d64ba7361",
+      "size_bytes": 260,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 90,
+          "content_hash": "sha256:717ca0e4b43699b161209b0ea70a206fd87b1ac3bb9cf80764abfdf149c02eee"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 170,
+          "content_hash": "sha256:7c67e2513738bdbc63aeb9cdb57c0d11fddc22d24d461f343289fa65e3033088"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/duration_drag",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "duration_drag"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/duration_drag.toml"
+      },
+      "spec_hash": "sha256:8a281daa829ac636823d50433231a3a3163b3523150ba53013f20f82a744a38a",
+      "content_hash": "sha256:6fca85ca5e8c1c86493cba1fe63c495399922419f1f46340e863abf298525795",
+      "size_bytes": 373,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 177,
+          "content_hash": "sha256:94e2324a67fe41307177ba2ac314b2a848a8e9a7e4f43db2b6a4686d9021f856"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 196,
+          "content_hash": "sha256:8a281daa829ac636823d50433231a3a3163b3523150ba53013f20f82a744a38a"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/front_end_led",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "front_end_led"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/front_end_led.toml"
+      },
+      "spec_hash": "sha256:23adae9338d40215610309cac8c836680e8f4e57973b523594373bd0e3365813",
+      "content_hash": "sha256:adbfdd007dc58bea79e2e2141bbbe1016c8c423808958622de2beb1d9b8fedab",
+      "size_bytes": 185,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 46,
+          "content_hash": "sha256:c4c4af81ff04b2d75726379802b4c225580e7234dac2f76ef904bdf454ff4716"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 139,
+          "content_hash": "sha256:23adae9338d40215610309cac8c836680e8f4e57973b523594373bd0e3365813"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/hy_annualized",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "hy_annualized"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/hy_annualized.toml"
+      },
+      "spec_hash": "sha256:d52ce1684536a23678313fbdf052e9227cb501a3ba3202ae2963a5de0056fb44",
+      "content_hash": "sha256:723954c473a369a50781462a41459d0f50775c4c464078a0cc80b5d450ae42c7",
+      "size_bytes": 192,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 40,
+          "content_hash": "sha256:0ebb508f7ad1ea8a06ba9633488a57df120a3d73df75e5b08ab8839f9a9b2bcd"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 152,
+          "content_hash": "sha256:d52ce1684536a23678313fbdf052e9227cb501a3ba3202ae2963a5de0056fb44"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/hy_outperforms_ig",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "hy_outperforms_ig"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/hy_outperforms_ig.toml"
+      },
+      "spec_hash": "sha256:f9cbcc185080dae4c6b8d7a46397362562a47712b357bd2482aef26057f771ba",
+      "content_hash": "sha256:2520ffe03ce7c962bca124e5d1275b31688c5f49aafe959e315eb649a3d8a840",
+      "size_bytes": 262,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 85,
+          "content_hash": "sha256:0822e587dec9758ceb9b854187740efb52af8374f8f845575df6df287c3e9e53"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 177,
+          "content_hash": "sha256:f9cbcc185080dae4c6b8d7a46397362562a47712b357bd2482aef26057f771ba"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/long_bond_drawdown",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "long_bond_drawdown"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/long_bond_drawdown.toml"
+      },
+      "spec_hash": "sha256:f34985f0d545469a2a80f52f0c73bfa5dec414c61219834f91b9080e29249d31",
+      "content_hash": "sha256:f84b3c1052940d12151f93d79d73d02cd2cba59f819f77a1ad9727ecbcee3ffa",
+      "size_bytes": 195,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 44,
+          "content_hash": "sha256:a97bac05b632be2da550cac4b900849a50ff1686eaf49a467ba44b264a501a8a"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 151,
+          "content_hash": "sha256:f34985f0d545469a2a80f52f0c73bfa5dec414c61219834f91b9080e29249d31"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/long_bond_recovery",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "long_bond_recovery"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/long_bond_recovery.toml"
+      },
+      "spec_hash": "sha256:b6073ddc1ed5d5d111b85a564152330117c7a6557b2b7eafdc9246be76ea28df",
+      "content_hash": "sha256:6e23cdd57d60d067222b10426ad9011e949eb09da9ee2f356d601eb082f102c9",
+      "size_bytes": 260,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 87,
+          "content_hash": "sha256:f3e921bd604e199a236f68ab44aa4257ffc6c48307c18219b7f6341cfc3f9ccd"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 173,
+          "content_hash": "sha256:b6073ddc1ed5d5d111b85a564152330117c7a6557b2b7eafdc9246be76ea28df"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/otr_normal",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "otr_normal"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/otr_normal.toml"
+      },
+      "spec_hash": "sha256:ecbc11bcf51024a82b85da672ab79418af8573afa8afef04fd5c30037b1d3853",
+      "content_hash": "sha256:efc3f1fc2acc545ec0ae996fa4e0a0c07b85452aff8dcead9d0f1e9ea83d3cd6",
+      "size_bytes": 182,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 40,
+          "content_hash": "sha256:60f7f3e27d5cc3a67e5e4292c27eb8ea43bf2375c17b1ac7c4b627a748707067"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 142,
+          "content_hash": "sha256:ecbc11bcf51024a82b85da672ab79418af8573afa8afef04fd5c30037b1d3853"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/otr_stress_comp",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "otr_stress_comp"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/otr_stress_comp.toml"
+      },
+      "spec_hash": "sha256:1434804794ac5f511d1601e165cc3344eb149fa6b2cb0d2cd08cfb0535e29dc5",
+      "content_hash": "sha256:10a391e52dd0e6c40660d42298c960dd440c95ae2b6b082017f6b7b2f85338a8",
+      "size_bytes": 259,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 85,
+          "content_hash": "sha256:c5908d12850122635c479de682269436326a7f8a1ab037a692d4abf64cb7fe7f"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 174,
+          "content_hash": "sha256:1434804794ac5f511d1601e165cc3344eb149fa6b2cb0d2cd08cfb0535e29dc5"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/policy_stepdown",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "policy_stepdown"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/policy_stepdown.toml"
+      },
+      "spec_hash": "sha256:52dc7289da5bcd8589a5361b15cbcf43ae96aef12a35a178049b9791af5e9658",
+      "content_hash": "sha256:ba6199022275f35ab8e966b01fb6f374772d543907bae1c47e3132d2b87004b6",
+      "size_bytes": 256,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 90,
+          "content_hash": "sha256:9e6a287e84d1ebe1b0fe40d2a863b04d5a88556a0383ae627b26098a26e74e77"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 166,
+          "content_hash": "sha256:52dc7289da5bcd8589a5361b15cbcf43ae96aef12a35a178049b9791af5e9658"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/smooth_policy_transmission",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "smooth_policy_transmission"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/smooth_policy_transmission.toml"
+      },
+      "spec_hash": "sha256:f572c00b1f5c45695f080d556f798bbc66933c5db36e859e34d680b028c2db62",
+      "content_hash": "sha256:1e040570043c5798a798f329b5fbee544f7b3417d704ac46cd83a5f9f55406e2",
+      "size_bytes": 326,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 135,
+          "content_hash": "sha256:dd717eb38bafb916f3a74c4d6fda64c93a71c72d531c1fae37422af37fc280f3"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 191,
+          "content_hash": "sha256:f572c00b1f5c45695f080d556f798bbc66933c5db36e859e34d680b028c2db62"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/sofr_inside_band",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "sofr_inside_band"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/sofr_inside_band.toml"
+      },
+      "spec_hash": "sha256:2e8c031c81dd9cb7814703d9ae710d13b09f5956abba68d338972eaa5d9951a1",
+      "content_hash": "sha256:74255aae3f30213718037bb1ea982f50b08f0f573d8f3f46975628afae16762a",
+      "size_bytes": 181,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 45,
+          "content_hash": "sha256:d3dde69353c89b6a5b6db3c6c80fc6d0eae7876cd8c96c8e26ce3f639e2b62cb"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 136,
+          "content_hash": "sha256:2e8c031c81dd9cb7814703d9ae710d13b09f5956abba68d338972eaa5d9951a1"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:claim/treasury_plumbing_ok",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "claim",
+        "name": "treasury_plumbing_ok"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/treasury_plumbing_ok.toml"
+      },
+      "spec_hash": "sha256:979b4b20cb4739e35ecd94b1ea9d5bcdd119441e097ee1aa4d10b972c88cd9fa",
+      "content_hash": "sha256:8a2fc9db62e1a25032fa68cf13e5759f819d40bb5554668568c78b573ebc96c7",
+      "size_bytes": 354,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 170,
+          "content_hash": "sha256:5519dc104ebc0861e14458e14d8861ec55c2603810c42eb3f8080f6d4fd91af2"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 184,
+          "content_hash": "sha256:979b4b20cb4739e35ecd94b1ea9d5bcdd119441e097ee1aa4d10b972c88cd9fa"
+        }
+      ]
+    },
+    {
+      "kind": "Table",
+      "version": "chartbook/v1",
+      "id": "rates_and_credit:table/rates_credit_indicators",
+      "ref": {
+        "pipeline": "rates_and_credit",
+        "kind": "table",
+        "name": "rates_credit_indicators"
+      },
+      "pipeline": "rates_and_credit",
+      "location": {
+        "kind": "table_bundle",
+        "data_format": "csv",
+        "data_path": "./tables/rates_credit_indicators.csv",
+        "display_path": "./_output/rates_credit_indicators.tex",
+        "key_cols": [
+          "section",
+          "part"
+        ]
+      },
+      "name": "Rates & Credit Summary Indicators",
+      "description": "Key Mid-Year 2026 indicators for Rates & Credit.",
+      "tags": [
+        "Rates & Credit"
+      ],
+      "spec_hash": "sha256:553623a3a605a2f824f779d0130b4cbe62bd645d21e8298f335c5c1bf27caacf",
+      "content_hash": "sha256:fa5d28248aa1e2e7c99f9756e9b73f3773445e74e7dfadd0e3fb07c8cbebd384",
+      "size_bytes": 1009,
+      "files": [
+        {
+          "path": "data.csv",
+          "size_bytes": 917,
+          "content_hash": "sha256:ddec5047296a784d118266b7598b37b1b4ce0700849e59fde9f26df9fd60fb5d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 92,
+          "content_hash": "sha256:553623a3a605a2f824f779d0130b4cbe62bd645d21e8298f335c5c1bf27caacf"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/broad_dollar_fall",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "broad_dollar_fall"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/broad_dollar_fall.toml"
+      },
+      "spec_hash": "sha256:79e5f1df2065bb47998e35a5d739bf778783d773463da13891e03bde315e4473",
+      "content_hash": "sha256:370f24d79be82b37b105460c43ed907b28c044880667b68c0c8c1565a23742fe",
+      "size_bytes": 193,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 45,
+          "content_hash": "sha256:551925bee8938ce989d2f249f6fba90e7bd7d2529af44076749445d05e70c955"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 148,
+          "content_hash": "sha256:79e5f1df2065bb47998e35a5d739bf778783d773463da13891e03bde315e4473"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/core_cpi_level",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "core_cpi_level"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/core_cpi_level.toml"
+      },
+      "spec_hash": "sha256:92672294d8fc2fddfebea19829263fd4709d86d44240c789ae7135e8ac8f1a45",
+      "content_hash": "sha256:1c726f24939fe8b018850a76ce9fc4599ba91d37d548523e93c5bf79039cc515",
+      "size_bytes": 211,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 41,
+          "content_hash": "sha256:351397190483055b34a50b8b735d86dd77301e11ae49a0c3b0aef3cc738cefe8"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 170,
+          "content_hash": "sha256:92672294d8fc2fddfebea19829263fd4709d86d44240c789ae7135e8ac8f1a45"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/core_services_goods",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "core_services_goods"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/core_services_goods.toml"
+      },
+      "spec_hash": "sha256:28fcc8835c90ef4de42502f8fd30a0183b8f7738fdf03ee2d912aa26e82ab0e2",
+      "content_hash": "sha256:2173f52f793d4289c0a658d0354b34753e640213edbb7a325726234aaabc2cbd",
+      "size_bytes": 249,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 87,
+          "content_hash": "sha256:880af82e580d18ed4e1335e6993159c8d72edbc783342135ff7ffd8a91cdac90"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 162,
+          "content_hash": "sha256:28fcc8835c90ef4de42502f8fd30a0183b8f7738fdf03ee2d912aa26e82ab0e2"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/cpi_peak",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "cpi_peak"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/cpi_peak.toml"
+      },
+      "spec_hash": "sha256:569b4e1427dc294b502e05fe4d72c88f90713a0f811fef7be8d88cffe767d0d1",
+      "content_hash": "sha256:f001abafbde8b852058363c4092a4b31679955e8e4c292e4dea7117b554779b7",
+      "size_bytes": 205,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 42,
+          "content_hash": "sha256:3f835f3ba6443f41a315215b9bc4c9df6f7b31a4e8484f1e1374d7a51e5e8232"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 163,
+          "content_hash": "sha256:569b4e1427dc294b502e05fe4d72c88f90713a0f811fef7be8d88cffe767d0d1"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/cpi_reaccel",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "cpi_reaccel"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/cpi_reaccel.toml"
+      },
+      "spec_hash": "sha256:2a2cc1b83ccef9b8cf464205bd1c2ca6a9d4422d86e1cd0dcb63b08f13852643",
+      "content_hash": "sha256:890f368bcafdb3c2ae91b924936a6039b019df500f84a90239e538497b80363a",
+      "size_bytes": 245,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 80,
+          "content_hash": "sha256:430fab3b08b9738504f9c619ff2b987b7881739d074734f4368474ccb21ea585"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 165,
+          "content_hash": "sha256:2a2cc1b83ccef9b8cf464205bd1c2ca6a9d4422d86e1cd0dcb63b08f13852643"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/cpi_target_gap",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "cpi_target_gap"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/cpi_target_gap.toml"
+      },
+      "spec_hash": "sha256:d0bbd93005489209217a3a87479f206ef7c95181d5bd927d740558428addf1e6",
+      "content_hash": "sha256:131725e8dcdd51d7906b82e68d174972bac8e5507fccd3832554318486af6cf5",
+      "size_bytes": 325,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 163,
+          "content_hash": "sha256:3c2c5699e35075c9c490a7c4e018da4b94c1c0cfad9fc4fc69bada41374657d5"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 162,
+          "content_hash": "sha256:d0bbd93005489209217a3a87479f206ef7c95181d5bd927d740558428addf1e6"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/debt_rollover_cost",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "debt_rollover_cost"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/debt_rollover_cost.toml"
+      },
+      "spec_hash": "sha256:821751d2be91f7d8b2850c7305cc251038ab1ac6aaa966a03570693c4a78a3be",
+      "content_hash": "sha256:697c3416822d32a66ea6c065352843432d0977b07745ff243a9c03a11bc3641f",
+      "size_bytes": 204,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 43,
+          "content_hash": "sha256:5e1e795c870c997f82309e900352a18969c5f39301323977995cff2fa9ee473e"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 161,
+          "content_hash": "sha256:821751d2be91f7d8b2850c7305cc251038ab1ac6aaa966a03570693c4a78a3be"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/gdp_dispersion",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "gdp_dispersion"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/gdp_dispersion.toml"
+      },
+      "spec_hash": "sha256:8ea88ed195bb2d7d52d59f1347b5c55ff270d0af891341195fb7bb6f42cd7d0d",
+      "content_hash": "sha256:3c07871e3d6b902bafbbc5de61968ef1a408addcc857992b8c19cf4dfc690920",
+      "size_bytes": 346,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 170,
+          "content_hash": "sha256:2bde028d06905597378efa964cd164ea204661ffdd56e97c0caf1717617fdacb"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 176,
+          "content_hash": "sha256:8ea88ed195bb2d7d52d59f1347b5c55ff270d0af891341195fb7bb6f42cd7d0d"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/gdp_swings",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "gdp_swings"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/gdp_swings.toml"
+      },
+      "spec_hash": "sha256:05705efb040e57a9f5070004db69f8c327bdb61074e9dd1653455d6a7205b1a1",
+      "content_hash": "sha256:db949532f1ed6880f5b2d51237d448bae74986528dd2b7edf3e7c8ea0d899f29",
+      "size_bytes": 263,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 87,
+          "content_hash": "sha256:47b87ba73fd140eac0e1d6c1540de6f0b5af7fbe22b2ae8403f9046ab0064c7e"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 176,
+          "content_hash": "sha256:05705efb040e57a9f5070004db69f8c327bdb61074e9dd1653455d6a7205b1a1"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/gdp_trend",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "gdp_trend"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/gdp_trend.toml"
+      },
+      "spec_hash": "sha256:2b60fb8f77861d51f5e1acc9b09f1e2240f540728c63f385070e9d26faf8ddef",
+      "content_hash": "sha256:b327f2f3ac7fd7aa0d3782887b7b9c61490a591b0eda1e9f9cbc4c751ed90674",
+      "size_bytes": 182,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 42,
+          "content_hash": "sha256:4eb82d199598a8218f0962d720544bcac1a50536504bf7af91d10d75cb335de0"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 140,
+          "content_hash": "sha256:2b60fb8f77861d51f5e1acc9b09f1e2240f540728c63f385070e9d26faf8ddef"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/headline_core_wedge",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "headline_core_wedge"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/headline_core_wedge.toml"
+      },
+      "spec_hash": "sha256:7203d6678a8c9de6dffbf5be70a5313e9c88d2203e17131259d0d71221d69427",
+      "content_hash": "sha256:8101739487bc567d05be8b3ca9b1553221dc8f42f048a7a8b06e07f83f776d32",
+      "size_bytes": 396,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 212,
+          "content_hash": "sha256:0d4a6d0673f7746ce4099e8cdc268aae952c35c126890a22dab289071ff47c85"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 184,
+          "content_hash": "sha256:7203d6678a8c9de6dffbf5be70a5313e9c88d2203e17131259d0d71221d69427"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/hires_slowdown",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "hires_slowdown"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/hires_slowdown.toml"
+      },
+      "spec_hash": "sha256:cea5abfcf7b6b30d03a5cfe88fa7a415fbf92ea35435e6e350193e67686f1f16",
+      "content_hash": "sha256:6d340c02f8d665e6c09991a0e0dac7e8d6b7665f657e751abf4acd1938ff5c0d",
+      "size_bytes": 259,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 86,
+          "content_hash": "sha256:1bd3e0994e0d28a7f43b5c19c4cb8a9334d03f4c7369415b3566de005ac8ae6c"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 173,
+          "content_hash": "sha256:cea5abfcf7b6b30d03a5cfe88fa7a415fbf92ea35435e6e350193e67686f1f16"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/housing_lockin",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "housing_lockin"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/housing_lockin.toml"
+      },
+      "spec_hash": "sha256:a01eb592b5b8b407a4fcc257647fafeacae4194009e371e6c2da383069dbbc5a",
+      "content_hash": "sha256:c18520e61dfc8f305de1e2241055dedf8bd7c323e595dea6a803d9e8b08cfee5",
+      "size_bytes": 298,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 91,
+          "content_hash": "sha256:1ed55f26771f01188a86120e98781e9aa5daee73b6eb5ea4fcd67f54f6271cf1"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 207,
+          "content_hash": "sha256:a01eb592b5b8b407a4fcc257647fafeacae4194009e371e6c2da383069dbbc5a"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/income_saving",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "income_saving"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/income_saving.toml"
+      },
+      "spec_hash": "sha256:b3f0db3b6f4303f6c02e60d5cc319c54750c66520a0aadac46dbb0cc9c79740a",
+      "content_hash": "sha256:d72c59d823e529531128d92c95ae40f115e127e3b15cb3b214226e226c36f227",
+      "size_bytes": 265,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 84,
+          "content_hash": "sha256:95d4ce5232d269056cfb9226e68fee942f6c1feae54bcae5e915e264b7c1900c"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 181,
+          "content_hash": "sha256:b3f0db3b6f4303f6c02e60d5cc319c54750c66520a0aadac46dbb0cc9c79740a"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/interest_burden_rise",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "interest_burden_rise"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/interest_burden_rise.toml"
+      },
+      "spec_hash": "sha256:6e579c9a9b012151b727894202d78d5543ef364da9052b4e9cbfaccb571cbf7d",
+      "content_hash": "sha256:522128175f4266a39b60f9ccc52dc674e42748032121fe0c3937c7f514d78be5",
+      "size_bytes": 359,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 172,
+          "content_hash": "sha256:5068304ccab194ffd9abe42c2b4a9fc936926425dba9ca633946d897962af667"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 187,
+          "content_hash": "sha256:6e579c9a9b012151b727894202d78d5543ef364da9052b4e9cbfaccb571cbf7d"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/interest_gdp_now",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "interest_gdp_now"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/interest_gdp_now.toml"
+      },
+      "spec_hash": "sha256:52b37c21d1dc7578ca5a02234d60f0431d0f7fde22d89ac5682067a0af2f7673",
+      "content_hash": "sha256:40666a3cca11480a061f8b7df2537d2b17bb730a91351efa6706a270ff6204b8",
+      "size_bytes": 276,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 90,
+          "content_hash": "sha256:b29464fdc605e88c41548079e09545bb097e17953f79b6538ae9733008e7ef35"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 186,
+          "content_hash": "sha256:52b37c21d1dc7578ca5a02234d60f0431d0f7fde22d89ac5682067a0af2f7673"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/layoffs_quits",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "layoffs_quits"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/layoffs_quits.toml"
+      },
+      "spec_hash": "sha256:4ee546963030e7a8cd3c178ab56ac4d397290f027589ce0ac0c0138684776c9a",
+      "content_hash": "sha256:7eaf57f37892c60739ddba5b9349f0aa61150c4e6277dd8f70659cdb7259c3ce",
+      "size_bytes": 257,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 88,
+          "content_hash": "sha256:988c870b5d2c61864e6a49db852d49ad085947507da15edf6629bdbcc82d86a0"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 169,
+          "content_hash": "sha256:4ee546963030e7a8cd3c178ab56ac4d397290f027589ce0ac0c0138684776c9a"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/low_hire_low_fire",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "low_hire_low_fire"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/low_hire_low_fire.toml"
+      },
+      "spec_hash": "sha256:6e93f3d79b4ff1e6f28c736cd4377dff9d080190669289f557f4b670f63faa5a",
+      "content_hash": "sha256:09a73b16b9ceb5f4ac012dbd290696d8921e69c63ebb6f04335f3f750fbe30de",
+      "size_bytes": 447,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 216,
+          "content_hash": "sha256:1b65be124a05159a54c496b2c7eed9f01764cc5adba8a783ba1df224aa36a82d"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 231,
+          "content_hash": "sha256:6e93f3d79b4ff1e6f28c736cd4377dff9d080190669289f557f4b670f63faa5a"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/mortgage_level",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "mortgage_level"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/mortgage_level.toml"
+      },
+      "spec_hash": "sha256:396c71d5b84623f473c96b581d34aad212d29cda4ae94152876703b194eb014f",
+      "content_hash": "sha256:b466cf6b4b8051a1636b6e82adb4d080fd7a56ecc07e88ddb757e7fa1f45cfe5",
+      "size_bytes": 271,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 83,
+          "content_hash": "sha256:e19644a62d19d7e0b9ee39f0ffc72a2baeda0fca95a7c92b55d1cb9026ab9de9"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 188,
+          "content_hash": "sha256:396c71d5b84623f473c96b581d34aad212d29cda4ae94152876703b194eb014f"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/mortgage_lockin_link",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "mortgage_lockin_link"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/mortgage_lockin_link.toml"
+      },
+      "spec_hash": "sha256:9f9546e5f59e3c7e15fe9cb853bc8e2a2accd314bd4b99cbcd22c3821acc3bca",
+      "content_hash": "sha256:328b4e83caf4305cd6b64c37e0702ad9d634183500af8a9d62ddf7041ccc538a",
+      "size_bytes": 371,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 174,
+          "content_hash": "sha256:98683dff5726ba7062c1741670ee4d95d51c02d89696c806c4fe396ef1dc8c4a"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 197,
+          "content_hash": "sha256:9f9546e5f59e3c7e15fe9cb853bc8e2a2accd314bd4b99cbcd22c3821acc3bca"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/nominal_wages",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "nominal_wages"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/nominal_wages.toml"
+      },
+      "spec_hash": "sha256:dc50bba4031ab23ba71930e8e1fdf60694f4a78240a0aac804c51088658158d3",
+      "content_hash": "sha256:475b60be1d4dd34bf8c8cabb51b198718f5c89ea4beddd854ee3ad97e21a9b4a",
+      "size_bytes": 192,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 45,
+          "content_hash": "sha256:50f2e3cf7cfbb0fdc49a19a16336af208771bf967e9fa240644cb0e3fd6048d9"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 147,
+          "content_hash": "sha256:dc50bba4031ab23ba71930e8e1fdf60694f4a78240a0aac804c51088658158d3"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/pce_growth",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "pce_growth"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/pce_growth.toml"
+      },
+      "spec_hash": "sha256:d0bc7ecad560d4241b46a4b5aa9946293c333b0e0c37c8bfb6e19f2fd08b28f7",
+      "content_hash": "sha256:1187c23d047945f71360a0359f194cde4c223a26e2cced8735cd59b8521fb07f",
+      "size_bytes": 197,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 40,
+          "content_hash": "sha256:534d7d346d4d73f32ceeae683067e29c12224cdd532dbc310024b937b4602a21"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 157,
+          "content_hash": "sha256:d0bc7ecad560d4241b46a4b5aa9946293c333b0e0c37c8bfb6e19f2fd08b28f7"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/real_wages",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "real_wages"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/real_wages.toml"
+      },
+      "spec_hash": "sha256:053112a57b61b7d95a0c3b092defebf27d58abacc42cae0de4287047495002f4",
+      "content_hash": "sha256:1b8561fccd5014f53e5c2cfc513f22d47a63a5a76e0d6089610ada499f49caa1",
+      "size_bytes": 255,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 88,
+          "content_hash": "sha256:99b96680adba58ad2904596e15ac6d29dd0375db0ddbb9a8a3cd1f6258cab7c6"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 167,
+          "content_hash": "sha256:053112a57b61b7d95a0c3b092defebf27d58abacc42cae0de4287047495002f4"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/spending_income_gap",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "spending_income_gap"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/spending_income_gap.toml"
+      },
+      "spec_hash": "sha256:b98db417a71b41a3a58faf7ce91ab91c36ef296e0c5be91df649ca05766f4846",
+      "content_hash": "sha256:ce49a19102b4b56d38c7b1deb6a046eb3095f6f07288147c94f4e045f626812b",
+      "size_bytes": 352,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 168,
+          "content_hash": "sha256:3f40c00d21688de21ad857b2e8cabfbdc3e4424b967a961e75f2efc9a871b022"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 184,
+          "content_hash": "sha256:b98db417a71b41a3a58faf7ce91ab91c36ef296e0c5be91df649ca05766f4846"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/tariff_trade_summary",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "tariff_trade_summary"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/tariff_trade_summary.toml"
+      },
+      "spec_hash": "sha256:5aaaf50dce23a62caf39afa099c4e6854de410f0a3885a284d1a82612b331014",
+      "content_hash": "sha256:3880aab5046ff2161943c2a74434c0871a2ee689b2cac0e52a5d0c7c71a252a1",
+      "size_bytes": 395,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 190,
+          "content_hash": "sha256:e332020eba1b55453713becf9d1dcc3ad1ee9a454916aaf3710c0507e6204a26"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 205,
+          "content_hash": "sha256:5aaaf50dce23a62caf39afa099c4e6854de410f0a3885a284d1a82612b331014"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/trade_deficit_swing",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "trade_deficit_swing"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/trade_deficit_swing.toml"
+      },
+      "spec_hash": "sha256:a26b836fb56ff78847db7d692741134e042bc6580756f2452b04d78ccee69ec9",
+      "content_hash": "sha256:fa7c6cfffa002fa70f0a59ae47f047655d592db9afeb12aa707daee26d7cef94",
+      "size_bytes": 355,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 145,
+          "content_hash": "sha256:5fa74e2f36e553c60d7b87c68dce4f7d5d982523e05af245eb95c4968e419779"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 210,
+          "content_hash": "sha256:a26b836fb56ff78847db7d692741134e042bc6580756f2452b04d78ccee69ec9"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/unemp_mid26",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "unemp_mid26"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/unemp_mid26.toml"
+      },
+      "spec_hash": "sha256:424300bf210ec7c6ae13a228d62bcbc6237e349fb53ca47c43e3c9379c88b1d7",
+      "content_hash": "sha256:c96b4f28a08925d3b88ff80e140bd6f133302f4d87e153c4738ae86192006d72",
+      "size_bytes": 252,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 85,
+          "content_hash": "sha256:988d59b207bf733efde41b6300411f01cfbcc1cd93362f329930a07f030a4493"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 167,
+          "content_hash": "sha256:424300bf210ec7c6ae13a228d62bcbc6237e349fb53ca47c43e3c9379c88b1d7"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/unemp_normalization",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "unemp_normalization"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/unemp_normalization.toml"
+      },
+      "spec_hash": "sha256:3a0b120933c218fa964141461088570b7e0a86c7b57fb56155f344261b6b0094",
+      "content_hash": "sha256:a5d505601708ab46124994b7fbe28a840af586fc1a0c38754cddb955f1d735bb",
+      "size_bytes": 356,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 167,
+          "content_hash": "sha256:2b8145d65ba4ec94ccef9f6cdc6a7432ae393799fb4ccb6ab415ab1c2e8ca024"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 189,
+          "content_hash": "sha256:3a0b120933c218fa964141461088570b7e0a86c7b57fb56155f344261b6b0094"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/unemp_trough",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "unemp_trough"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/unemp_trough.toml"
+      },
+      "spec_hash": "sha256:b632a9f48fce884e9dd300b55df8078439a1bdac7c85a0b3c92bfc4a16a82265",
+      "content_hash": "sha256:f99a5e557b36979358d17f2cf14f6290b4b6b91bd906e3be3d18b786d43d3556",
+      "size_bytes": 200,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 42,
+          "content_hash": "sha256:4c673039fa0ddaf6a7aea85b684d6a8feb476ab007fac95b4646f207459b6141"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 158,
+          "content_hash": "sha256:b632a9f48fce884e9dd300b55df8078439a1bdac7c85a0b3c92bfc4a16a82265"
+        }
+      ]
+    },
+    {
+      "kind": "Claim",
+      "version": "chartbook/v1",
+      "id": "real_economy:claim/wage_cushion_erosion",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "claim",
+        "name": "wage_cushion_erosion"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "claim",
+        "data_format": "toml",
+        "path": "./claims/wage_cushion_erosion.toml"
+      },
+      "spec_hash": "sha256:a731788cdbc18e5de6aaea9f750c645383653c439b4da2ee488779df92692b91",
+      "content_hash": "sha256:a1ae1cdbb2ac9157519e9a037e4f3d65d41319171035ad5c639a55afbd04a7f3",
+      "size_bytes": 336,
+      "files": [
+        {
+          "path": "data.toml",
+          "size_bytes": 175,
+          "content_hash": "sha256:fbdf222ce9162b61f49e81e1064871dbbb2571c883a9c60d6ebb1e666b9a4854"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 161,
+          "content_hash": "sha256:a731788cdbc18e5de6aaea9f750c645383653c439b4da2ee488779df92692b91"
+        }
+      ]
+    },
+    {
+      "kind": "Table",
+      "version": "chartbook/v1",
+      "id": "real_economy:table/real_economy_indicators",
+      "ref": {
+        "pipeline": "real_economy",
+        "kind": "table",
+        "name": "real_economy_indicators"
+      },
+      "pipeline": "real_economy",
+      "location": {
+        "kind": "table_bundle",
+        "data_format": "csv",
+        "data_path": "./tables/real_economy_indicators.csv",
+        "display_path": "./_output/real_economy_indicators.tex",
+        "key_cols": [
+          "section",
+          "part"
+        ]
+      },
+      "name": "Real Economy Summary Indicators",
+      "description": "Key Mid-Year 2026 indicators for Real Economy.",
+      "tags": [
+        "Real Economy"
+      ],
+      "spec_hash": "sha256:ae059666e84641c34b97110b1e88b607210f204d2e6a15605fcad8ebb59cb77b",
+      "content_hash": "sha256:475eb95a9bb5bd03f10257caa1e24ecf553679478b6f8548a790a7ed01b785ec",
+      "size_bytes": 1539,
+      "files": [
+        {
+          "path": "data.csv",
+          "size_bytes": 1442,
+          "content_hash": "sha256:cf15dad37deabd3873b8af95471ff4c153f26a52118b384c643ade7bb77686ff"
+        },
+        {
+          "path": "definition.json",
+          "size_bytes": 97,
+          "content_hash": "sha256:ae059666e84641c34b97110b1e88b607210f204d2e6a15605fcad8ebb59cb77b"
+        }
+      ]
+    }
+  ]
+}

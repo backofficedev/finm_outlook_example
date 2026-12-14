@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/trade_deficit_swing"
+target_hash = "sha256:a26b836fb56ff78847db7d692741134e042bc6580756f2452b04d78ccee69ec9"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:48Z"

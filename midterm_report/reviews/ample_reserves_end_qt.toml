@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/ample_reserves_end_qt"
+target_hash = "sha256:d13937ec5f59b15ee63801c27ba1c02b073823ace06ac7418031876f0a6bf63b"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:01:02Z"

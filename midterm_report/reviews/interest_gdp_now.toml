@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/interest_gdp_now"
+target_hash = "sha256:52b37c21d1dc7578ca5a02234d60f0431d0f7fde22d89ac5682067a0af2f7673"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:44Z"

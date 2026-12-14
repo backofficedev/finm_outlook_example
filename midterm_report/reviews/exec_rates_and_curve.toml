@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/exec_rates_and_curve"
+target_hash = "sha256:6bd5bc0737b416d5e141182f93beb4a4750a01d2f6f38692e75b48a929a554ee"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:23Z"

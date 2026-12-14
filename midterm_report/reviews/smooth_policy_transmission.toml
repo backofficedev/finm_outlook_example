@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_credit:claim/smooth_policy_transmission"
+target_hash = "sha256:f572c00b1f5c45695f080d556f798bbc66933c5db36e859e34d680b028c2db62"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:01:01Z"

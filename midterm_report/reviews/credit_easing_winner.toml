@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_credit:claim/credit_easing_winner"
+target_hash = "sha256:b19120758429cd8b1b25662fce52f1d047834614bcb0a433289ec8974a522bcb"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:57Z"

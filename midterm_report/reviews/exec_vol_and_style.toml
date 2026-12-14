@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/exec_vol_and_style"
+target_hash = "sha256:d8b8ce412dbbb016b5d2e218b3dd02f306c1deb0822f27de50d501e438fac586"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:23Z"

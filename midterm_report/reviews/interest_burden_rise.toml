@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/interest_burden_rise"
+target_hash = "sha256:6e579c9a9b012151b727894202d78d5543ef364da9052b4e9cbfaccb571cbf7d"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:44Z"

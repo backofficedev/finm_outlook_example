@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_credit:claim/cdx_spread_carry"
+target_hash = "sha256:36b04a95caae5c95ee79510e22b30fbbbf36dff07b24c91e54c49891fbb0cccd"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:57Z"

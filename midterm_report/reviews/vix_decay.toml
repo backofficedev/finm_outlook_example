@@ -1,0 +1,8 @@
+[[review]]
+asset = "equities_and_vol:claim/vix_decay"
+target_hash = "sha256:12bf65ebb51fac6b448b9138a18c034a3182f3aa029c6eebcbc55e46d1480936"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:54Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_credit:claim/front_end_led"
+target_hash = "sha256:23adae9338d40215610309cac8c836680e8f4e57973b523594373bd0e3365813"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:59Z"

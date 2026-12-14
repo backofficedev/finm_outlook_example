@@ -1,0 +1,8 @@
+[[review]]
+asset = "financial_system:claim/qt_runoff"
+target_hash = "sha256:c23b64f11ade9e0a537f6c62f1dbc64d6b859d8a48a0757f11846ea779c89c74"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:01:05Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "equities_and_vol:claim/top_margins"
+target_hash = "sha256:546b3140dbfb359171d3fb23352931941d8aaa16e1b034252246617b4c49e76f"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T17:00:53Z"

@@ -104,21 +104,39 @@ tags = ["Executive"]
 
 [notes.part1_real_economy]
 name = "Part 01: The Real Economy"
-description = "Cross-linked review of Sections 1-10 (GDP, CPI, spending, labor, trade, housing, federal interest)."
+description = "Full Sections 1-10 with embedded summary table, 10 charts, and 30 verified claims."
 path = "./notes/part1_real_economy.md"
 tags = ["Macro"]
 
-[notes.part2_markets]
-name = "Part 02: Financial Markets"
-description = "Cross-linked review of Sections 11-23 (equities, volatility, rates, Treasuries, credit, CDS, styles)."
-path = "./notes/part2_markets.md"
-tags = ["Markets"]
+[notes.part2_equities_and_vol]
+name = "Part 02: Equities & Volatility"
+description = "Full Sections 11-14, 20, 23 with embedded summary table, 6 charts, and 18 verified claims."
+path = "./notes/part2_equities_and_vol.md"
+tags = ["Equities"]
 
-[notes.part3_financial_system]
-name = "Part 03: The Financial System"
-description = "Cross-linked review of Sections 24-27 (Fed balance sheet, MMFs & ON RRP, deposits, CRE)."
-path = "./notes/part3_financial_system.md"
+[notes.part3_rates_and_credit]
+name = "Part 03: Rates & Credit"
+description = "Full Sections 15-19, 21-22 with embedded summary table, 7 charts, and 21 verified claims."
+path = "./notes/part3_rates_and_credit.md"
+tags = ["Rates", "Credit"]
+
+[notes.part4_financial_system]
+name = "Part 04: The Financial System"
+description = "Full Sections 24-27 with embedded summary table, 4 charts, and 12 verified claims."
+path = "./notes/part4_financial_system.md"
 tags = ["Financial System"]
+
+[files.midterm_report_pdf]
+name = "Summer 2026 Outlook Full Report (44-page PDF)"
+description = "Compiled XeLaTeX PDF of all 27 sections with 151 verified \\cbcheck citations."
+path = "./reports/finm_midterm_report.pdf"
+tags = ["Report", "PDF"]
+
+[files.fact_check_workbook]
+name = "IV&V Fact-Check Workbook (Excel)"
+description = "Automated claim & exhibit audit workbook with catalog hyperlinks (152 citations, 99 assets)."
+path = "./reports/fact-check.xlsx"
+tags = ["Audit", "Excel"]
 
 [[policy.reviews]]
 kinds = ["claim"]

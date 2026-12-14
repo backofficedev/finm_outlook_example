@@ -13,3 +13,9 @@ This briefing synthesizes all **4 domain pipelines** (**Real Economy**, **Equiti
 ![Summer 2026 Cross-Domain Scorecard](cb:chart/outlook_scorecard)
 
 ![Trend growth meets 4.3% headline inflation](cb:claim/exec_macro_tension)
+
+## Full Report Sections (Embedded Tables, Claims & Charts)
+- [Part 01: The Real Economy (Sections 1–10)](cb:note/part1_real_economy)
+- [Part 02: Equities & Volatility (Sections 11–14, 20, 23)](cb:note/part2_equities_and_vol)
+- [Part 03: Rates & Credit (Sections 15–19, 21–22)](cb:note/part3_rates_and_credit)
+- [Part 04: The Financial System (Sections 24–27)](cb:note/part4_financial_system)

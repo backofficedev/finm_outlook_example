@@ -1,0 +1,2 @@
+gsw_10y = { value = 5.0, unit = "pct" }
+sofr_now = { value = 4.13, unit = "pct" }

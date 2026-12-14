@@ -1,0 +1,3 @@
+breakeven_10y = { value = 2.1, unit = "pct" }
+gsw_10y = { value = 5.0, unit = "pct" }
+tips_10y = { value = 2.79, unit = "pct" }

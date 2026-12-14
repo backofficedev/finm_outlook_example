@@ -1,4 +1,0 @@
-drift_pp = { value = 0.7, unit = "pp" }
-unemp_low = { value = 3.4, unit = "pct" }
-unemp_mid = { value = 4.1, unit = "pct" }
-unemp_peak = { value = 4.5, unit = "pct" }

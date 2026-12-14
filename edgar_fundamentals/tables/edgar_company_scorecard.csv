@@ -1,0 +1,9 @@
+ticker,company,cohort,year,revenue_b,op_income_b,net_income_b,capex_b,op_margin_pct
+AMZN,Amazon,Mega-Cap Tech,2025,716.92,79.97,77.67,131.82,11.16
+WMT,Walmart,Bellwether,2025,706.41,29.82,21.89,26.64,4.22
+AAPL,Apple,Mega-Cap Tech,2025,416.16,133.05,112.01,12.71,31.97
+GOOGL,Alphabet,Mega-Cap Tech,2025,402.84,129.04,132.17,91.45,32.03
+MSFT,Microsoft,Mega-Cap Tech,2025,281.72,128.53,101.83,64.55,45.62
+NVDA,NVIDIA,Mega-Cap Tech,2025,215.94,130.39,120.07,6.04,60.38
+META,Meta,Mega-Cap Tech,2025,200.97,83.28,60.46,69.69,41.44
+PG,Procter & Gamble,Bellwether,2025,84.28,20.45,15.97,3.77,24.26

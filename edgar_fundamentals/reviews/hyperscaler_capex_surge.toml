@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/hyperscaler_capex_surge"
+target_hash = "sha256:e69335016814a8688c48a0fb16bd910bba136cf41c9633acef22047cabc73128"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:34Z"

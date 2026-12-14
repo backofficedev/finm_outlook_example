@@ -1,0 +1,158 @@
+[project]
+requires_chartbook = ">=0.7.0.dev0"
+name = "EDGAR Fundamentals"
+description = "Tier 1 (SEC EDGAR XBRL CompanyFacts) — 10-K revenue, operating margins, hyperscaler CapEx, and net income."
+contributors = ["Jeremiah Bejarano", "FINM 32900"]
+copyright = "2026"
+os_compatibility = ["Windows", "Linux", "MacOS"]
+
+[scripts]
+build = "python src/build_edgar_fundamentals.py"
+
+[dataframes.sec_edgar_fundamentals]
+name = "SEC EDGAR 10-K Fundamentals"
+description = "Annual 10-K revenue, operating income, net income, and CapEx pulled from SEC EDGAR CompanyFacts."
+path = "./_data/sec_edgar_fundamentals.parquet"
+date_col = "date"
+sources = ["SEC EDGAR XBRL API"]
+tags = ["Equities", "EDGAR"]
+
+[tables.edgar_company_scorecard]
+name = "SEC EDGAR Company Scorecard"
+description = "Latest fiscal year 10-K revenue, operating income, CapEx, and operating margin across 8 companies."
+path = "./_output/edgar_company_scorecard.tex"
+data_path = "./tables/edgar_company_scorecard.csv"
+key_cols = ["ticker"]
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+tags = ["Equities", "EDGAR"]
+
+[charts.edgar_megacap_revenue]
+name = "SEC 10-K Revenue Growth (Indexed)"
+description = "Annual 10-K revenue indexed to FY2019 = 100: Mega-Cap Tech vs. Bellwethers."
+path = "./_output/edgar_megacap_revenue.html"
+preview_path = "./_output/edgar_megacap_revenue.png"
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+units = "Index (2019=100)"
+frequency = "Annual (10-K)"
+tags = ["Equities", "EDGAR"]
+
+[charts.edgar_operating_margins]
+name = "Operating Margin Divergence (SEC 10-K)"
+description = "Aggregate operating income as a share of revenue (%)."
+path = "./_output/edgar_operating_margins.html"
+preview_path = "./_output/edgar_operating_margins.png"
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+units = "Percent"
+frequency = "Annual (10-K)"
+tags = ["Equities", "EDGAR"]
+
+[charts.edgar_ai_capex_surge]
+name = "Hyperscaler Annual Capital Expenditures"
+description = "Annual 10-K capital expenditures across AMZN, GOOGL, MSFT, and META ($B)."
+path = "./_output/edgar_ai_capex_surge.html"
+preview_path = "./_output/edgar_ai_capex_surge.png"
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+units = "$ Billions"
+frequency = "Annual (10-K)"
+tags = ["Equities", "EDGAR"]
+
+[charts.edgar_net_income_concentration]
+name = "Mega-Cap Tech Combined Net Income"
+description = "Aggregate 10-K net income across AAPL, MSFT, GOOGL, AMZN, META, and NVDA ($B)."
+path = "./_output/edgar_net_income_concentration.html"
+preview_path = "./_output/edgar_net_income_concentration.png"
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+units = "$ Billions"
+frequency = "Annual (10-K)"
+tags = ["Equities", "EDGAR"]
+
+[claims.megacap_revenue_now]
+name = "Mega-cap tech revenue reached $2234.6B in FY2025"
+body = "Combined 10-K revenue across the 6 mega-cap tech leaders reached [$2234.6B](#mega_rev_now) in FY2025, up [145.6%](#mega_rev_pct) since FY2019."
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+data_path = "./claims/megacap_revenue_now.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.bellwether_revenue_growth]
+name = "Broad bellwethers grew 34.6% since FY2019"
+body = "Bellwether revenue (Walmart and Procter & Gamble) grew [34.6%](#bell_rev_pct) from FY2019 to FY2025."
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+data_path = "./claims/bellwether_revenue_growth.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.megacap_revenue_scale]
+name = "Mega-cap tech grew 145.6% vs. 34.6% for bellwethers"
+body = "Mega-cap tech expanded [145.6%](#mega_rev_pct) vs. [34.6%](#bell_rev_pct) for bellwethers since FY2019."
+depends_on = ["claim/megacap_revenue_now", "claim/bellwether_revenue_growth"]
+data_path = "./claims/megacap_revenue_scale.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.megacap_op_margin]
+name = "Mega-cap tech operating margin reached 30.6% in FY2025"
+body = "Mega-cap tech posted a [30.6%](#mega_margin) aggregate operating margin in FY2025."
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+data_path = "./claims/megacap_op_margin.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.bellwether_op_margin]
+name = "Bellwether operating margin held at 6.4% in FY2025"
+body = "Walmart and Procter & Gamble averaged a [6.4%](#bell_margin) operating margin in FY2025."
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+data_path = "./claims/bellwether_op_margin.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.margin_concentration_gap]
+name = "Mega-cap margins beat bellwethers by 24.2 pp"
+body = "Mega-cap operating margins ([30.6%](#mega_margin)) outpaced bellwethers ([6.4%](#bell_margin)) by [24.2 pp](#margin_gap_pp)."
+depends_on = ["claim/megacap_op_margin", "claim/bellwether_op_margin"]
+data_path = "./claims/margin_concentration_gap.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.hyperscaler_capex_now]
+name = "Hyperscaler CapEx surged to $357.5B in FY2025"
+body = "Annual 10-K CapEx across MSFT, GOOGL, AMZN, and META reached [$357.5B](#hc_capex_now) in FY2025, up from [$69.4B](#hc_capex_base) in FY2019."
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+data_path = "./claims/hyperscaler_capex_now.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.hyperscaler_capex_surge]
+name = "Hyperscaler CapEx scaled 5.15x since FY2019"
+body = "AI and cloud infrastructure spending scaled [5.15x](#hc_mult) to [$357.5B](#hc_capex_now) by FY2025."
+depends_on = ["claim/hyperscaler_capex_now"]
+data_path = "./claims/hyperscaler_capex_surge.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.megacap_net_income]
+name = "Mega-cap combined net income hit $604.2B in FY2025"
+body = "Combined net income across the 6 mega-cap leaders reached [$604.2B](#mega_ni_now) in FY2025, up from [$161.7B](#mega_ni_base) in FY2019."
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+data_path = "./claims/megacap_net_income.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.nvidia_net_income]
+name = "NVIDIA FY2025 net income reached $120.1B"
+body = "NVIDIA generated [$120.1B](#nvda_ni) in 10-K net income in FY2025."
+depends_on = ["dataframe/sec_edgar_fundamentals"]
+data_path = "./claims/nvidia_net_income.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.earnings_power_summary]
+name = "$604.2B mega-cap profits fund $357.5B in hyperscaler CapEx"
+body = "Mega-cap net income ([$604.2B](#mega_ni_now)) comfortably funded [$357.5B](#hc_capex_now) in hyperscaler CapEx."
+depends_on = ["claim/megacap_net_income", "claim/hyperscaler_capex_now"]
+data_path = "./claims/earnings_power_summary.toml"
+tags = ["Equities", "EDGAR"]
+
+[claims.ai_profit_capture]
+name = "NVIDIA captured $120.1B of the $604.2B mega-cap profit pool"
+body = "NVIDIA ([$120.1B](#nvda_ni)) accounted for a major share of [$604.2B](#mega_ni_now) mega-cap net income."
+depends_on = ["claim/nvidia_net_income", "claim/megacap_net_income"]
+data_path = "./claims/ai_profit_capture.toml"
+tags = ["Equities", "EDGAR"]
+
+[[policy.reviews]]
+kinds = ["claim"]
+scope = "definition"
+min_count = 1
+match = { reviewer_type = "human" }
+label = "A person approved how the claim is defined"

@@ -1,0 +1,3 @@
+core_now = { value = 2.9, unit = "pct" }
+cpi_now = { value = 3.7, unit = "pct" }
+wedge_pp = { value = 0.8, unit = "pp" }

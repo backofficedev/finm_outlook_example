@@ -1,8 +1,8 @@
 [[review]]
 asset = "claim/reserves_floor"
-target_hash = "sha256:a2d8f5bf0132c2087717c10dc81f233501f1703d950aa422faabcc4d290a9b03"
+target_hash = "sha256:b5ff3460270614a355595e93037273528baeb949d7926131cc272d09d573ab9f"
 scope = "definition"
 reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
-reviewed_at = "2026-12-14T16:59:06Z"
+reviewed_at = "2026-12-14T22:39:49Z"

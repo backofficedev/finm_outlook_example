@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/spending_income_gap"
-target_hash = "sha256:b98db417a71b41a3a58faf7ce91ab91c36ef296e0c5be91df649ca05766f4846"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:49Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/tips_real_yield"
+target_hash = "sha256:7141cc6ebffb9ec9a74712951e0b37ee43ba579df857eb3e197dac05814332fe"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:42Z"

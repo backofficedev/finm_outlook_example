@@ -1,0 +1,3 @@
+gsw_10y = { value = 5.0, unit = "pct" }
+gsw_2y = { value = 4.75, unit = "pct" }
+gsw_30y = { value = 5.43, unit = "pct" }

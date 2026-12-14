@@ -1,2 +1,2 @@
-peak_post = { value = 5.2, unit = "pct" }
-trough_post = { value = -0.6, unit = "pct" }
+peak_post = { value = 7.1, unit = "pct" }
+trough_post = { value = -1.0, unit = "pct" }

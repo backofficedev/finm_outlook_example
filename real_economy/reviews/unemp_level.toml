@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/unemp_level"
+target_hash = "sha256:5cef412dcb3dc64bd4d7091d8cc0cf2cacb5cc3070b0905e0472407c3b574c10"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:28Z"

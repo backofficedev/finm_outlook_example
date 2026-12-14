@@ -1,7 +1,7 @@
 [project]
 requires_chartbook = ">=0.7.0.dev0"
 name = "Financial System"
-description = "Part 03: Fed balance sheet, money market funds & ON RRP, bank deposits, and commercial real estate."
+description = "Tier 1 (OFR Short-Term Funding Monitor + Federal Reserve H.4.1 / H.8 / CRE) — Fed balance sheet, MMFs & ON RRP, deposits, and CRE delinquencies."
 contributors = ["Jeremiah Bejarano", "FINM 32900"]
 copyright = "2026"
 os_compatibility = ["Windows", "Linux", "MacOS"]
@@ -10,158 +10,149 @@ os_compatibility = ["Windows", "Linux", "MacOS"]
 build = "python src/build_financial_system.py"
 
 [dataframes.financial_system]
-name = "Financial System Dataset"
-description = "Part 03: Fed balance sheet, money market funds & ON RRP, bank deposits, and commercial real estate."
+name = "Financial System Dataset (OFR & Fed)"
+description = "Public-domain OFR MMF monitor and Federal Reserve H.4.1, H.8, and CRE delinquency series."
 path = "./_data/financial_system.parquet"
 date_col = "date"
-sources = ["FRED", "OFR", "CRSP", "Markit"]
-tags = ["Financial System"]
+sources = ["OFR Short-Term Funding Monitor", "Federal Reserve Board (H.4.1, H.8, Charge-Offs)"]
+tags = ["Financial System", "OFR", "FRED"]
 
 [tables.financial_system_indicators]
 name = "Financial System Summary Indicators"
-description = "Key Mid-Year 2026 indicators for Financial System."
+description = "Latest OFR and Federal Reserve system plumbing and banking indicators."
 path = "./_output/financial_system_indicators.tex"
 data_path = "./tables/financial_system_indicators.csv"
-key_cols = ["section", "part"]
+key_cols = ["metric"]
 depends_on = ["dataframe/financial_system"]
 tags = ["Financial System"]
 
-
-[charts.outlook_fed_balance_sheet]
-name = "The balance sheet has stopped shrinking"
-description = "Fed Total Assets & Bank Reserves ($T) (USD Trillions)."
-path = "./_output/outlook_fed_balance_sheet.html"
-preview_path = "./_output/outlook_fed_balance_sheet.png"
+[charts.finsys_fed_balance_sheet]
+name = "Federal Reserve Total Assets & Bank Reserves"
+description = "H.4.1 total assets and depository institution reserves ($ trillions)."
+path = "./_output/finsys_fed_balance_sheet.html"
+preview_path = "./_output/finsys_fed_balance_sheet.png"
 depends_on = ["dataframe/financial_system"]
-units = "USD Trillions"
-frequency = "Monthly"
+units = "$ Trillions"
+frequency = "Weekly / Monthly / Quarterly"
 tags = ["Financial System"]
 
+[charts.finsys_mmf_on_rrp]
+name = "Money Market Funds (OFR) vs. ON RRP Usage"
+description = "OFR total money market fund assets vs. NY Fed ON RRP take-up ($ trillions)."
+path = "./_output/finsys_mmf_on_rrp.html"
+preview_path = "./_output/finsys_mmf_on_rrp.png"
+depends_on = ["dataframe/financial_system"]
+units = "$ Trillions"
+frequency = "Weekly / Monthly / Quarterly"
+tags = ["Financial System"]
+
+[charts.finsys_bank_deposits_credit]
+name = "Commercial Bank Deposits & Credit (H.8)"
+description = "All commercial bank deposits and total bank credit ($ trillions)."
+path = "./_output/finsys_bank_deposits_credit.html"
+preview_path = "./_output/finsys_bank_deposits_credit.png"
+depends_on = ["dataframe/financial_system"]
+units = "$ Trillions"
+frequency = "Weekly / Monthly / Quarterly"
+tags = ["Financial System"]
+
+[charts.finsys_cre_delinquencies]
+name = "CRE Loan Delinquencies: Large vs. Small Banks"
+description = "Commercial real estate delinquency rates at top-100 vs. smaller banks (%)."
+path = "./_output/finsys_cre_delinquencies.html"
+preview_path = "./_output/finsys_cre_delinquencies.png"
+depends_on = ["dataframe/financial_system"]
+units = "Percent"
+frequency = "Weekly / Monthly / Quarterly"
+tags = ["Financial System"]
 
 [claims.qt_runoff]
-name = "Fed total assets declined from $9.0T to $6.6T"
-body = "Quantitative tightening reduced Fed assets from [$9.0T](#assets_peak) in 2022 to [$6.6T](#assets_now)."
+name = "Fed assets stand at $6.74T after a $8.97T peak"
+body = "Federal Reserve total assets sit at [$6.74T](#assets_now), down from a [$8.97T](#assets_peak) peak."
 depends_on = ["dataframe/financial_system"]
 data_path = "./claims/qt_runoff.toml"
 tags = ["Financial System"]
 
-
 [claims.reserves_floor]
-name = "Bank reserves stabilized near $3.0T"
-body = "Bank reserves leveled off near [$3.0T](#reserves_now) under the ample-reserves regime."
+name = "Bank reserves hold near $3.04T"
+body = "Bank reserve balances stand at [$3.04T](#reserves_now)."
 depends_on = ["dataframe/financial_system"]
 data_path = "./claims/reserves_floor.toml"
 tags = ["Financial System"]
 
-
-[claims.ample_reserves_end_qt]
-name = "Flattening at $6.6T assets / $3.0T reserves signals end of QT"
-body = "Holding [$3.0T](#reserves_now) reserves out of [$6.6T](#assets_now) assets marks the end of runoff."
-depends_on = ["claim/qt_runoff", "claim/reserves_floor"]
-data_path = "./claims/ample_reserves_end_qt.toml"
-tags = ["Financial System", "Derived"]
-
-
-[charts.outlook_mmf_on_rrp]
-name = "Money funds stayed large as ON RRP drained"
-description = "MMF Assets vs. ON RRP Facility ($T) (USD Trillions)."
-path = "./_output/outlook_mmf_on_rrp.html"
-preview_path = "./_output/outlook_mmf_on_rrp.png"
-depends_on = ["dataframe/financial_system"]
-units = "USD Trillions"
-frequency = "Monthly"
-tags = ["Financial System"]
-
-
 [claims.mmf_record]
-name = "Money market fund assets climbed to $8.0T"
-body = "Total money market fund assets reached [$8.0T](#mmf_now) in 2026."
+name = "Money market funds reached $8.47T while ON RRP sits at $0.0T"
+body = "OFR reports [$8.47T](#mmf_now) in money market funds as ON RRP stands at [$0.0T](#rrp_now) (down from [$2.55T](#rrp_peak))."
 depends_on = ["dataframe/financial_system"]
 data_path = "./claims/mmf_record.toml"
 tags = ["Financial System"]
 
-
-[claims.on_rrp_drain]
-name = "ON RRP drained from $2.5T to $0.2T"
-body = "Usage of the Fed's ON RRP facility fell from [$2.5T](#on_rrp_peak) to [$0.2T](#on_rrp_now)."
-depends_on = ["dataframe/financial_system"]
-data_path = "./claims/on_rrp_drain.toml"
+[claims.liquidity_migration_summary]
+name = "$8.47T MMFs and $3.04T reserves absorb $2.55T ON RRP drain"
+body = "Reserves ([$3.04T](#reserves_now)) and MMFs ([$8.47T](#mmf_now)) anchor liquidity after ON RRP fell from [$2.55T](#rrp_peak) to [$0.0T](#rrp_now)."
+depends_on = ["claim/reserves_floor", "claim/mmf_record"]
+data_path = "./claims/liquidity_migration_summary.toml"
 tags = ["Financial System"]
-
-
-[claims.mmf_absorbed_tbills]
-name = "MMFs ($8.0T) rotated out of ON RRP ($0.2T) into bills"
-body = "With ON RRP down to [$0.2T](#on_rrp_now), [$8.0T](#mmf_now) MMFs absorbed T-bill supply."
-depends_on = ["claim/mmf_record", "claim/on_rrp_drain"]
-data_path = "./claims/mmf_absorbed_tbills.toml"
-tags = ["Financial System", "Derived"]
-
-
-[charts.outlook_banking]
-name = "The deposit base has healed"
-description = "U.S. Commercial Bank Deposits ($T) (USD Trillions)."
-path = "./_output/outlook_banking.html"
-preview_path = "./_output/outlook_banking.png"
-depends_on = ["dataframe/financial_system"]
-units = "USD Trillions"
-frequency = "Monthly"
-tags = ["Financial System"]
-
-
-[claims.deposit_outflow_past]
-name = "Banks lost $1.0T in deposits during the 2023 shock"
-body = "Following [$1.0T](#outflow_2023) of outflows in 2022--2023, deposit flight subsided."
-depends_on = ["dataframe/financial_system"]
-data_path = "./claims/deposit_outflow_past.toml"
-tags = ["Financial System"]
-
 
 [claims.deposit_recovery]
-name = "Total bank deposits recovered to $17.2T (+5.0%)"
-body = "Bank deposits climbed back to [$17.2T](#deposits_now), growing [5.0%](#growth_pct) off the trough."
+name = "Commercial bank deposits stand at $19.93T"
+body = "H.8 total commercial bank deposits sit at [$19.93T](#deposits_now)."
 depends_on = ["dataframe/financial_system"]
 data_path = "./claims/deposit_recovery.toml"
 tags = ["Financial System"]
 
-
-[claims.banking_stability_link]
-name = "Healed $17.2T deposits and $3.0T reserves stabilize banks"
-body = "A [$17.2T](#deposits_now) deposit base alongside [$3.0T](#reserves_now) reserves keeps funding stable."
-depends_on = ["claim/deposit_recovery", "claim/reserves_floor"]
-data_path = "./claims/banking_stability_link.toml"
-tags = ["Financial System", "Derived"]
-
-
-[charts.outlook_commercial_real_estate]
-name = "Commercial real estate stress is diverging by bank size"
-description = "CRE Delinquency Rate by Bank Size (Percent)."
-path = "./_output/outlook_commercial_real_estate.html"
-preview_path = "./_output/outlook_commercial_real_estate.png"
+[claims.bank_credit_scale]
+name = "Commercial bank credit reached $20.2T"
+body = "H.8 total commercial bank credit stands at [$20.2T](#credit_now)."
 depends_on = ["dataframe/financial_system"]
-units = "Percent"
-frequency = "Monthly"
+data_path = "./claims/bank_credit_scale.toml"
 tags = ["Financial System"]
 
+[claims.banking_stability_link]
+name = "$19.93T deposits and $3.04T reserves anchor $20.2T bank credit"
+body = "Bank deposits ([$19.93T](#deposits_now)) and reserves ([$3.04T](#reserves_now)) support [$20.2T](#credit_now) in bank credit."
+depends_on = ["claim/deposit_recovery", "claim/reserves_floor", "claim/bank_credit_scale"]
+data_path = "./claims/banking_stability_link.toml"
+tags = ["Financial System"]
 
 [claims.large_bank_cre_rate]
-name = "Large-bank CRE delinquencies rose to 1.94% from 1.78%"
-body = "At top-100 banks, CRE delinquency rates climbed from [1.78%](#large_prev) to [1.94%](#large_bank_cre)."
+name = "Large-bank CRE delinquency stands at 1.6%"
+body = "Top-100 banks report a [1.6%](#large_bank_cre) CRE loan delinquency rate."
 depends_on = ["dataframe/financial_system"]
 data_path = "./claims/large_bank_cre_rate.toml"
 tags = ["Financial System"]
 
-
 [claims.small_bank_cre_rate]
-name = "Smaller-bank CRE delinquencies held lower at 1.08%"
-body = "Banks outside the top 100 reported [1.08%](#small_bank_cre) CRE delinquencies."
+name = "Small-bank CRE delinquency sits at 1.31%"
+body = "Smaller commercial banks report a [1.31%](#small_bank_cre) CRE delinquency rate."
 depends_on = ["dataframe/financial_system"]
 data_path = "./claims/small_bank_cre_rate.toml"
 tags = ["Financial System"]
 
-
 [claims.cre_size_divergence]
-name = "Large banks face a 0.86 pp higher CRE delinquency rate"
-body = "Top-100 banks ([1.94%](#large_bank_cre)) exceed smaller banks ([1.08%](#small_bank_cre)) by [0.86 pp](#cre_gap)."
+name = "Large- vs. small-bank CRE delinquency gap is +0.29 pp"
+body = "Top-100 CRE delinquencies ([1.6%](#large_bank_cre)) differ from smaller banks ([1.31%](#small_bank_cre)) by [+0.29 pp](#cre_gap)."
 depends_on = ["claim/large_bank_cre_rate", "claim/small_bank_cre_rate"]
 data_path = "./claims/cre_size_divergence.toml"
-tags = ["Financial System", "Derived"]
+tags = ["Financial System"]
+
+[claims.balance_sheet_footprint]
+name = "Fed assets ($6.74T) and MMFs ($8.47T) define system liquidity"
+body = "A [$6.74T](#assets_now) Fed balance sheet pairs with [$8.47T](#mmf_now) in MMFs."
+depends_on = ["claim/qt_runoff", "claim/mmf_record"]
+data_path = "./claims/balance_sheet_footprint.toml"
+tags = ["Financial System"]
+
+[claims.plumbing_resilience]
+name = "$19.93T deposits cushion 1.6% large-bank CRE stress"
+body = "Ample [$19.93T](#deposits_now) deposits cushion [1.6%](#large_bank_cre) large-bank CRE delinquencies."
+depends_on = ["claim/banking_stability_link", "claim/cre_size_divergence"]
+data_path = "./claims/plumbing_resilience.toml"
+tags = ["Financial System"]
+
+[[policy.reviews]]
+kinds = ["claim"]
+scope = "definition"
+min_count = 1
+match = { reviewer_type = "human" }
+label = "A person approved how the claim is defined"

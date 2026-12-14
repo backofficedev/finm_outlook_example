@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/balance_sheet_footprint"
+target_hash = "sha256:5cf64d20f6e59b185a72869390d3f6f9b0ebeccc8b11ec2d76972e67b51feca4"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:46Z"

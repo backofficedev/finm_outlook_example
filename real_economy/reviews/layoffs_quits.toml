@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/layoffs_quits"
-target_hash = "sha256:4ee546963030e7a8cd3c178ab56ac4d397290f027589ce0ac0c0138684776c9a"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:47Z"

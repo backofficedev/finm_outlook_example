@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/broad_dollar_fall"
-target_hash = "sha256:79e5f1df2065bb47998e35a5d739bf778783d773463da13891e03bde315e4473"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:42Z"

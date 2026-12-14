@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/income_saving"
-target_hash = "sha256:b3f0db3b6f4303f6c02e60d5cc319c54750c66520a0aadac46dbb0cc9c79740a"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:46Z"

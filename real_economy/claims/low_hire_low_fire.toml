@@ -1,5 +1,0 @@
-hires_2019 = { value = 3.9, unit = "pct" }
-hires_rate = { value = 3.4, unit = "pct" }
-layoffs_rate = { value = 1.1, unit = "pct" }
-quits_rate = { value = 2.0, unit = "pct" }
-unemp_mid = { value = 4.1, unit = "pct" }

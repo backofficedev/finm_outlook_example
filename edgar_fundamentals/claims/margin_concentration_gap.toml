@@ -1,0 +1,3 @@
+bell_margin = { value = 6.4, unit = "pct" }
+margin_gap_pp = { value = 24.2, unit = "pp" }
+mega_margin = { value = 30.6, unit = "pct" }

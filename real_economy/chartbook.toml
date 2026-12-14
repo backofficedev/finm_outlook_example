@@ -1,7 +1,7 @@
 [project]
 requires_chartbook = ">=0.7.0.dev0"
 name = "Real Economy"
-description = "Part 01: Growth, inflation, consumer spending, labor, trade, housing, and federal interest."
+description = "Tier 1 (FRED: BEA, BLS, Census, Fed Board) — Growth, inflation, consumer spending, labor, wages, trade, housing, and federal interest."
 contributors = ["Jeremiah Bejarano", "FINM 32900"]
 copyright = "2026"
 os_compatibility = ["Windows", "Linux", "MacOS"]
@@ -10,368 +10,265 @@ os_compatibility = ["Windows", "Linux", "MacOS"]
 build = "python src/build_real_economy.py"
 
 [dataframes.fred_real_economy]
-name = "Real Economy Dataset"
-description = "Part 01: Growth, inflation, consumer spending, labor, trade, housing, and federal interest."
+name = "Real Economy Dataset (FRED)"
+description = "Public-domain BEA, BLS, Census, and Federal Reserve Board macro series from FRED."
 path = "./_data/fred_real_economy.parquet"
 date_col = "date"
-sources = ["FRED", "OFR", "CRSP", "Markit"]
-tags = ["Real Economy"]
+sources = ["FRED (BEA, BLS, Census, Fed Board)"]
+tags = ["Real Economy", "FRED"]
 
 [tables.real_economy_indicators]
 name = "Real Economy Summary Indicators"
-description = "Key Mid-Year 2026 indicators for Real Economy."
+description = "Latest public-domain FRED indicators for Real Economy."
 path = "./_output/real_economy_indicators.tex"
 data_path = "./tables/real_economy_indicators.csv"
 key_cols = ["section", "part"]
 depends_on = ["dataframe/fred_real_economy"]
 tags = ["Real Economy"]
 
-
 [charts.outlook_gdp_growth]
-name = "Growth keeps returning to trend"
-description = "Real GDP Growth (SAAR) (Percent)."
+name = "Real GDP Growth (SAAR)"
+description = "Quarterly annualized real GDP growth (A191RL1Q225SBEA)."
 path = "./_output/outlook_gdp_growth.html"
 preview_path = "./_output/outlook_gdp_growth.png"
 depends_on = ["dataframe/fred_real_economy"]
 units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.gdp_trend]
-name = "Real GDP growth remains near its 10-year trend"
-body = "Ten-year average real GDP growth stands at [2.7%](#trend_10y)."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/gdp_trend.toml"
-tags = ["Real Economy"]
-
-
-[claims.gdp_swings]
-name = "Post-pandemic quarterly GDP swings stayed wide"
-body = "Quarterly growth swung from [5.2%](#peak_post) to [-0.6%](#trough_post) before reverting to trend."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/gdp_swings.toml"
-tags = ["Real Economy"]
-
-
-[claims.gdp_dispersion]
-name = "GDP swing span reached 5.8 pp around trend"
-body = "The [5.8 pp](#spread_pp) peak-to-trough swing reverted toward the [2.7%](#trend_10y) trend."
-depends_on = ["claim/gdp_trend", "claim/gdp_swings"]
-data_path = "./claims/gdp_dispersion.toml"
-tags = ["Real Economy", "Derived"]
-
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_cpi_inflation]
-name = "Inflation has turned back up"
-description = "Headline CPI Inflation (YoY) (Percent)."
+name = "Headline vs. Core CPI Inflation"
+description = "12-month percent change in Headline (CPIAUCSL) and Core CPI (CPILFESL)."
 path = "./_output/outlook_cpi_inflation.html"
 preview_path = "./_output/outlook_cpi_inflation.png"
 depends_on = ["dataframe/fred_real_economy"]
 units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.cpi_peak]
-name = "Headline CPI peaked above 9% in mid-2022"
-body = "After peaking at [9.1%](#peak_2022) in 2022, inflation slowed before turning back up."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/cpi_peak.toml"
-tags = ["Real Economy"]
-
-
-[claims.cpi_reaccel]
-name = "Headline CPI re-accelerated to 4.3% at mid-2026"
-body = "Mid-2026 headline CPI sits at [4.3%](#mid_2026), well above the [2.0%](#target) target."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/cpi_reaccel.toml"
-tags = ["Real Economy"]
-
-
-[claims.cpi_target_gap]
-name = "Headline CPI sits 2.3 pp above the Fed target"
-body = "At [4.3%](#mid_2026), headline CPI exceeds the [2.0%](#target) target by [2.3 pp](#excess_pp)."
-depends_on = ["claim/cpi_reaccel"]
-data_path = "./claims/cpi_target_gap.toml"
-tags = ["Real Economy", "Derived"]
-
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_cpi_composition]
-name = "Core inflation never re-accelerated"
-description = "Core vs. Headline CPI Composition (Percent)."
+name = "CPI Composition: Energy vs. Core"
+description = "12-month percent change in Core CPI and Energy CPI."
 path = "./_output/outlook_cpi_composition.html"
 preview_path = "./_output/outlook_cpi_composition.png"
 depends_on = ["dataframe/fred_real_economy"]
 units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.core_cpi_level]
-name = "Core CPI remained steady near 2.9% in 2026"
-body = "Core CPI held near [2.9%](#core_mid) while headline energy and food pushed total CPI higher."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/core_cpi_level.toml"
-tags = ["Real Economy"]
-
-
-[claims.core_services_goods]
-name = "Services inflation outpaced core goods"
-body = "Core services ran at [3.2%](#services_mid) versus [1.1%](#goods_mid) for core goods."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/core_services_goods.toml"
-tags = ["Real Economy"]
-
-
-[claims.headline_core_wedge]
-name = "Headline CPI exceeded core by 1.4 pp at mid-2026"
-body = "Headline CPI ([4.3%](#mid_2026)) outpaced core ([2.9%](#core_mid)) by [1.4 pp](#core_gap_pp)."
-depends_on = ["claim/cpi_reaccel", "claim/core_cpi_level"]
-data_path = "./claims/headline_core_wedge.toml"
-tags = ["Real Economy", "Derived"]
-
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_consumer_spending]
-name = "Consumer spending is outrunning income"
-description = "Real Consumption vs. Disposable Income (Percent)."
+name = "Real PCE vs. Disposable Income"
+description = "Indexed real personal consumption vs. disposable personal income (Jan 2021 = 100)."
 path = "./_output/outlook_consumer_spending.html"
 preview_path = "./_output/outlook_consumer_spending.png"
 depends_on = ["dataframe/fred_real_economy"]
-units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.pce_growth]
-name = "Real consumer spending grew 2.5% YoY"
-body = "Real personal consumption expenditures rose [2.5%](#pce_yoy) YoY in early 2026."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/pce_growth.toml"
-tags = ["Real Economy"]
-
-
-[claims.income_saving]
-name = "Disposable income lagged spending as saving fell"
-body = "Real disposable income grew [1.7%](#dpi_yoy) as the personal saving rate eased to [3.8%](#saving_rate)."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/income_saving.toml"
-tags = ["Real Economy"]
-
-
-[claims.spending_income_gap]
-name = "Spending outran disposable income by 0.8 pp"
-body = "Real spending ([2.5%](#pce_yoy)) outpaced income ([1.7%](#dpi_yoy)) by [0.8 pp](#spend_gap_pp)."
-depends_on = ["claim/pce_growth", "claim/income_saving"]
-data_path = "./claims/spending_income_gap.toml"
-tags = ["Real Economy", "Derived"]
-
+units = "Index"
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_unemployment]
-name = "The labor market cools only gradually"
-description = "U.S. Unemployment Rate (Percent)."
+name = "U.S. Unemployment Rate"
+description = "Monthly civilian unemployment rate (UNRATE)."
 path = "./_output/outlook_unemployment.html"
 preview_path = "./_output/outlook_unemployment.png"
 depends_on = ["dataframe/fred_real_economy"]
 units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.unemp_trough]
-name = "Unemployment bottomed at 3.4% in 2023"
-body = "The unemployment rate reached a post-pandemic low of [3.4%](#unemp_low) in 2023."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/unemp_trough.toml"
-tags = ["Real Economy"]
-
-
-[claims.unemp_mid26]
-name = "Unemployment drifted up to 4.1% by mid-2026"
-body = "By mid-2026, unemployment stood at [4.1%](#unemp_mid) after touching [4.5%](#unemp_peak)."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/unemp_mid26.toml"
-tags = ["Real Economy"]
-
-
-[claims.unemp_normalization]
-name = "Unemployment rose 0.7 pp from its 2023 trough"
-body = "The [0.7 pp](#drift_pp) rise from [3.4%](#unemp_low) to [4.1%](#unemp_mid) reflects gradual cooling."
-depends_on = ["claim/unemp_trough", "claim/unemp_mid26"]
-data_path = "./claims/unemp_normalization.toml"
-tags = ["Real Economy", "Derived"]
-
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_labor_market_flows]
-name = "The cooling is on the hiring side"
-description = "JOLTS Hires vs. Separations Rate (Percent)."
+name = "JOLTS Labor Market Flows"
+description = "Monthly hires, quits, and layoffs & discharges (millions)."
 path = "./_output/outlook_labor_market_flows.html"
 preview_path = "./_output/outlook_labor_market_flows.png"
 depends_on = ["dataframe/fred_real_economy"]
-units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.hires_slowdown]
-name = "JOLTS hires rate slowed to 3.4% from 3.9%"
-body = "The hiring rate eased to [3.4%](#hires_rate) in 2026 compared with [3.9%](#hires_2019) in 2019."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/hires_slowdown.toml"
-tags = ["Real Economy"]
-
-
-[claims.layoffs_quits]
-name = "Layoffs stayed low at 1.1% while quits cooled"
-body = "Layoffs remained muted at [1.1%](#layoffs_rate) alongside a [2.0%](#quits_rate) quits rate."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/layoffs_quits.toml"
-tags = ["Real Economy"]
-
-
-[claims.low_hire_low_fire]
-name = "Low-hire, low-fire regime keeps layoffs at 1.1%"
-body = "Slow hiring ([3.4%](#hires_rate)) and low layoffs ([1.1%](#layoffs_rate)) explain the [4.1%](#unemp_mid) jobless rate."
-depends_on = ["claim/hires_slowdown", "claim/layoffs_quits", "claim/unemp_mid26"]
-data_path = "./claims/low_hire_low_fire.toml"
-tags = ["Real Economy", "Derived"]
-
+units = "Millions"
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_real_wage_growth]
-name = "Real wages: the cushion is wearing thin"
-description = "Real Hourly Earnings Growth (YoY) (Percent)."
+name = "Nominal vs. Real Hourly Wage Growth"
+description = "12-month change in nominal vs. CPI-deflated average hourly earnings."
 path = "./_output/outlook_real_wage_growth.html"
 preview_path = "./_output/outlook_real_wage_growth.png"
 depends_on = ["dataframe/fred_real_economy"]
 units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.nominal_wages]
-name = "Nominal wage growth held near 3.8%"
-body = "Average hourly earnings rose [3.8%](#nom_wage_yoy) nominally in 2026."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/nominal_wages.toml"
-tags = ["Real Economy"]
-
-
-[claims.real_wages]
-name = "Real wage growth narrowed to 0.6% YoY"
-body = "Real wage gains slowed from [1.8%](#wage_2023) in 2023 to [0.6%](#real_wage_yoy) in 2026."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/real_wages.toml"
-tags = ["Real Economy"]
-
-
-[claims.wage_cushion_erosion]
-name = "Real wage cushion shrank by 1.2 pp since 2023"
-body = "Real wage growth fell [1.2 pp](#erosion_pp) from [1.8%](#wage_2023) to [0.6%](#real_wage_yoy)."
-depends_on = ["claim/real_wages"]
-data_path = "./claims/wage_cushion_erosion.toml"
-tags = ["Real Economy", "Derived"]
-
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_dollar_trade]
-name = "Tariffs shook trade; the dollar fell"
-description = "Trade Balance & Broad Dollar Index (USD Billions / Index)."
+name = "Nominal Broad Dollar & Trade Balance"
+description = "Federal Reserve broad dollar index and Census/BEA monthly trade balance."
 path = "./_output/outlook_dollar_trade.html"
 preview_path = "./_output/outlook_dollar_trade.png"
 depends_on = ["dataframe/fred_real_economy"]
-units = "USD Billions / Index"
-frequency = "Monthly"
-tags = ["Real Economy"]
+units = "Index / $B"
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
-
-[claims.trade_deficit_swing]
-name = "Monthly trade deficit swung from $133B to $60B"
-body = "After widening to [$133B](#deficit_peak) ahead of tariffs from [$80B](#deficit_2024), the deficit narrowed to [$60B](#deficit_2025)."
+[charts.outlook_housing_starts]
+name = "Housing Starts & Building Permits"
+description = "Monthly Census housing starts and building permits (millions SAAR)."
+path = "./_output/outlook_housing_starts.html"
+preview_path = "./_output/outlook_housing_starts.png"
 depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/trade_deficit_swing.toml"
-tags = ["Real Economy"]
-
-
-[claims.broad_dollar_fall]
-name = "Broad trade-weighted dollar fell 6.0%"
-body = "The broad dollar index declined [-6.0%](#dollar_drop) over 2025--2026."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/broad_dollar_fall.toml"
-tags = ["Real Economy"]
-
-
-[claims.tariff_trade_summary]
-name = "Tariff front-running spiked the deficit before dollar fell 6%"
-body = "Front-running pushed the deficit to [$133B](#deficit_peak) while the dollar slid [-6.0%](#dollar_drop)."
-depends_on = ["claim/trade_deficit_swing", "claim/broad_dollar_fall"]
-data_path = "./claims/tariff_trade_summary.toml"
-tags = ["Real Economy", "Derived"]
-
-
-[charts.outlook_housing]
-name = "Rates fell but mortgages stayed locked in"
-description = "30-Year Mortgage Rate vs. Fed Funds (Percent)."
-path = "./_output/outlook_housing.html"
-preview_path = "./_output/outlook_housing.png"
-depends_on = ["dataframe/fred_real_economy"]
-units = "Percent"
-frequency = "Monthly"
-tags = ["Real Economy"]
-
-
-[claims.mortgage_level]
-name = "30-year mortgage rates stayed elevated near 6.6%"
-body = "The 30-year fixed mortgage rate hovered near [6.6%](#mtg_30y), [2.4%](#spread_10y) above the 10-year Treasury."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/mortgage_level.toml"
-tags = ["Real Economy"]
-
-
-[claims.housing_lockin]
-name = "Existing home turnover stayed depressed by lock-in"
-body = "Existing home sales remained [-18.0%](#existing_drop) below pre-tightening norms due to a [2.8%](#lockin_gap) effective-rate gap."
-depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/housing_lockin.toml"
-tags = ["Real Economy"]
-
-
-[claims.mortgage_lockin_link]
-name = "A 6.6% mortgage rate kept lock-in at 2.8%"
-body = "Even after rate cuts, [6.6%](#mtg_30y) mortgages preserved a [2.8%](#lockin_gap) homeowner lock-in gap."
-depends_on = ["claim/mortgage_level", "claim/housing_lockin"]
-data_path = "./claims/mortgage_lockin_link.toml"
-tags = ["Real Economy", "Derived"]
-
+units = "Millions"
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
 [charts.outlook_federal_interest]
-name = "Rate cuts have not eased the interest burden"
-description = "Federal Net Interest / GDP (Percent of GDP)."
+name = "Federal Interest Payments as % of GDP"
+description = "Quarterly federal interest outlays divided by nominal GDP."
 path = "./_output/outlook_federal_interest.html"
 preview_path = "./_output/outlook_federal_interest.png"
 depends_on = ["dataframe/fred_real_economy"]
 units = "Percent of GDP"
-frequency = "Monthly"
-tags = ["Real Economy"]
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
 
-
-[claims.interest_gdp_now]
-name = "Federal interest outlays reached 3.8% of GDP"
-body = "Federal interest expense climbed to [3.8%](#int_gdp_2026) of GDP in 2026 from [2.3%](#int_gdp_2015) in 2015."
+[claims.gdp_trend]
+name = "Real GDP averaged 2.8% over the past decade"
+body = "Real GDP growth averaged [2.8%](#trend_10y) over the past 10 years, with the latest quarter at [4.3%](#gdp_latest)."
 depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/interest_gdp_now.toml"
+data_path = "./claims/gdp_trend.toml"
 tags = ["Real Economy"]
 
-
-[claims.debt_rollover_cost]
-name = "Weighted-average Treasury coupon rose to 3.3%"
-body = "Rolling low-rate debt pushed the average Treasury coupon up to [3.3%](#avg_coupon)."
+[claims.gdp_swings]
+name = "Post-2021 GDP swung from 7.1% to -1.0%"
+body = "Quarterly real GDP swung between [7.1%](#peak_post) and [-1.0%](#trough_post) after 2021."
 depends_on = ["dataframe/fred_real_economy"]
-data_path = "./claims/debt_rollover_cost.toml"
+data_path = "./claims/gdp_swings.toml"
 tags = ["Real Economy"]
 
+[claims.gdp_dispersion]
+name = "GDP swing span reached 8.1 pp around trend"
+body = "The [8.1 pp](#spread_pp) peak-to-trough GDP swing surrounded the [2.8%](#trend_10y) trend."
+depends_on = ["claim/gdp_trend", "claim/gdp_swings"]
+data_path = "./claims/gdp_dispersion.toml"
+tags = ["Real Economy"]
 
-[claims.interest_burden_rise]
-name = "Federal interest burden rose 1.5 pp of GDP since 2015"
-body = "Interest costs climbed [1.5 pp](#rise_pp) of GDP to [3.8%](#int_gdp_2026) despite cuts."
-depends_on = ["claim/interest_gdp_now", "claim/debt_rollover_cost"]
-data_path = "./claims/interest_burden_rise.toml"
-tags = ["Real Economy", "Derived"]
+[claims.cpi_headline]
+name = "Headline CPI stands at 3.7% YoY after a 9.0% cycle peak"
+body = "Headline CPI inflation stands at [3.7%](#cpi_now) YoY, down from its [9.0%](#cpi_peak) 2022 cycle peak."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/cpi_headline.toml"
+tags = ["Real Economy"]
+
+[claims.cpi_core_energy]
+name = "Core CPI sits at 2.9% vs. 13.9% energy inflation"
+body = "Core CPI is [2.9%](#core_now) YoY while energy CPI runs at [13.9%](#energy_now) YoY."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/cpi_core_energy.toml"
+tags = ["Real Economy"]
+
+[claims.inflation_wedge]
+name = "Headline-minus-core CPI wedge is 0.8 pp"
+body = "Headline ([3.7%](#cpi_now)) vs. core ([2.9%](#core_now)) leaves a [0.8 pp](#wedge_pp) inflation wedge."
+depends_on = ["claim/cpi_headline", "claim/cpi_core_energy"]
+data_path = "./claims/inflation_wedge.toml"
+tags = ["Real Economy"]
+
+[claims.pce_growth]
+name = "Real consumer spending rose 2.5% YoY"
+body = "Real personal consumption expenditures increased [2.5%](#pce_yoy) over the past year."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/pce_growth.toml"
+tags = ["Real Economy"]
+
+[claims.dpi_growth]
+name = "Real disposable income grew 1.6% YoY"
+body = "Real disposable personal income rose [1.6%](#dpi_yoy) YoY."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/dpi_growth.toml"
+tags = ["Real Economy"]
+
+[claims.consumer_income_gap]
+name = "PCE-to-income growth spread is 0.9 pp"
+body = "Spending ([2.5%](#pce_yoy)) vs. income ([1.6%](#dpi_yoy)) created a [0.9 pp](#gap_pp) growth spread."
+depends_on = ["claim/pce_growth", "claim/dpi_growth"]
+data_path = "./claims/consumer_income_gap.toml"
+tags = ["Real Economy"]
+
+[claims.unemp_level]
+name = "Unemployment sits at 4.0% above its 3.4% cycle low"
+body = "The unemployment rate is [4.0%](#unemp_now), compared with its [3.4%](#unemp_low) post-2022 low."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/unemp_level.toml"
+tags = ["Real Economy"]
+
+[claims.jolts_flows]
+name = "Monthly hires (5.4M) outpace quits (3.3M) and layoffs (1.6M)"
+body = "JOLTS shows [5.4M](#hires_now) hires, [3.3M](#quits_now) quits, and [1.6M](#layoffs_now) layoffs per month."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/jolts_flows.toml"
+tags = ["Real Economy"]
+
+[claims.labor_cooling_balance]
+name = "Hires-to-quits ratio of 1.64x alongside 4.0% joblessness"
+body = "A [1.64x](#hq_ratio) hires-to-quits ratio pairs with [4.0%](#unemp_now) unemployment."
+depends_on = ["claim/unemp_level", "claim/jolts_flows"]
+data_path = "./claims/labor_cooling_balance.toml"
+tags = ["Real Economy"]
+
+[claims.real_wages]
+name = "Real wage growth stands at -0.8% YoY (3.0% nominal)"
+body = "Real hourly earnings rose [-0.8%](#real_wage_yoy) YoY as nominal wages grew [3.0%](#nom_wage_yoy)."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/real_wages.toml"
+tags = ["Real Economy"]
+
+[claims.dollar_and_trade]
+name = "Broad dollar at 124.7 with a $120.3B monthly trade deficit"
+body = "The nominal broad dollar stands at [124.7](#dollar_now) alongside a [$120.3B](#trade_bal) monthly trade balance (-120.3B)."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/dollar_and_trade.toml"
+tags = ["Real Economy"]
+
+[claims.housing_activity]
+name = "Housing starts at 1.31M SAAR vs. 1.3M permits"
+body = "Census housing starts run at [1.31M](#houst_now) SAAR against [1.3M](#permit_now) building permits."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/housing_activity.toml"
+tags = ["Real Economy"]
+
+[claims.federal_interest]
+name = "Federal interest payments reached 4.0% of GDP"
+body = "Federal interest outlays rose to [4.0%](#int_gdp_now) of GDP, up [1.6 pp](#int_rise_pp) from 2020 (2.4%)."
+depends_on = ["dataframe/fred_real_economy"]
+data_path = "./claims/federal_interest.toml"
+tags = ["Real Economy"]
+
+[claims.fiscal_housing_pressure]
+name = "4.0% federal interest/GDP coincides with 1.31M housing starts"
+body = "Higher debt service ([4.0%](#int_gdp_now) of GDP) coincides with [1.31M](#houst_now) housing starts."
+depends_on = ["claim/federal_interest", "claim/housing_activity"]
+data_path = "./claims/fiscal_housing_pressure.toml"
+tags = ["Real Economy"]
+
+[claims.wage_inflation_link]
+name = "Real wage growth (-0.8%) reflects 3.0% pay vs. 3.7% CPI"
+body = "Real wages ([-0.8%](#real_wage_yoy)) reflect nominal wage growth minus [3.7%](#cpi_now) headline CPI."
+depends_on = ["claim/real_wages", "claim/cpi_headline"]
+data_path = "./claims/wage_inflation_link.toml"
+tags = ["Real Economy"]
+
+[claims.growth_consumption_pillar]
+name = "PCE (2.5%) anchors real GDP (4.3% latest)"
+body = "Consumer spending ([2.5%](#pce_yoy) YoY) underpins [4.3%](#gdp_latest) latest GDP growth."
+depends_on = ["claim/pce_growth", "claim/gdp_trend"]
+data_path = "./claims/growth_consumption_pillar.toml"
+tags = ["Real Economy"]
+
+[claims.macro_trade_sensitivity]
+name = "Strong broad dollar (124.7) accompanies 2.8% trend GDP"
+body = "A [124.7](#dollar_now) broad dollar index accompanies [2.8%](#trend_10y) trend GDP growth."
+depends_on = ["claim/dollar_and_trade", "claim/gdp_trend"]
+data_path = "./claims/macro_trade_sensitivity.toml"
+tags = ["Real Economy"]
+
+[[policy.reviews]]
+kinds = ["claim"]
+scope = "definition"
+min_count = 1
+match = { reviewer_type = "human" }
+label = "A person approved how the claim is defined"

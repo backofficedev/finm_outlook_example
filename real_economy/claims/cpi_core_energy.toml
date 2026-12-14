@@ -1,0 +1,2 @@
+core_now = { value = 2.9, unit = "pct" }
+energy_now = { value = 13.9, unit = "pct" }

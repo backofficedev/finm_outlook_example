@@ -10,3 +10,6 @@ reports/*.pdf
 reports/chartbook-values.tex
 reports/fact-check.tex
 reports/fact-check.xlsx
+
+*/_data/*.csv
+*/_data/*.json

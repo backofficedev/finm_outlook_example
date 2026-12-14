@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/dollar_and_trade"
+target_hash = "sha256:54e966ba5856adfb9856ace81aec11a79b10d2d434837ea8557b6ef5cd9d5f0a"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:24Z"

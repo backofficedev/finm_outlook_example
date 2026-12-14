@@ -1,0 +1,2 @@
+dollar_now = { value = 124.7, unit = "index" }
+trend_10y = { value = 2.8, unit = "pct" }

@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/sofr_inside_band"
-target_hash = "sha256:2e8c031c81dd9cb7814703d9ae710d13b09f5956abba68d338972eaa5d9951a1"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:59:02Z"

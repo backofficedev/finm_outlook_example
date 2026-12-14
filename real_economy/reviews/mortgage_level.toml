@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/mortgage_level"
-target_hash = "sha256:396c71d5b84623f473c96b581d34aad212d29cda4ae94152876703b194eb014f"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:48Z"

@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/profit_dispersion"
-target_hash = "sha256:05a995c31c2c68e81e4e8b81a1fedc3586446d80b35d6efa740ad450b09cd816"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:53Z"

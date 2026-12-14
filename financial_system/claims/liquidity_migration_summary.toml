@@ -1,0 +1,4 @@
+mmf_now = { value = 8.47, unit = "USD:T" }
+reserves_now = { value = 3.04, unit = "USD:T" }
+rrp_now = { value = 0.0, unit = "USD:T" }
+rrp_peak = { value = 2.55, unit = "USD:T" }

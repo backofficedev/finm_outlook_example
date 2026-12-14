@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/labor_cooling_balance"
+target_hash = "sha256:0a85b1276759401ed72d097f90441ba565fbf6ae420c25c41183e3349b76c543"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:27Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/gsw_curve_levels"
+target_hash = "sha256:dd77fe600fb2c2ca9b89a889e2b155c329b8d9b10b123ac89c9bdc3b9ce7106f"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:40Z"

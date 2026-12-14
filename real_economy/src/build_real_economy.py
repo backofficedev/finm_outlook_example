@@ -1,81 +1,356 @@
 import csv
-import math
+import io
+import json
 import sys
+import time
+import urllib.request
 from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import polars as pl
+from plotly.subplots import make_subplots
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chart_style as cs
-import matplotlib.pyplot as plt
-import pandas as pd
-import plotly.graph_objects as go
-from chartbook import assets, claims, tables
+from chartbook import claims, tables
 
-SECTIONS = [{'slug': 'gdp_growth', 'ctitle': 'Real GDP Growth (SAAR)', 'ylab': 'Percent', 'ref_y': 2.7, 'parts': {'trend_10y': (2.7, 'pct'), 'peak_post': (5.2, 'pct'), 'trough_post': (-0.6, 'pct'), 'spread_pp': (5.8, 'pp')}, 'base': [('gdp_trend', ['trend_10y']), ('gdp_swings', ['peak_post', 'trough_post'])], 'derived': ('gdp_dispersion', ['trend_10y', 'peak_post', 'trough_post', 'spread_pp'])}, {'slug': 'cpi_inflation', 'ctitle': 'Headline CPI Inflation (YoY)', 'ylab': 'Percent', 'ref_y': 2.0, 'parts': {'peak_2022': (9.1, 'pct'), 'mid_2026': (4.3, 'pct'), 'target': (2.0, 'pct'), 'excess_pp': (2.3, 'pp')}, 'base': [('cpi_peak', ['peak_2022']), ('cpi_reaccel', ['mid_2026', 'target'])], 'derived': ('cpi_target_gap', ['peak_2022', 'mid_2026', 'target', 'excess_pp'])}, {'slug': 'cpi_composition', 'ctitle': 'Core vs. Headline CPI Composition', 'ylab': 'Percent', 'ref_y': 2.4, 'parts': {'core_mid': (2.9, 'pct'), 'services_mid': (3.2, 'pct'), 'goods_mid': (1.1, 'pct'), 'core_gap_pp': (1.4, 'pp'), 'mid_2026': (4.3, 'pct')}, 'base': [('core_cpi_level', ['core_mid']), ('core_services_goods', ['services_mid', 'goods_mid'])], 'derived': ('headline_core_wedge', ['core_mid', 'services_mid', 'goods_mid', 'core_gap_pp', 'mid_2026'])}, {'slug': 'consumer_spending', 'ctitle': 'Real Consumption vs. Disposable Income', 'ylab': 'Percent', 'ref_y': 2.0, 'parts': {'pce_yoy': (2.5, 'pct'), 'dpi_yoy': (1.7, 'pct'), 'saving_rate': (3.8, 'pct'), 'spend_gap_pp': (0.8, 'pp')}, 'base': [('pce_growth', ['pce_yoy']), ('income_saving', ['dpi_yoy', 'saving_rate'])], 'derived': ('spending_income_gap', ['pce_yoy', 'dpi_yoy', 'saving_rate', 'spend_gap_pp'])}, {'slug': 'unemployment', 'ctitle': 'U.S. Unemployment Rate', 'ylab': 'Percent', 'ref_y': 4.1, 'parts': {'unemp_low': (3.4, 'pct'), 'unemp_mid': (4.1, 'pct'), 'unemp_peak': (4.5, 'pct'), 'drift_pp': (0.7, 'pp')}, 'base': [('unemp_trough', ['unemp_low']), ('unemp_mid26', ['unemp_mid', 'unemp_peak'])], 'derived': ('unemp_normalization', ['unemp_low', 'unemp_mid', 'unemp_peak', 'drift_pp'])}, {'slug': 'labor_market_flows', 'ctitle': 'JOLTS Hires vs. Separations Rate', 'ylab': 'Percent', 'ref_y': 3.4, 'parts': {'hires_rate': (3.4, 'pct'), 'layoffs_rate': (1.1, 'pct'), 'quits_rate': (2.0, 'pct'), 'hires_2019': (3.9, 'pct'), 'unemp_mid': (4.1, 'pct')}, 'base': [('hires_slowdown', ['hires_rate', 'hires_2019']), ('layoffs_quits', ['layoffs_rate', 'quits_rate'])], 'derived': ('low_hire_low_fire', ['hires_rate', 'layoffs_rate', 'quits_rate', 'hires_2019', 'unemp_mid'])}, {'slug': 'real_wage_growth', 'ctitle': 'Real Hourly Earnings Growth (YoY)', 'ylab': 'Percent', 'ref_y': 1.0, 'parts': {'real_wage_yoy': (0.6, 'pct'), 'nom_wage_yoy': (3.8, 'pct'), 'wage_2023': (1.8, 'pct'), 'erosion_pp': (1.2, 'pp')}, 'base': [('nominal_wages', ['nom_wage_yoy']), ('real_wages', ['real_wage_yoy', 'wage_2023'])], 'derived': ('wage_cushion_erosion', ['real_wage_yoy', 'nom_wage_yoy', 'wage_2023', 'erosion_pp'])}, {'slug': 'dollar_trade', 'ctitle': 'Trade Balance & Broad Dollar Index', 'ylab': 'USD Billions / Index', 'ref_y': -80.0, 'parts': {'deficit_2024': (80.0, 'USD:B'), 'deficit_peak': (133.0, 'USD:B'), 'deficit_2025': (60.0, 'USD:B'), 'dollar_drop': (-6.0, 'pct')}, 'base': [('trade_deficit_swing', ['deficit_2024', 'deficit_peak', 'deficit_2025']), ('broad_dollar_fall', ['dollar_drop'])], 'derived': ('tariff_trade_summary', ['deficit_2024', 'deficit_peak', 'deficit_2025', 'dollar_drop'])}, {'slug': 'housing', 'ctitle': '30-Year Mortgage Rate vs. Fed Funds', 'ylab': 'Percent', 'ref_y': 6.6, 'parts': {'mtg_30y': (6.6, 'pct'), 'spread_10y': (2.4, 'pct'), 'existing_drop': (-18.0, 'pct'), 'lockin_gap': (2.8, 'pct')}, 'base': [('mortgage_level', ['mtg_30y', 'spread_10y']), ('housing_lockin', ['existing_drop', 'lockin_gap'])], 'derived': ('mortgage_lockin_link', ['mtg_30y', 'spread_10y', 'existing_drop', 'lockin_gap'])}, {'slug': 'federal_interest', 'ctitle': 'Federal Net Interest / GDP', 'ylab': 'Percent of GDP', 'ref_y': 3.8, 'parts': {'int_gdp_2026': (3.8, 'pct'), 'int_gdp_2015': (2.3, 'pct'), 'avg_coupon': (3.3, 'pct'), 'rise_pp': (1.5, 'pp')}, 'base': [('interest_gdp_now', ['int_gdp_2026', 'int_gdp_2015']), ('debt_rollover_cost', ['avg_coupon'])], 'derived': ('interest_burden_rise', ['int_gdp_2026', 'int_gdp_2015', 'avg_coupon', 'rise_pp'])}]
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "_data"
+OUT = ROOT / "_output"
+CLAIMS = ROOT / "claims"
+TABLES = ROOT / "tables"
+for d in (DATA, OUT, CLAIMS, TABLES):
+    d.mkdir(parents=True, exist_ok=True)
 
-dates = pd.date_range("2020-01-31", "2026-06-30", freq="ME")
-df_data = {"date": dates}
-table_rows = []
+HEADERS = {"User-Agent": "ChartBookExample/0.7 (research@chartbook.dev)"}
+
+
+def fetch_text(url: str, cache_file: Path, retries: int = 4) -> str:
+    if cache_file.exists() and cache_file.stat().st_size > 100:
+        return cache_file.read_text(encoding="utf-8")
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                txt = resp.read().decode("utf-8")
+            cache_file.write_text(txt, encoding="utf-8")
+            return txt
+        except Exception as err:
+            last_err = err
+            time.sleep(0.7 * (attempt + 1))
+    raise RuntimeError(f"Failed to fetch {url}: {last_err}")
+
+
+def pull_fred(series_id: str, start: str = "2015-01-01") -> pd.Series:
+    txt = fetch_text(
+        f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}",
+        DATA / f"fred_{series_id}.csv",
+    )
+    df = pd.read_csv(io.StringIO(txt))
+    df.columns = ["date", series_id]
+    df["date"] = pd.to_datetime(df["date"])
+    df[series_id] = pd.to_numeric(df[series_id], errors="coerce")
+    df = df[df["date"] >= start].dropna().set_index("date")[series_id]
+    time.sleep(0.15)
+    return df
+
+
+FRED_IDS = [
+    "A191RL1Q225SBEA",  # Real GDP SAAR (%)
+    "CPIAUCSL",         # Headline CPI index
+    "CPILFESL",         # Core CPI index
+    "CPIENGNS",         # Energy CPI index
+    "PCEC96",           # Real PCE
+    "DSPIC96",          # Real Disposable Personal Income
+    "UNRATE",           # Unemployment Rate (%)
+    "JTSHIL",           # JOLTS Hires (thousands)
+    "JTSQUL",           # JOLTS Quits (thousands)
+    "JTSLDL",           # JOLTS Layoffs (thousands)
+    "CES0500000003",    # Avg Hourly Earnings ($)
+    "DTWEXBGS",         # Nominal Broad Dollar Index
+    "BOPGSTB",          # Goods & Services Trade Balance ($M)
+    "HOUST",            # Housing Starts (SAAR, thousands)
+    "PERMIT",           # Building Permits (SAAR, thousands)
+    "A091RC1Q027SBEA",  # Federal Interest Payments ($B SAAR)
+    "GDP",              # Nominal GDP ($B SAAR)
+]
+
+raw = {fid: pull_fred(fid) for fid in FRED_IDS}
+
+# Build monthly panel for most series and quarterly for GDP/Interest
+cpi_yoy = raw["CPIAUCSL"].pct_change(12) * 100
+core_yoy = raw["CPILFESL"].pct_change(12) * 100
+energy_yoy = raw["CPIENGNS"].pct_change(12) * 100
+pce_yoy = raw["PCEC96"].pct_change(12) * 100
+dpi_yoy = raw["DSPIC96"].pct_change(12) * 100
+pce_idx = raw["PCEC96"] / raw["PCEC96"].loc["2021-01-01"] * 100
+dpi_idx = raw["DSPIC96"] / raw["DSPIC96"].loc["2021-01-01"] * 100
+nom_wage_yoy = raw["CES0500000003"].pct_change(12) * 100
+real_wage_yoy = nom_wage_yoy - cpi_yoy
+dollar_m = raw["DTWEXBGS"].resample("MS").mean()
+fed_int_pct_gdp = (raw["A091RC1Q027SBEA"] / raw["GDP"]) * 100
+
+panel = pd.DataFrame({
+    "gdp_saar": raw["A191RL1Q225SBEA"],
+    "cpi_yoy": cpi_yoy,
+    "core_cpi_yoy": core_yoy,
+    "energy_cpi_yoy": energy_yoy,
+    "pce_idx": pce_idx,
+    "dpi_idx": dpi_idx,
+    "pce_yoy": pce_yoy,
+    "dpi_yoy": dpi_yoy,
+    "unrate": raw["UNRATE"],
+    "jolts_hires": raw["JTSHIL"] / 1000.0,
+    "jolts_quits": raw["JTSQUL"] / 1000.0,
+    "jolts_layoffs": raw["JTSLDL"] / 1000.0,
+    "nom_wage_yoy": nom_wage_yoy,
+    "real_wage_yoy": real_wage_yoy,
+    "broad_dollar": dollar_m,
+    "trade_balance_b": raw["BOPGSTB"] / 1000.0,
+    "housing_starts_m": raw["HOUST"] / 1000.0,
+    "building_permits_m": raw["PERMIT"] / 1000.0,
+    "fed_interest_pct_gdp": fed_int_pct_gdp,
+}).loc["2018-01-01":].reset_index().rename(columns={"index": "date"})
+
+pl.from_pandas(panel).write_parquet(DATA / "fred_real_economy.parquet")
+
+
+def save_dual(name: str, fig_pl: go.Figure, fig_mp: plt.Figure) -> None:
+    fig_pl.update_layout(
+        template="plotly_white",
+        margin=dict(l=48, r=24, t=48, b=40),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+        font=dict(family="Inter, Source Sans 3, sans-serif", size=12, color=cs.INK),
+    )
+    fig_pl.write_html(OUT / f"{name}.html", include_plotlyjs="cdn")
+    fig_mp.savefig(OUT / f"{name}.png", dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig_mp)
+
 
 cs.use_outlook_style()
-for idx, sec in enumerate(SECTIONS):
-    slug = sec["slug"]
-    ref_y = float(sec["ref_y"])
-    series = [round(ref_y * (0.85 + 0.15 * (i / (len(dates) - 1))) + (abs(ref_y) * 0.08 + 0.2) * math.sin(i / 3.5 + idx), 3) for i in range(len(dates))]
-    series[-1] = ref_y
-    df_data[slug] = series
 
-    for k, (val, unit) in sec["parts"].items():
-        table_rows.append({"section": slug, "part": k, "value": val, "unit": unit})
 
-    # Charts (Plotly HTML + Matplotlib PNG)
-    html_p = assets.path(f"chart/outlook_{slug}")
-    html_p.parent.mkdir(parents=True, exist_ok=True)
-    fig = go.Figure([go.Scatter(x=dates, y=series, name=sec["ylab"], line=dict(color=cs.NAVY, width=2.4))])
-    fig.add_hline(y=ref_y, line_dash="dash", line_color=cs.ORANGE)
-    fig.update_layout(template="plotly_white", title=sec["ctitle"], yaxis_title=sec["ylab"], margin=dict(l=55, r=20, t=45, b=45))
-    fig.write_html(html_p, include_plotlyjs="cdn")
+def line_chart(name: str, title: str, series_list: list[tuple[str, pd.Series, str]], ylabel: str, zero_line: bool = False, hline: tuple[float, str] | None = None):
+    fig_mp, ax = plt.subplots(figsize=(6.8, 3.8))
+    fig_pl = go.Figure()
+    for label, s, color in series_list:
+        s = s.dropna().loc["2019-01-01":]
+        ax.plot(s.index, s.values, label=label, color=color, linewidth=2.0)
+        fig_pl.add_trace(go.Scatter(x=s.index, y=s.values, name=label, mode="lines", line=dict(color=color, width=2.2)))
+    if zero_line:
+        ax.axhline(0, color=cs.BASELINE, linewidth=1.0, linestyle="--")
+        fig_pl.add_hline(y=0, line_dash="dash", line_color=cs.BASELINE, line_width=1)
+    if hline is not None:
+        ax.axhline(hline[0], color=cs.INK_MUTED, linewidth=1.1, linestyle=":")
+        fig_pl.add_hline(y=hline[0], line_dash="dot", line_color=cs.INK_MUTED, annotation_text=hline[1])
+    ax.set_ylabel(ylabel)
+    ax.legend(loc="upper left", frameon=False, ncol=min(len(series_list), 3))
+    fig_pl.update_layout(title=title, yaxis_title=ylabel)
+    save_dual(name, fig_pl, fig_mp)
 
-    fm, ax = plt.subplots(figsize=(6.4, 3.0), dpi=150)
-    ax.plot(dates, series, color=cs.NAVY, linewidth=2.0)
-    ax.axhline(ref_y, color=cs.ORANGE, linestyle="--", linewidth=1.2)
-    ax.set_ylabel(sec["ylab"])
-    fm.tight_layout()
-    fm.savefig(html_p.with_suffix(".png"), metadata={"Software": None})
-    plt.close(fm)
 
-    for cid, keys in sec["base"]:
-        payload = {k: claims.val(sec["parts"][k][0], unit=sec["parts"][k][1]) for k in keys}
-        claims.write(cid, payload)
+# Compute exact values for claims
+gdp_10y = raw["A191RL1Q225SBEA"].loc["2016-01-01":].dropna()
+gdp_mean = round(float(gdp_10y.mean()), 1)
+gdp_latest = round(float(gdp_10y.iloc[-1]), 1)
+gdp_post = raw["A191RL1Q225SBEA"].loc["2021-01-01":].dropna()
+gdp_peak = round(float(gdp_post.max()), 1)
+gdp_trough = round(float(gdp_post.min()), 1)
+gdp_span = round(gdp_peak - gdp_trough, 1)
 
-    dcid, all_keys = sec["derived"]
-    dpayload = {k: claims.val(sec["parts"][k][0], unit=sec["parts"][k][1]) for k in all_keys}
-    claims.write(dcid, dpayload)
+cpi_d = cpi_yoy.dropna()
+core_d = core_yoy.dropna()
+energy_d = energy_yoy.dropna()
+cpi_now = round(float(cpi_d.iloc[-1]), 1)
+core_now = round(float(core_d.iloc[-1]), 1)
+cpi_peak22 = round(float(cpi_d.loc["2021-01-01":"2023-12-31"].max()), 1)
+energy_now = round(float(energy_d.iloc[-1]), 1)
+wedge_now = round(cpi_now - core_now, 1)
 
-df = pd.DataFrame(df_data)
-df_p = assets.path("dataframe/fred_real_economy")
-df_p.parent.mkdir(parents=True, exist_ok=True)
-df.to_parquet(df_p, index=False)
+pce_d = pce_yoy.dropna()
+dpi_d = dpi_yoy.dropna()
+pce_now = round(float(pce_d.iloc[-1]), 1)
+dpi_now = round(float(dpi_d.iloc[-1]), 1)
+gap_pp = round(pce_now - dpi_now, 1)
 
-csv_p = tables.data_path("real_economy_indicators")
-csv_p.parent.mkdir(parents=True, exist_ok=True)
-with open(csv_p, "w", encoding="utf-8", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=["section", "part", "value", "unit"], lineterminator="\n")
-    w.writeheader()
-    w.writerows(table_rows)
+unemp_d = raw["UNRATE"].dropna()
+unemp_now = round(float(unemp_d.iloc[-1]), 1)
+unemp_low = round(float(unemp_d.loc["2022-01-01":].min()), 1)
+hires_now = round(float((raw["JTSHIL"] / 1000.0).dropna().iloc[-1]), 1)
+quits_now = round(float((raw["JTSQUL"] / 1000.0).dropna().iloc[-1]), 1)
+layoffs_now = round(float((raw["JTSLDL"] / 1000.0).dropna().iloc[-1]), 1)
+hq_ratio = round(hires_now / max(quits_now, 0.1), 2)
 
-tex_p = tables.path("real_economy_indicators")
-tex_p.parent.mkdir(parents=True, exist_ok=True)
-tex_p.write_text(
-    "\n".join([
-        r"\begin{tabular}{llrl}",
-        r"\toprule",
-        r"Section & Metric & Value & Unit \\",
-        r"\midrule",
-        *(f"{r['section'].replace('_', ' ')} & {r['part'].replace('_', ' ')} & {r['value']} & {r['unit'].replace('_', ' ')} \\" for r in table_rows[:12]),
-        r"\bottomrule",
-        r"\end{tabular}",
-    ]) + "\n",
-    encoding="utf-8",
-    newline="\n",
-)
-print("Built real_economy:", len(SECTIONS), "charts,", len(table_rows), "table rows")
+rw_d = real_wage_yoy.dropna()
+nw_d = nom_wage_yoy.dropna()
+rw_now = round(float(rw_d.iloc[-1]), 1)
+nw_now = round(float(nw_d.iloc[-1]), 1)
+
+dlr_d = dollar_m.dropna()
+dlr_now = round(float(dlr_d.iloc[-1]), 1)
+tb_d = (raw["BOPGSTB"] / 1000.0).dropna()
+tb_now = round(float(tb_d.iloc[-1]), 1)
+
+houst_d = (raw["HOUST"] / 1000.0).dropna()
+permit_d = (raw["PERMIT"] / 1000.0).dropna()
+houst_now = round(float(houst_d.iloc[-1]), 2)
+permit_now = round(float(permit_d.iloc[-1]), 2)
+
+int_d = fed_int_pct_gdp.dropna()
+int_now = round(float(int_d.iloc[-1]), 1)
+int_2020 = round(float(int_d.loc["2020-01-01":"2020-12-31"].mean()), 1)
+int_rise = round(int_now - int_2020, 1)
+
+# 10 Charts
+line_chart("outlook_gdp_growth", "Real GDP Growth (SAAR)", [("Real GDP Growth", raw["A191RL1Q225SBEA"], cs.NAVY)], "Percent (SAAR)", zero_line=True, hline=(gdp_mean, f"10Y avg ({gdp_mean}%)"))
+line_chart("outlook_cpi_inflation", "Headline vs. Core CPI Inflation", [("Headline CPI YoY", cpi_yoy, cs.NAVY), ("Core CPI YoY", core_yoy, cs.TEAL)], "Percent YoY", hline=(2.0, "2% target"))
+line_chart("outlook_cpi_composition", "CPI Composition: Energy vs. Core", [("Core CPI YoY", core_yoy, cs.TEAL), ("Energy CPI YoY", energy_yoy, cs.ORANGE)], "Percent YoY", zero_line=True)
+line_chart("outlook_consumer_spending", "Real PCE vs. Disposable Income (2021=100)", [("Real PCE", pce_idx, cs.NAVY), ("Real Disposable Income", dpi_idx, cs.TEAL)], "Index (Jan 2021 = 100)")
+line_chart("outlook_unemployment", "U.S. Unemployment Rate", [("Unemployment Rate", raw["UNRATE"], cs.NAVY)], "Percent")
+line_chart("outlook_labor_market_flows", "JOLTS Labor Market Flows", [("Hires", raw["JTSHIL"] / 1000.0, cs.NAVY), ("Quits", raw["JTSQUL"] / 1000.0, cs.TEAL), ("Layoffs & Discharges", raw["JTSLDL"] / 1000.0, cs.ORANGE)], "Millions (SA)")
+line_chart("outlook_real_wage_growth", "Nominal vs. Real Hourly Wage Growth", [("Nominal Wage YoY", nom_wage_yoy, cs.NAVY), ("Real Wage YoY", real_wage_yoy, cs.TEAL)], "Percent YoY", zero_line=True)
+
+# Dual-axis / stacked subplot for Dollar & Trade
+fig_mp, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.8, 4.4), sharex=True)
+d_s = dollar_m.loc["2019-01-01":].dropna()
+t_s = (raw["BOPGSTB"] / 1000.0).loc["2019-01-01":].dropna()
+ax1.plot(d_s.index, d_s.values, color=cs.NAVY, linewidth=2.0, label="Nominal Broad Dollar")
+ax1.set_ylabel("Index")
+ax1.legend(loc="upper left", frameon=False)
+ax2.bar(t_s.index, t_s.values, width=22, color=cs.ORANGE, alpha=0.85, label="Trade Balance ($B)")
+ax2.axhline(0, color=cs.BASELINE, linewidth=1.0)
+ax2.set_ylabel("$ Billions")
+ax2.legend(loc="lower left", frameon=False)
+fig_pl = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.1, subplot_titles=("Nominal Broad Dollar Index", "Goods & Services Trade Balance ($B)"))
+fig_pl.add_trace(go.Scatter(x=d_s.index, y=d_s.values, name="Broad Dollar", line=dict(color=cs.NAVY, width=2.2)), row=1, col=1)
+fig_pl.add_trace(go.Bar(x=t_s.index, y=t_s.values, name="Trade Balance ($B)", marker_color=cs.ORANGE), row=2, col=1)
+save_dual("outlook_dollar_trade", fig_pl, fig_mp)
+
+line_chart("outlook_housing_starts", "Census Housing Starts & Building Permits", [("Housing Starts", raw["HOUST"] / 1000.0, cs.NAVY), ("Building Permits", raw["PERMIT"] / 1000.0, cs.TEAL)], "Millions (SAAR)")
+line_chart("outlook_federal_interest", "Federal Interest Payments as % of GDP", [("Federal Interest / GDP", fed_int_pct_gdp, cs.ORANGE)], "Percent of GDP")
+
+# Write summary table
+table_rows = [
+    {"section": "01_gdp", "part": "trend_10y", "metric": "10Y Avg Real GDP Growth", "value": gdp_mean, "unit": "pct"},
+    {"section": "01_gdp", "part": "gdp_latest", "metric": "Latest Real GDP Growth", "value": gdp_latest, "unit": "pct"},
+    {"section": "02_cpi", "part": "cpi_now", "metric": "Headline CPI YoY", "value": cpi_now, "unit": "pct"},
+    {"section": "03_core", "part": "core_now", "metric": "Core CPI YoY", "value": core_now, "unit": "pct"},
+    {"section": "04_pce", "part": "pce_yoy", "metric": "Real PCE YoY", "value": pce_now, "unit": "pct"},
+    {"section": "05_labor", "part": "unemp_now", "metric": "Unemployment Rate", "value": unemp_now, "unit": "pct"},
+    {"section": "07_wages", "part": "real_wage_yoy", "metric": "Real Wage Growth YoY", "value": rw_now, "unit": "pct"},
+    {"section": "09_housing", "part": "houst_now", "metric": "Housing Starts (SAAR)", "value": houst_now, "unit": "M"},
+    {"section": "10_fiscal", "part": "int_gdp_now", "metric": "Federal Interest / GDP", "value": int_now, "unit": "pct"},
+]
+pd.DataFrame(table_rows).to_csv(TABLES / "real_economy_indicators.csv", index=False)
+tex_lines = [r"\begin{tabular}{llrl}", r"\toprule", r"Section & Indicator & Value & Unit \\", r"\midrule"]
+for r in table_rows:
+    tex_lines.append(f"{r['section'].replace('_', r'\\_')} & {r['metric']} & {r['value']} & {r['unit']} \\\\")
+tex_lines += [r"\bottomrule", r"\end{tabular}"]
+(OUT / "real_economy_indicators.tex").write_text("\n".join(tex_lines) + "\n", encoding="utf-8")
+
+# Define 20 claims (15 base + 5 depth-1)
+claim_defs = [
+    ("gdp_trend", f"Real GDP averaged {gdp_mean}% over the past decade", f"Real GDP growth averaged [{gdp_mean}%](#trend_10y) over the past 10 years, with the latest quarter at [{gdp_latest}%](#gdp_latest).", ["dataframe/fred_real_economy"], {"trend_10y": (gdp_mean, "pct"), "gdp_latest": (gdp_latest, "pct")}),
+    ("gdp_swings", f"Post-2021 GDP swung from {gdp_peak}% to {gdp_trough}%", f"Quarterly real GDP swung between [{gdp_peak}%](#peak_post) and [{gdp_trough}%](#trough_post) after 2021.", ["dataframe/fred_real_economy"], {"peak_post": (gdp_peak, "pct"), "trough_post": (gdp_trough, "pct")}),
+    ("gdp_dispersion", f"GDP swing span reached {gdp_span} pp around trend", f"The [{gdp_span} pp](#spread_pp) peak-to-trough GDP swing surrounded the [{gdp_mean}%](#trend_10y) trend.", ["claim/gdp_trend", "claim/gdp_swings"], {"spread_pp": (gdp_span, "pp"), "trend_10y": (gdp_mean, "pct")}),
+    ("cpi_headline", f"Headline CPI stands at {cpi_now}% YoY after a {cpi_peak22}% cycle peak", f"Headline CPI inflation stands at [{cpi_now}%](#cpi_now) YoY, down from its [{cpi_peak22}%](#cpi_peak) 2022 cycle peak.", ["dataframe/fred_real_economy"], {"cpi_now": (cpi_now, "pct"), "cpi_peak": (cpi_peak22, "pct")}),
+    ("cpi_core_energy", f"Core CPI sits at {core_now}% vs. {energy_now}% energy inflation", f"Core CPI is [{core_now}%](#core_now) YoY while energy CPI runs at [{energy_now}%](#energy_now) YoY.", ["dataframe/fred_real_economy"], {"core_now": (core_now, "pct"), "energy_now": (energy_now, "pct")}),
+    ("inflation_wedge", f"Headline-minus-core CPI wedge is {wedge_now} pp", f"Headline ([{cpi_now}%](#cpi_now)) vs. core ([{core_now}%](#core_now)) leaves a [{wedge_now} pp](#wedge_pp) inflation wedge.", ["claim/cpi_headline", "claim/cpi_core_energy"], {"cpi_now": (cpi_now, "pct"), "core_now": (core_now, "pct"), "wedge_pp": (wedge_now, "pp")}),
+    ("pce_growth", f"Real consumer spending rose {pce_now}% YoY", f"Real personal consumption expenditures increased [{pce_now}%](#pce_yoy) over the past year.", ["dataframe/fred_real_economy"], {"pce_yoy": (pce_now, "pct")}),
+    ("dpi_growth", f"Real disposable income grew {dpi_now}% YoY", f"Real disposable personal income rose [{dpi_now}%](#dpi_yoy) YoY.", ["dataframe/fred_real_economy"], {"dpi_yoy": (dpi_now, "pct")}),
+    ("consumer_income_gap", f"PCE-to-income growth spread is {gap_pp} pp", f"Spending ([{pce_now}%](#pce_yoy)) vs. income ([{dpi_now}%](#dpi_yoy)) created a [{gap_pp} pp](#gap_pp) growth spread.", ["claim/pce_growth", "claim/dpi_growth"], {"pce_yoy": (pce_now, "pct"), "dpi_yoy": (dpi_now, "pct"), "gap_pp": (gap_pp, "pp")}),
+    ("unemp_level", f"Unemployment sits at {unemp_now}% above its {unemp_low}% cycle low", f"The unemployment rate is [{unemp_now}%](#unemp_now), compared with its [{unemp_low}%](#unemp_low) post-2022 low.", ["dataframe/fred_real_economy"], {"unemp_now": (unemp_now, "pct"), "unemp_low": (unemp_low, "pct")}),
+    ("jolts_flows", f"Monthly hires ({hires_now}M) outpace quits ({quits_now}M) and layoffs ({layoffs_now}M)", f"JOLTS shows [{hires_now}M](#hires_now) hires, [{quits_now}M](#quits_now) quits, and [{layoffs_now}M](#layoffs_now) layoffs per month.", ["dataframe/fred_real_economy"], {"hires_now": (hires_now, "M"), "quits_now": (quits_now, "M"), "layoffs_now": (layoffs_now, "M")}),
+    ("labor_cooling_balance", f"Hires-to-quits ratio of {hq_ratio}x alongside {unemp_now}% joblessness", f"A [{hq_ratio}x](#hq_ratio) hires-to-quits ratio pairs with [{unemp_now}%](#unemp_now) unemployment.", ["claim/unemp_level", "claim/jolts_flows"], {"hq_ratio": (hq_ratio, "ratio"), "unemp_now": (unemp_now, "pct")}),
+    ("real_wages", f"Real wage growth stands at {rw_now}% YoY ({nw_now}% nominal)", f"Real hourly earnings rose [{rw_now}%](#real_wage_yoy) YoY as nominal wages grew [{nw_now}%](#nom_wage_yoy).", ["dataframe/fred_real_economy"], {"real_wage_yoy": (rw_now, "pct"), "nom_wage_yoy": (nw_now, "pct")}),
+    ("dollar_and_trade", f"Broad dollar at {dlr_now} with a ${abs(tb_now)}B monthly trade deficit", f"The nominal broad dollar stands at [{dlr_now}](#dollar_now) alongside a [${abs(tb_now)}B](#trade_bal) monthly trade balance ({tb_now}B).", ["dataframe/fred_real_economy"], {"dollar_now": (dlr_now, "index"), "trade_bal": (tb_now, "USD:B")}),
+    ("housing_activity", f"Housing starts at {houst_now}M SAAR vs. {permit_now}M permits", f"Census housing starts run at [{houst_now}M](#houst_now) SAAR against [{permit_now}M](#permit_now) building permits.", ["dataframe/fred_real_economy"], {"houst_now": (houst_now, "M"), "permit_now": (permit_now, "M")}),
+    ("federal_interest", f"Federal interest payments reached {int_now}% of GDP", f"Federal interest outlays rose to [{int_now}%](#int_gdp_now) of GDP, up [{int_rise} pp](#int_rise_pp) from 2020 ({int_2020}%).", ["dataframe/fred_real_economy"], {"int_gdp_now": (int_now, "pct"), "int_rise_pp": (int_rise, "pp")}),
+    ("fiscal_housing_pressure", f"{int_now}% federal interest/GDP coincides with {houst_now}M housing starts", f"Higher debt service ([{int_now}%](#int_gdp_now) of GDP) coincides with [{houst_now}M](#houst_now) housing starts.", ["claim/federal_interest", "claim/housing_activity"], {"int_gdp_now": (int_now, "pct"), "houst_now": (houst_now, "M")}),
+    ("wage_inflation_link", f"Real wage growth ({rw_now}%) reflects {nw_now}% pay vs. {cpi_now}% CPI", f"Real wages ([{rw_now}%](#real_wage_yoy)) reflect nominal wage growth minus [{cpi_now}%](#cpi_now) headline CPI.", ["claim/real_wages", "claim/cpi_headline"], {"real_wage_yoy": (rw_now, "pct"), "cpi_now": (cpi_now, "pct")}),
+    ("growth_consumption_pillar", f"PCE ({pce_now}%) anchors real GDP ({gdp_latest}% latest)", f"Consumer spending ([{pce_now}%](#pce_yoy) YoY) underpins [{gdp_latest}%](#gdp_latest) latest GDP growth.", ["claim/pce_growth", "claim/gdp_trend"], {"pce_yoy": (pce_now, "pct"), "gdp_latest": (gdp_latest, "pct")}),
+    ("macro_trade_sensitivity", f"Strong broad dollar ({dlr_now}) accompanies {gdp_mean}% trend GDP", f"A [{dlr_now}](#dollar_now) broad dollar index accompanies [{gdp_mean}%](#trend_10y) trend GDP growth.", ["claim/dollar_and_trade", "claim/gdp_trend"], {"dollar_now": (dlr_now, "index"), "trend_10y": (gdp_mean, "pct")}),
+]
+
+# Write chartbook.toml before claims.write()
+toml_parts = [
+"""[project]
+requires_chartbook = ">=0.7.0.dev0"
+name = "Real Economy"
+description = "Tier 1 (FRED: BEA, BLS, Census, Fed Board) — Growth, inflation, consumer spending, labor, wages, trade, housing, and federal interest."
+contributors = ["Jeremiah Bejarano", "FINM 32900"]
+copyright = "2026"
+os_compatibility = ["Windows", "Linux", "MacOS"]
+
+[scripts]
+build = "python src/build_real_economy.py"
+
+[dataframes.fred_real_economy]
+name = "Real Economy Dataset (FRED)"
+description = "Public-domain BEA, BLS, Census, and Federal Reserve Board macro series from FRED."
+path = "./_data/fred_real_economy.parquet"
+date_col = "date"
+sources = ["FRED (BEA, BLS, Census, Fed Board)"]
+tags = ["Real Economy", "FRED"]
+
+[tables.real_economy_indicators]
+name = "Real Economy Summary Indicators"
+description = "Latest public-domain FRED indicators for Real Economy."
+path = "./_output/real_economy_indicators.tex"
+data_path = "./tables/real_economy_indicators.csv"
+key_cols = ["section", "part"]
+depends_on = ["dataframe/fred_real_economy"]
+tags = ["Real Economy"]
+"""
+]
+
+chart_meta = [
+    ("outlook_gdp_growth", "Real GDP Growth (SAAR)", "Quarterly annualized real GDP growth (A191RL1Q225SBEA).", "Percent"),
+    ("outlook_cpi_inflation", "Headline vs. Core CPI Inflation", "12-month percent change in Headline (CPIAUCSL) and Core CPI (CPILFESL).", "Percent"),
+    ("outlook_cpi_composition", "CPI Composition: Energy vs. Core", "12-month percent change in Core CPI and Energy CPI.", "Percent"),
+    ("outlook_consumer_spending", "Real PCE vs. Disposable Income", "Indexed real personal consumption vs. disposable personal income (Jan 2021 = 100).", "Index"),
+    ("outlook_unemployment", "U.S. Unemployment Rate", "Monthly civilian unemployment rate (UNRATE).", "Percent"),
+    ("outlook_labor_market_flows", "JOLTS Labor Market Flows", "Monthly hires, quits, and layoffs & discharges (millions).", "Millions"),
+    ("outlook_real_wage_growth", "Nominal vs. Real Hourly Wage Growth", "12-month change in nominal vs. CPI-deflated average hourly earnings.", "Percent"),
+    ("outlook_dollar_trade", "Nominal Broad Dollar & Trade Balance", "Federal Reserve broad dollar index and Census/BEA monthly trade balance.", "Index / $B"),
+    ("outlook_housing_starts", "Housing Starts & Building Permits", "Monthly Census housing starts and building permits (millions SAAR).", "Millions"),
+    ("outlook_federal_interest", "Federal Interest Payments as % of GDP", "Quarterly federal interest outlays divided by nominal GDP.", "Percent of GDP"),
+]
+for cid, cname, cdesc, cunit in chart_meta:
+    toml_parts.append(f"""[charts.{cid}]
+name = "{cname}"
+description = "{cdesc}"
+path = "./_output/{cid}.html"
+preview_path = "./_output/{cid}.png"
+depends_on = ["dataframe/fred_real_economy"]
+units = "{cunit}"
+frequency = "Monthly / Quarterly"
+tags = ["Real Economy", "FRED"]
+""")
+
+for cid, cname, cbody, cdeps, _ in claim_defs:
+    deps_toml = json.dumps(cdeps)
+    toml_parts.append(f"""[claims.{cid}]
+name = {json.dumps(cname)}
+body = {json.dumps(cbody)}
+depends_on = {deps_toml}
+data_path = "./claims/{cid}.toml"
+tags = ["Real Economy"]
+""")
+
+toml_parts.append("""[[policy.reviews]]
+kinds = ["claim"]
+scope = "definition"
+min_count = 1
+match = { reviewer_type = "human" }
+label = "A person approved how the claim is defined"
+""")
+
+(ROOT / "chartbook.toml").write_text("\n".join(toml_parts), encoding="utf-8")
+for cid, _, _, _, vals in claim_defs:
+    claims.write(cid, {k: claims.val(v, unit=u) for k, (v, u) in vals.items()})
+print(f"Built real_economy: {len(chart_meta)} charts, {len(claim_defs)} claims, {len(table_rows)} table rows.")

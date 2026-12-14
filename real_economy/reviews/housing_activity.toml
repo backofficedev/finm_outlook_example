@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/housing_activity"
+target_hash = "sha256:9e2e916b603445d1e6f6581e8dda660c380befd9b03cd4e2316ef88115707454"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:26Z"

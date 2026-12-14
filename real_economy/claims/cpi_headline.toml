@@ -1,0 +1,2 @@
+cpi_now = { value = 3.7, unit = "pct" }
+cpi_peak = { value = 9.0, unit = "pct" }

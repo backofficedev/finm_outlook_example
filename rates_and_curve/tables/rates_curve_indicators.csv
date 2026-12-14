@@ -1,0 +1,10 @@
+metric,description,value,unit
+target_mid,FOMC Target Midpoint,4.12,pct
+sofr_now,SOFR (NY Fed),4.13,pct
+effr_now,EFFR (NY Fed),4.14,pct
+gsw_2y,2Y Zero-Coupon Yield,4.75,pct
+gsw_10y,10Y Zero-Coupon Yield,5.0,pct
+gsw_30y,30Y Zero-Coupon Yield,5.43,pct
+slope_10y2y,10Y-2Y Yield Slope,25.2,bps
+tips_10y,10Y TIPS Real Yield,2.79,pct
+breakeven_10y,10Y Implied Breakeven,2.1,pct

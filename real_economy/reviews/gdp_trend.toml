@@ -1,8 +1,8 @@
 [[review]]
 asset = "claim/gdp_trend"
-target_hash = "sha256:2b60fb8f77861d51f5e1acc9b09f1e2240f540728c63f385070e9d26faf8ddef"
+target_hash = "sha256:5b3a7ed43b44f0c9648284df48b7a80d2684a8fdc13aaed3ccf2ca52733a5bfe"
 scope = "definition"
 reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
-reviewed_at = "2026-12-14T16:58:45Z"
+reviewed_at = "2026-12-14T22:39:26Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/cpi_headline"
+target_hash = "sha256:22de4cb9ae966c05feaa259413284441c689ff149106fc7a53d21b99a94eb79c"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:24Z"

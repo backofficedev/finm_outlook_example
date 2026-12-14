@@ -1,4 +1,0 @@
-dpi_yoy = { value = 1.7, unit = "pct" }
-pce_yoy = { value = 2.5, unit = "pct" }
-saving_rate = { value = 3.8, unit = "pct" }
-spend_gap_pp = { value = 0.8, unit = "pp" }

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/fiscal_housing_pressure"
+target_hash = "sha256:30982fc5dbcae4e38e838ccc57e67071ffd3317b17cd3ff4c945eeb5d8aaabc1"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:25Z"

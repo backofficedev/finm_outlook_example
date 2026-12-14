@@ -1,0 +1,3 @@
+target_lower = { value = 4.0, unit = "pct" }
+target_mid = { value = 4.12, unit = "pct" }
+target_upper = { value = 4.25, unit = "pct" }

@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/hires_slowdown"
-target_hash = "sha256:cea5abfcf7b6b30d03a5cfe88fa7a415fbf92ea35435e6e350193e67686f1f16"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:46Z"

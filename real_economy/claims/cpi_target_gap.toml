@@ -1,4 +1,0 @@
-excess_pp = { value = 2.3, unit = "pp" }
-mid_2026 = { value = 4.3, unit = "pct" }
-peak_2022 = { value = 9.1, unit = "pct" }
-target = { value = 2.0, unit = "pct" }

@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/otr_normal"
-target_hash = "sha256:ecbc11bcf51024a82b85da672ab79418af8573afa8afef04fd5c30037b1d3853"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:59:01Z"

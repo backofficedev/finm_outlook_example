@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/bill_carry"
-target_hash = "sha256:5922c93cb4bfa09763947f9cd93b8a0715f255a01f7fc08e23ee7461805a768d"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:57Z"

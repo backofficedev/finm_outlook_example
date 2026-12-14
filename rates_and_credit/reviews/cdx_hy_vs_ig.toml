@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/cdx_hy_vs_ig"
-target_hash = "sha256:81dc49aa228afd436b2bcd67990fe917176e9ca37cb900da019bafcc0b45eb0f"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:57Z"

@@ -1,3 +1,0 @@
-bill_yield = { value = 4.5, unit = "pct" }
-bills_dollar = { value = 1.19, unit = "USD" }
-notes_dollar = { value = 1.08, unit = "USD" }

@@ -1,2 +1,0 @@
-on_rrp_now = { value = 0.2, unit = "USD:T" }
-on_rrp_peak = { value = 2.5, unit = "USD:T" }

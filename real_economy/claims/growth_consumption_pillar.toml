@@ -1,0 +1,2 @@
+gdp_latest = { value = 4.3, unit = "pct" }
+pce_yoy = { value = 2.5, unit = "pct" }

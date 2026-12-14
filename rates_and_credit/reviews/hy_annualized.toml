@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/hy_annualized"
-target_hash = "sha256:d52ce1684536a23678313fbdf052e9227cb501a3ba3202ae2963a5de0056fb44"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:59:00Z"

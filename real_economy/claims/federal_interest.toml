@@ -1,0 +1,2 @@
+int_gdp_now = { value = 4.0, unit = "pct" }
+int_rise_pp = { value = 1.6, unit = "pp" }

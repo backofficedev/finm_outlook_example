@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/deposit_outflow_past"
-target_hash = "sha256:95f5d2f84cb309846e35c1ab9d712eb9369f69f579ed6387a4d916c504667b75"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:59:04Z"

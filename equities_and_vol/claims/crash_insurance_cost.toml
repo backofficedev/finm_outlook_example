@@ -1,4 +1,0 @@
-deep_otm_loss = { value = -7.5, unit = "pct" }
-put_loss_avg = { value = -2.5, unit = "pct" }
-put_spread = { value = 5.0, unit = "pp" }
-vix_median = { value = 17.4, unit = "pp" }

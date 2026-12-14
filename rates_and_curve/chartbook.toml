@@ -1,0 +1,158 @@
+[project]
+requires_chartbook = ">=0.7.0.dev0"
+name = "Rates & Yield Curve"
+description = "Tier 1 (Federal Reserve Board GSW, NY Fed, FRED H.15) — Policy rates, SOFR/EFFR, zero-coupon curve, and TIPS breakevens."
+contributors = ["Jeremiah Bejarano", "FINM 32900"]
+copyright = "2026"
+os_compatibility = ["Windows", "Linux", "MacOS"]
+
+[scripts]
+build = "python src/build_rates_and_curve.py"
+
+[dataframes.rates_yield_curve]
+name = "Rates & Treasury Yield Curve Dataset"
+description = "Public-domain GSW zero-coupon curve, NY Fed SOFR/EFFR, and FRED target/TIPS yields."
+path = "./_data/rates_yield_curve.parquet"
+date_col = "date"
+sources = ["Federal Reserve Board (GSW, H.15)", "NY Fed Markets API"]
+tags = ["Rates", "Treasuries"]
+
+[tables.rates_curve_indicators]
+name = "Rates & Yield Curve Summary Indicators"
+description = "Latest policy, money-market, zero-coupon, and TIPS indicators."
+path = "./_output/rates_curve_indicators.tex"
+data_path = "./tables/rates_curve_indicators.csv"
+key_cols = ["metric"]
+depends_on = ["dataframe/rates_yield_curve"]
+tags = ["Rates"]
+
+[charts.rates_policy_and_sofr]
+name = "SOFR & EFFR vs. FOMC Target Range"
+description = "NY Fed SOFR and EFFR plotted against the FOMC target range."
+path = "./_output/rates_policy_and_sofr.html"
+preview_path = "./_output/rates_policy_and_sofr.png"
+depends_on = ["dataframe/rates_yield_curve"]
+units = "Percent"
+frequency = "Daily"
+tags = ["Rates"]
+
+[charts.rates_yield_curve_shape]
+name = "GSW Zero-Coupon Treasury Yield Curve"
+description = "Federal Reserve Board GSW zero-coupon curve: latest vs. 6m and 12m ago."
+path = "./_output/rates_yield_curve_shape.html"
+preview_path = "./_output/rates_yield_curve_shape.png"
+depends_on = ["dataframe/rates_yield_curve"]
+units = "Percent"
+frequency = "Daily"
+tags = ["Rates"]
+
+[charts.rates_slope_10y2y]
+name = "10Y–2Y Zero-Coupon Treasury Slope"
+description = "10-year minus 2-year GSW zero-coupon yield spread (bps)."
+path = "./_output/rates_slope_10y2y.html"
+preview_path = "./_output/rates_slope_10y2y.png"
+depends_on = ["dataframe/rates_yield_curve"]
+units = "Basis Points"
+frequency = "Daily"
+tags = ["Rates"]
+
+[charts.rates_real_vs_breakeven]
+name = "10Y Nominal, Real (TIPS), and Breakeven Yields"
+description = "10Y GSW nominal yield decomposed into 10Y TIPS real yield and implied breakeven."
+path = "./_output/rates_real_vs_breakeven.html"
+preview_path = "./_output/rates_real_vs_breakeven.png"
+depends_on = ["dataframe/rates_yield_curve"]
+units = "Percent"
+frequency = "Daily"
+tags = ["Rates"]
+
+[claims.policy_target]
+name = "FOMC target midpoint sits at 4.12% (4.0%\u20134.25%)"
+body = "The FOMC target range stands at [4.0%](#target_lower)\u2013[4.25%](#target_upper) (midpoint [4.12%](#target_mid))."
+depends_on = ["dataframe/rates_yield_curve"]
+data_path = "./claims/policy_target.toml"
+tags = ["Rates"]
+
+[claims.sofr_effr_rates]
+name = "SOFR (4.13%) and EFFR (4.14%) track inside the band"
+body = "NY Fed SOFR prints at [4.13%](#sofr_now) (+1.0 bps vs. midpoint) and EFFR at [4.14%](#effr_now)."
+depends_on = ["dataframe/rates_yield_curve"]
+data_path = "./claims/sofr_effr_rates.toml"
+tags = ["Rates"]
+
+[claims.policy_transmission_check]
+name = "SOFR (4.13%) sits +1.0 bps from the 4.12% target midpoint"
+body = "Overnight secured funding ([4.13%](#sofr_now)) sits [+1.0 bps](#sofr_spread_bps) from the [4.12%](#target_mid) FOMC midpoint."
+depends_on = ["claim/policy_target", "claim/sofr_effr_rates"]
+data_path = "./claims/policy_transmission_check.toml"
+tags = ["Rates"]
+
+[claims.gsw_curve_levels]
+name = "GSW curve runs from 4.75% (2Y) to 5.0% (10Y) and 5.43% (30Y)"
+body = "Zero-coupon Treasury yields stand at [4.75%](#gsw_2y) (2Y), [5.0%](#gsw_10y) (10Y), and [5.43%](#gsw_30y) (30Y)."
+depends_on = ["dataframe/rates_yield_curve"]
+data_path = "./claims/gsw_curve_levels.toml"
+tags = ["Rates"]
+
+[claims.slope_10y2y]
+name = "10Y\u20132Y slope stands at +25.2 bps after a -104.3 bps trough"
+body = "The 10Y\u20132Y GSW slope sits at [+25.2 bps](#slope_now), recovering from a [-104.3 bps](#slope_min) cycle trough."
+depends_on = ["dataframe/rates_yield_curve"]
+data_path = "./claims/slope_10y2y.toml"
+tags = ["Rates"]
+
+[claims.curve_normalization_summary]
+name = "Un-inverted +25.2 bps curve spans 4.75% to 5.43%"
+body = "A [+25.2 bps](#slope_now) 10Y\u20132Y slope anchors yields from [4.75%](#gsw_2y) (2Y) out to [5.43%](#gsw_30y) (30Y)."
+depends_on = ["claim/gsw_curve_levels", "claim/slope_10y2y"]
+data_path = "./claims/curve_normalization_summary.toml"
+tags = ["Rates"]
+
+[claims.tips_real_yield]
+name = "10Y TIPS real yield stands at 2.79%"
+body = "The 10-year TIPS real yield sits at [2.79%](#tips_10y)."
+depends_on = ["dataframe/rates_yield_curve"]
+data_path = "./claims/tips_real_yield.toml"
+tags = ["Rates"]
+
+[claims.breakeven_inflation]
+name = "10Y implied inflation breakeven sits at 2.1%"
+body = "Market-implied 10-year inflation breakeven stands at [2.1%](#breakeven_10y)."
+depends_on = ["dataframe/rates_yield_curve"]
+data_path = "./claims/breakeven_inflation.toml"
+tags = ["Rates"]
+
+[claims.real_rate_regime]
+name = "10Y nominal (5.0%) splits into 2.79% real + 2.1% breakeven"
+body = "The [5.0%](#gsw_10y) 10Y nominal yield reflects [2.79%](#tips_10y) real return plus [2.1%](#breakeven_10y) breakeven inflation."
+depends_on = ["claim/tips_real_yield", "claim/breakeven_inflation"]
+data_path = "./claims/real_rate_regime.toml"
+tags = ["Rates"]
+
+[claims.long_end_anchors]
+name = "30Y yield (5.43%) reflects 2.79% real rates"
+body = "Long-end Treasury pricing ([5.43%](#gsw_30y) 30Y) embeds a [2.79%](#tips_10y) real rate."
+depends_on = ["claim/gsw_curve_levels", "claim/tips_real_yield"]
+data_path = "./claims/long_end_anchors.toml"
+tags = ["Rates"]
+
+[claims.short_vs_long_rates]
+name = "SOFR (4.13%) vs. 10Y (5.0%) sets front-to-long carry"
+body = "Overnight SOFR at [4.13%](#sofr_now) compares against [5.0%](#gsw_10y) at the 10-year point."
+depends_on = ["claim/sofr_effr_rates", "claim/gsw_curve_levels"]
+data_path = "./claims/short_vs_long_rates.toml"
+tags = ["Rates"]
+
+[claims.term_structure_summary]
+name = "Policy at 4.12% leaves a +25.2 bps curve and 2.1% breakeven"
+body = "With policy at [4.12%](#target_mid), the curve slopes [+25.2 bps](#slope_now) with [2.1%](#breakeven_10y) 10Y breakevens."
+depends_on = ["claim/policy_target", "claim/curve_normalization_summary", "claim/real_rate_regime"]
+data_path = "./claims/term_structure_summary.toml"
+tags = ["Rates"]
+
+[[policy.reviews]]
+kinds = ["claim"]
+scope = "definition"
+min_count = 1
+match = { reviewer_type = "human" }
+label = "A person approved how the claim is defined"

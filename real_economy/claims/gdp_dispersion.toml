@@ -1,4 +1,2 @@
-peak_post = { value = 5.2, unit = "pct" }
-spread_pp = { value = 5.8, unit = "pp" }
-trend_10y = { value = 2.7, unit = "pct" }
-trough_post = { value = -0.6, unit = "pct" }
+spread_pp = { value = 8.1, unit = "pp" }
+trend_10y = { value = 2.8, unit = "pct" }

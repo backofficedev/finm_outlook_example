@@ -1,1 +1,2 @@
-trend_10y = { value = 2.7, unit = "pct" }
+gdp_latest = { value = 4.3, unit = "pct" }
+trend_10y = { value = 2.8, unit = "pct" }

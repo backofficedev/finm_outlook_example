@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/liquidity_migration_summary"
+target_hash = "sha256:d9fa5260affa3cf20846d969d142a0e818ea0ab8f3dec257c42327978e357012"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:48Z"

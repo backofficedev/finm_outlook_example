@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/low_hire_low_fire"
-target_hash = "sha256:6e93f3d79b4ff1e6f28c736cd4377dff9d080190669289f557f4b670f63faa5a"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:47Z"

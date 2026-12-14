@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/breakeven_inflation"
+target_hash = "sha256:9c5afbf1a83c1f30d99615e8818056dc7b09d663c816fa16b4a35ea8ee4b5c85"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:39Z"

@@ -1,0 +1,2 @@
+slope_min = { value = -104.3, unit = "bps" }
+slope_now = { value = 25.2, unit = "bps" }

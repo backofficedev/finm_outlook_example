@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/sofr_effr_rates"
+target_hash = "sha256:1ef45f1de35c5e86876d3a354e98212e7745578ddae7fe6d10493a8807f996d2"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:42Z"

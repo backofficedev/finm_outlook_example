@@ -1,4 +1,0 @@
-bills_dollar = { value = 1.19, unit = "USD" }
-dd_2022 = { value = -30.2, unit = "pct" }
-dd_recent = { value = -13.3, unit = "pct" }
-long_dollar = { value = 1.04, unit = "USD" }

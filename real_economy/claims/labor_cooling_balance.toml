@@ -1,0 +1,2 @@
+hq_ratio = { value = 1.64, unit = "decimal" }
+unemp_now = { value = 4.0, unit = "pct" }

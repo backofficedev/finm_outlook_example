@@ -1,0 +1,2 @@
+houst_now = { value = 1.31, unit = "M" }
+int_gdp_now = { value = 4.0, unit = "pct" }

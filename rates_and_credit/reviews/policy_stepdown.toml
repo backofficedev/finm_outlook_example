@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/policy_stepdown"
-target_hash = "sha256:52dc7289da5bcd8589a5361b15cbcf43ae96aef12a35a178049b9791af5e9658"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:59:01Z"

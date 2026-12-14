@@ -1,0 +1,3 @@
+sofr_now = { value = 4.13, unit = "pct" }
+sofr_spread_bps = { value = 1.0, unit = "bps" }
+target_mid = { value = 4.12, unit = "pct" }

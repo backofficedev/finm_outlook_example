@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/growth_consumption_pillar"
+target_hash = "sha256:bcd2d9d5f2c7f835b2c9cf10c52ef21d963f503760781ffafbf79607d97c94db"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:39:26Z"

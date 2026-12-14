@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/headline_core_wedge"
-target_hash = "sha256:7203d6678a8c9de6dffbf5be70a5313e9c88d2203e17131259d0d71221d69427"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:45Z"

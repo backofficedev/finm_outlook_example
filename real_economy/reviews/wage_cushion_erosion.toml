@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/wage_cushion_erosion"
-target_hash = "sha256:a731788cdbc18e5de6aaea9f750c645383653c439b4da2ee488779df92692b91"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T16:58:51Z"

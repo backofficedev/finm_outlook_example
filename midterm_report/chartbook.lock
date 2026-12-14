@@ -13,11 +13,11 @@
           "location": {
             "kind": "path",
             "path": "../equities_and_vol",
-            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "commit": "f266b9681b3654d78ed3ec56d03a380ae7bf7c62",
             "subdirectory": "equities_and_vol"
           },
           "mode": "results",
-          "pinned_from": "equities_and_vol",
+          "pinned_from": "backofficedev/equities_and_vol",
           "pinned_hash": "sha256:5243c1338ef96435eae4bffd6806335b728282af247b22413241e25a9c5bd6a7"
         },
         {
@@ -26,11 +26,11 @@
           "location": {
             "kind": "path",
             "path": "../financial_system",
-            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "commit": "f266b9681b3654d78ed3ec56d03a380ae7bf7c62",
             "subdirectory": "financial_system"
           },
           "mode": "results",
-          "pinned_from": "financial_system",
+          "pinned_from": "backofficedev/financial_system",
           "pinned_hash": "sha256:2a4c170c4061b7b78a3b4e56d001cc2dd81767e8c3795e8053779cf86dd539de"
         },
         {
@@ -39,11 +39,11 @@
           "location": {
             "kind": "path",
             "path": "../rates_and_credit",
-            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "commit": "f266b9681b3654d78ed3ec56d03a380ae7bf7c62",
             "subdirectory": "rates_and_credit"
           },
           "mode": "results",
-          "pinned_from": "rates_and_credit",
+          "pinned_from": "backofficedev/rates_and_credit",
           "pinned_hash": "sha256:6a5db03b6870df0708ce2c57dbb90f9d30031b7cfd02348a871f910cc93b4907"
         },
         {
@@ -52,11 +52,11 @@
           "location": {
             "kind": "path",
             "path": "../real_economy",
-            "commit": "2347c5cd97972d31e65d82c2dd2948c79d94fd6b",
+            "commit": "f266b9681b3654d78ed3ec56d03a380ae7bf7c62",
             "subdirectory": "real_economy"
           },
           "mode": "results",
-          "pinned_from": "real_economy",
+          "pinned_from": "backofficedev/real_economy",
           "pinned_hash": "sha256:73b53639c87f70ce04ab03b44857ec68b106688d6bb903620a4e5de0b32a81e6"
         }
       ]

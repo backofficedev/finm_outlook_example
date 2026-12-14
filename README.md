@@ -34,11 +34,11 @@ export CHARTBOOK_TRUST=all
 
 # 1. Run and snapshot the 4 upstream domain pipelines
 for p in real_economy equities_and_vol rates_and_credit financial_system; do
-  (cd "$p" && chartbook run --no-site && chartbook audit --check && chartbook snapshot)
+  (cd "$p" && chartbook run && chartbook audit --check && chartbook snapshot)
 done
 
 # 2. Build the synthesis pipeline (runs chartbook check-tex, xelatex, and fact-check.xlsx)
-(cd midterm_report && chartbook run --no-site && chartbook audit --check && chartbook snapshot)
+(cd midterm_report && chartbook run && chartbook audit --check && chartbook snapshot)
 
 # 3. Build the unified multi-pipeline catalog site and standalone report site
 chartbook catalog build -o /tmp/finm-outlook/catalog-site

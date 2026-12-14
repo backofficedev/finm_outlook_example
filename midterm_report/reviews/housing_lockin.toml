@@ -1,8 +1,0 @@
-[[review]]
-asset = "real_economy:claim/housing_lockin"
-target_hash = "sha256:a01eb592b5b8b407a4fcc257647fafeacae4194009e371e6c2da383069dbbc5a"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:43Z"

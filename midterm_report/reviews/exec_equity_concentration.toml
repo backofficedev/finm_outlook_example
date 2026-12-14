@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/exec_equity_concentration"
-target_hash = "sha256:cb1426eae34b88b61850d4ba95a729819e122fcd45b43b10038c61738ed2d6fa"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:22Z"

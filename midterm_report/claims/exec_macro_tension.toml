@@ -1,4 +1,0 @@
-core_mid = { value = 2.9, unit = "pct" }
-cpi_mid = { value = 4.3, unit = "pct" }
-gdp_trend = { value = 2.7, unit = "pct" }
-unemp_mid = { value = 4.1, unit = "pct" }

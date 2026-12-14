@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/bellwether_revenue_growth"
+target_hash = "sha256:c66328ed6b1e230310d5c031fc22f7f9fec58229906b99afc93f542926276e0e"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:46Z"

@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/exec_ai_capex_and_rates"
+target_hash = "sha256:e289e530a2718e31e8532b32fca73cc1ca8c4de00c02e8391b711d8e33c0d711"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:44Z"

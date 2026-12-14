@@ -1,0 +1,5 @@
+gdp_spread_pp = { value = 8.1, unit = "pp" }
+gdp_trend = { value = 2.8, unit = "pct" }
+margin_gap_pp = { value = 24.2, unit = "pp" }
+mega_ni_now = { value = 604.2, unit = "USD:B" }
+wedge_pp = { value = 0.8, unit = "pp" }

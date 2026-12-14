@@ -1,8 +1,0 @@
-[[review]]
-asset = "real_economy:claim/cpi_target_gap"
-target_hash = "sha256:d0bbd93005489209217a3a87479f206ef7c95181d5bd927d740558428addf1e6"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:41Z"

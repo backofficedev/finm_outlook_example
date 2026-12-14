@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/exec_2026_outlook_pillar"
+target_hash = "sha256:821a5de68d0ddffd01baa5742487aaa72f197586c69efa2c9729c51a76136c3e"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:45Z"

@@ -1,8 +1,0 @@
-[[review]]
-asset = "equities_and_vol:claim/vix_baseline"
-target_hash = "sha256:b782fc3a75bf413fe28a31c90365b8085aae0c4bc91157648e25bd258b815505"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:54Z"

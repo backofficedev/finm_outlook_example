@@ -1,7 +1,7 @@
 [project]
 requires_chartbook = ">=0.7.0.dev0"
 name = "FINM Midterm Report"
-description = "Full 27-section Summer 2026 Economic & Market Outlook assembled from 4 upstream domain pipelines."
+description = "Tier 3 (mode = results) — 2026 Economic & Market Outlook built on 100% public-domain data (FRED, SEC EDGAR, Federal Reserve GSW/NY Fed, OFR)."
 contributors = ["Jeremiah Bejarano", "FINM 32900 Class"]
 copyright = "2026"
 os_compatibility = ["Windows", "Linux", "MacOS"]
@@ -11,137 +11,79 @@ tex_files = ["reports/finm_midterm_report.tex"]
 build = "doit"
 
 [dependencies]
+macro_market_synthesis = { path = "../macro_market_synthesis", mode = "results" }
 real_economy = { path = "../real_economy", mode = "results" }
-equities_and_vol = { path = "../equities_and_vol", mode = "results" }
-rates_and_credit = { path = "../rates_and_credit", mode = "results" }
+edgar_fundamentals = { path = "../edgar_fundamentals", mode = "results" }
+rates_and_curve = { path = "../rates_and_curve", mode = "results" }
 financial_system = { path = "../financial_system", mode = "results" }
 
-[tables.key_indicators_dashboard]
-name = "Mid-Year 2026 Key Indicators Dashboard"
-description = "Cross-pipeline summary of all 4 domains for the Summer 2026 Outlook."
-path = "./_output/key_indicators_dashboard.tex"
-data_path = "./tables/key_indicators_dashboard.csv"
-key_cols = ["domain", "metric"]
-depends_on = [
-    "real_economy:table/real_economy_indicators",
-    "equities_and_vol:table/equities_vol_indicators",
-    "rates_and_credit:table/rates_credit_indicators",
-    "financial_system:table/financial_system_indicators",
-]
-tags = ["Outlook", "Summary"]
+[claims.exec_macro_and_earnings]
+name = "Trend GDP meets sticky inflation while mega-cap margins fuel earnings"
+body = "Real GDP swung [8.1 pp](#gdp_spread_pp) around its [2.8%](#gdp_trend) trend with a [0.8 pp](#wedge_pp) inflation wedge, while mega-cap margins beat bellwethers by [24.2 pp](#margin_gap_pp) on [$604.2B](#mega_ni_now) net income."
+depends_on = ["macro_market_synthesis:claim/synth_macro_inflation_regime", "macro_market_synthesis:claim/synth_growth_and_earnings"]
+data_path = "./claims/exec_macro_and_earnings.toml"
+tags = ["Executive", "Thesis"]
 
-[charts.outlook_scorecard]
-name = "Summer 2026 Cross-Domain Scorecard"
-description = "Headline macro, equity, rate, and banking indicators across all 4 domain pipelines."
-path = "./_output/outlook_scorecard.html"
-preview_path = "./_output/outlook_scorecard.png"
-depends_on = ["table/key_indicators_dashboard"]
-units = "Percent / pp / bps"
-frequency = "Snapshot (Summer 2026)"
-tags = ["Outlook", "Summary"]
+[claims.exec_ai_capex_and_rates]
+name = "Hyperscaler AI CapEx scales despite positive real rates and higher debt service"
+body = "Hyperscaler CapEx scaled [5.15](#hc_mult)x to [$357.5B](#hc_capex_now) even as 10Y TIPS held at [2.79%](#tips_10y), 30Y yields reached [5.43%](#gsw_30y), and federal interest hit [4.0%](#int_gdp_now) of GDP."
+depends_on = ["macro_market_synthesis:claim/synth_capex_vs_real_rates", "macro_market_synthesis:claim/synth_fiscal_and_term_rates"]
+data_path = "./claims/exec_ai_capex_and_rates.toml"
+tags = ["Executive", "CapEx", "Rates"]
 
-[claims.exec_macro_tension]
-name = "Trend growth meets 4.3% headline inflation"
-body = "Real GDP holds near its [2.7%](#gdp_trend) trend and unemployment sits at [4.1%](#unemp_mid), but headline CPI re-accelerated to [4.3%](#cpi_mid) against [2.9%](#core_mid) core."
-depends_on = ["real_economy:claim/gdp_trend", "real_economy:claim/cpi_reaccel", "real_economy:claim/core_cpi_level", "real_economy:claim/unemp_mid26"]
-data_path = "./claims/exec_macro_tension.toml"
-tags = ["Executive", "Macro"]
+[claims.exec_curve_and_plumbing]
+name = "Un-inverted Treasury curve and ample reserves cushion bank CRE stress"
+body = "A [+25.2 bps](#slope_now) 10Y-2Y curve pairs with [$3.04T](#reserves_now) reserves, [$8.47T](#mmf_now) MMFs, and [$19.93T](#deposits_now) deposits cushioning [1.6%](#large_bank_cre) large-bank CRE delinquencies."
+depends_on = ["macro_market_synthesis:claim/synth_curve_and_funding", "macro_market_synthesis:claim/synth_banking_cre_stress"]
+data_path = "./claims/exec_curve_and_plumbing.toml"
+tags = ["Executive", "Plumbing"]
 
-[claims.exec_consumer_squeeze]
-name = "Consumer spending outruns income as real wages narrow"
-body = "Real consumption rose [2.5%](#pce_yoy) vs. [1.7%](#dpi_yoy) disposable income while real wage growth narrowed to [0.6%](#real_wage_yoy)."
-depends_on = ["real_economy:claim/pce_growth", "real_economy:claim/income_saving", "real_economy:claim/real_wages"]
-data_path = "./claims/exec_consumer_squeeze.toml"
-tags = ["Executive", "Macro"]
-
-[claims.exec_housing_fiscal_drag]
-name = "6.6% mortgages and 3.8% federal interest/GDP blunt rate cuts"
-body = "Despite easing, 30Y mortgages held at [6.6%](#mtg_30y) and federal interest reached [3.8%](#int_gdp_2026) of GDP."
-depends_on = ["real_economy:claim/mortgage_level", "real_economy:claim/interest_gdp_now"]
-data_path = "./claims/exec_housing_fiscal_drag.toml"
-tags = ["Executive", "Macro"]
-
-[claims.exec_equity_concentration]
-name = "Mega-cap concentration lifts VW ($1.84) over EW ($1.34) on 54% breadth"
-body = "Value-weighted $1 grew to [$1.84](#vw_dollar) vs. [$1.34](#ew_dollar) equal-weighted on [54.0%](#breadth_2026) breadth and [18.9%](#top_margin) top-decile margins."
-depends_on = ["equities_and_vol:claim/vw_vs_ew_dollar", "equities_and_vol:claim/breadth_level", "equities_and_vol:claim/top_margins"]
-data_path = "./claims/exec_equity_concentration.toml"
-tags = ["Executive", "Equities"]
-
-[claims.exec_vol_and_style]
-name = "Calm median vol (17.4) coexists with 43.5% style dispersion"
-body = "VIX held near [17.4](#vix_median) while OTM puts bled [-2.5%](#put_loss_avg) monthly and growth-over-value reached [43.5%](#growth_spread)."
-depends_on = ["equities_and_vol:claim/vix_baseline", "equities_and_vol:claim/put_carry_drag", "equities_and_vol:claim/style_spread_level"]
-data_path = "./claims/exec_vol_and_style.toml"
-tags = ["Executive", "Equities"]
-
-[claims.exec_rates_and_curve]
-name = "Fed cuts to 3.63% un-inverted the 10y-2y curve to +60 bps"
-body = "Cuts to [3.63%](#target_mid) kept SOFR at [-2.0 bps](#sofr_spread) and lifted the curve to [+60 bps](#slope_mid), while T-bills ([$1.19](#bills_dollar)) beat long bonds ([$1.04](#long_dollar))."
-depends_on = ["rates_and_credit:claim/policy_stepdown", "rates_and_credit:claim/sofr_inside_band", "rates_and_credit:claim/curve_uninversion", "rates_and_credit:claim/bills_outperform", "rates_and_credit:claim/long_bond_recovery"]
-data_path = "./claims/exec_rates_and_curve.toml"
-tags = ["Executive", "Rates"]
-
-[claims.exec_credit_outperformance]
-name = "Both cash HY ($1.10) and CDX HY (+11.7%) outperformed IG"
-body = "HY bonds grew to [$1.10](#hy_dollar) ([10.4%](#hy_ann) ann.) and CDX HY gained [11.7%](#cdx_hy) vs. [1.9%](#cdx_ig) for CDX IG."
-depends_on = ["rates_and_credit:claim/hy_outperforms_ig", "rates_and_credit:claim/hy_annualized", "rates_and_credit:claim/cdx_hy_vs_ig"]
-data_path = "./claims/exec_credit_outperformance.toml"
-tags = ["Executive", "Credit"]
-
-[claims.exec_system_plumbing]
-name = "Ample reserves ($3.0T) and $17.2T deposits anchor the system"
-body = "With Fed assets at [$6.6T](#assets_now), reserves at [$3.0T](#reserves_now), MMFs at [$8.0T](#mmf_now), and deposits at [$17.2T](#deposits_now), systemic funding is stable while large-bank CRE delinquencies sit at [1.94%](#large_bank_cre)."
-depends_on = ["financial_system:claim/qt_runoff", "financial_system:claim/reserves_floor", "financial_system:claim/mmf_record", "financial_system:claim/deposit_recovery", "financial_system:claim/large_bank_cre_rate"]
-data_path = "./claims/exec_system_plumbing.toml"
-tags = ["Executive", "Financial System"]
-
-[claims.exec_macro_equity_synthesis]
-name = "Wide GDP swings (5.8 pp) and $0.50 mega-cap lead define the 2026 regime"
-body = "Real GDP absorbed a [5.8 pp](#gdp_spread_pp) post-pandemic swing around its [2.7%](#gdp_trend) trend while mega-cap equities built a [$0.50](#vw_ew_gap) lead per dollar ([$1.84](#vw_dollar) vs. [$1.34](#ew_dollar))."
-depends_on = ["real_economy:claim/gdp_dispersion", "equities_and_vol:claim/concentration_summary"]
-data_path = "./claims/exec_macro_equity_synthesis.toml"
-tags = ["Executive", "Synthesis"]
+[claims.exec_2026_outlook_pillar]
+name = "2026 Outlook: Resilient growth, AI CapEx concentration, and ample bank liquidity"
+body = "Growth ([2.8%](#gdp_trend) trend) and [$604.2B](#mega_ni_now) mega-cap profits co-exist with [2.79%](#tips_10y) real rates and [$19.93T](#deposits_now) bank deposits."
+depends_on = ["claim/exec_macro_and_earnings", "claim/exec_ai_capex_and_rates", "claim/exec_curve_and_plumbing"]
+data_path = "./claims/exec_2026_outlook_pillar.toml"
+tags = ["Executive", "Outlook"]
 
 [notes.executive_summary]
 name = "Executive Summary"
-description = "Cross-pipeline synthesis of the 27-section Summer 2026 Economic & Market Outlook."
+description = "Cross-tier synthesis of the 22-section public-data 2026 Economic & Market Outlook."
 path = "./notes/executive_summary.md"
 tags = ["Executive"]
 
 [notes.part1_real_economy]
-name = "Part 01: The Real Economy"
-description = "Full Sections 1-10 with embedded summary table, 10 charts, and 30 verified claims."
+name = "Part 01: The Real Economy (FRED)"
+description = "Full Sections 1-10 using live BEA, BLS, Census, and Fed Board series from FRED."
 path = "./notes/part1_real_economy.md"
-tags = ["Macro"]
+tags = ["Macro", "FRED"]
 
-[notes.part2_equities_and_vol]
-name = "Part 02: Equities & Volatility"
-description = "Full Sections 11-14, 20, 23 with embedded summary table, 6 charts, and 18 verified claims."
-path = "./notes/part2_equities_and_vol.md"
-tags = ["Equities"]
+[notes.part2_edgar_fundamentals]
+name = "Part 02: Corporate Fundamentals (SEC EDGAR)"
+description = "Sections 11-14 analyzing 10-K revenue, operating margins, AI CapEx, and net income."
+path = "./notes/part2_edgar_fundamentals.md"
+tags = ["Equities", "EDGAR"]
 
-[notes.part3_rates_and_credit]
-name = "Part 03: Rates & Credit"
-description = "Full Sections 15-19, 21-22 with embedded summary table, 7 charts, and 21 verified claims."
-path = "./notes/part3_rates_and_credit.md"
-tags = ["Rates", "Credit"]
+[notes.part3_rates_and_curve]
+name = "Part 03: Rates & Yield Curve (Fed & NY Fed)"
+description = "Sections 15-18 covering SOFR/EFFR, GSW zero-coupon curve, 10Y-2Y slope, and TIPS breakevens."
+path = "./notes/part3_rates_and_curve.md"
+tags = ["Rates"]
 
 [notes.part4_financial_system]
-name = "Part 04: The Financial System"
-description = "Full Sections 24-27 with embedded summary table, 4 charts, and 12 verified claims."
+name = "Part 04: The Financial System (OFR & Fed)"
+description = "Sections 19-22 covering Fed H.4.1, OFR MMFs & ON RRP, H.8 deposits, and CRE delinquencies."
 path = "./notes/part4_financial_system.md"
 tags = ["Financial System"]
 
 [files.midterm_report_pdf]
-name = "Summer 2026 Outlook Full Report (44-page PDF)"
-description = "Compiled XeLaTeX PDF of all 27 sections with 151 verified \\cbcheck citations."
+name = "2026 Outlook Full Report (PDF)"
+description = "Compiled XeLaTeX PDF of all 22 public-data sections with verified \\cbcheck citations."
 path = "./reports/finm_midterm_report.pdf"
 tags = ["Report", "PDF"]
 
 [files.fact_check_workbook]
 name = "IV&V Fact-Check Workbook (Excel)"
-description = "Automated claim & exhibit audit workbook with catalog hyperlinks (152 citations, 99 assets)."
+description = "Automated claim & exhibit audit workbook with catalog hyperlinks."
 path = "./reports/fact-check.xlsx"
 tags = ["Audit", "Excel"]
 

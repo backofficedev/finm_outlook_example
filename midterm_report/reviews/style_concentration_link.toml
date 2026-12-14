@@ -1,8 +1,0 @@
-[[review]]
-asset = "equities_and_vol:claim/style_concentration_link"
-target_hash = "sha256:1eee5cb6f70e0382e26212e1b42c5984277a43d9908d9b87dc60ad627f23edaa"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:52Z"

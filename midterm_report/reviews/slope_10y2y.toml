@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/slope_10y2y"
+target_hash = "sha256:0ce9a3ad6394f7121c7be94231a26e33af0dfd8453d5e994d23ee9bd9d2b1a23"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:43:00Z"

@@ -1,8 +1,0 @@
-[[review]]
-asset = "rates_and_credit:claim/duration_drag"
-target_hash = "sha256:8a281daa829ac636823d50433231a3a3163b3523150ba53013f20f82a744a38a"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:58Z"

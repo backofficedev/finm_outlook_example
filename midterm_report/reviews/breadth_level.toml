@@ -1,8 +1,0 @@
-[[review]]
-asset = "equities_and_vol:claim/breadth_level"
-target_hash = "sha256:398cd5d5d0bfaa91d4e1690edd420bd2a53a32fff2d546ec471f87b165883f2f"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:50Z"

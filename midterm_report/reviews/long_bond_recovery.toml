@@ -1,8 +1,0 @@
-[[review]]
-asset = "rates_and_credit:claim/long_bond_recovery"
-target_hash = "sha256:b6073ddc1ed5d5d111b85a564152330117c7a6557b2b7eafdc9246be76ea28df"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:01:00Z"

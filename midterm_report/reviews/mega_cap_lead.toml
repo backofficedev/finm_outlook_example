@@ -1,8 +1,0 @@
-[[review]]
-asset = "equities_and_vol:claim/mega_cap_lead"
-target_hash = "sha256:e4000f37c71398fb7a1586d176a27c711f7500dc42e17ff9ef50fbd2633141f8"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:51Z"

@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/exec_credit_outperformance"
-target_hash = "sha256:2e4337716734102da567017d9739f8bc6d0d52270f9160cc017629a65b38da06"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:21Z"

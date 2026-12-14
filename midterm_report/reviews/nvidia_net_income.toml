@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/nvidia_net_income"
+target_hash = "sha256:c49b5b29e188025a821bdfd077406088c2902e4d9bbab05bc9f9f68d555a2833"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:50Z"

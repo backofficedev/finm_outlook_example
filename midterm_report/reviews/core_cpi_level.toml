@@ -1,8 +1,0 @@
-[[review]]
-asset = "real_economy:claim/core_cpi_level"
-target_hash = "sha256:92672294d8fc2fddfebea19829263fd4709d86d44240c789ae7135e8ac8f1a45"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:40Z"

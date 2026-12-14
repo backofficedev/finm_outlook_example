@@ -1,0 +1,8 @@
+[[review]]
+asset = "edgar_fundamentals:claim/margin_concentration_gap"
+target_hash = "sha256:69b31c3fa66a89fa9febef0610b80fa73ff619c2a84672ad3f87ebaf50749bc5"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:48Z"

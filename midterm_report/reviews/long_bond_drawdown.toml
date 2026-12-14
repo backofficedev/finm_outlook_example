@@ -1,8 +1,0 @@
-[[review]]
-asset = "rates_and_credit:claim/long_bond_drawdown"
-target_hash = "sha256:f34985f0d545469a2a80f52f0c73bfa5dec414c61219834f91b9080e29249d31"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:01:00Z"

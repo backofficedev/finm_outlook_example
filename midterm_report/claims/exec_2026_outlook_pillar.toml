@@ -1,0 +1,4 @@
+deposits_now = { value = 19.93, unit = "USD:T" }
+gdp_trend = { value = 2.8, unit = "pct" }
+mega_ni_now = { value = 604.2, unit = "USD:B" }
+tips_10y = { value = 2.79, unit = "pct" }

@@ -1,8 +1,0 @@
-[[review]]
-asset = "real_economy:claim/nominal_wages"
-target_hash = "sha256:dc50bba4031ab23ba71930e8e1fdf60694f4a78240a0aac804c51088658158d3"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:46Z"

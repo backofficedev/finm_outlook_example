@@ -1,8 +1,0 @@
-[[review]]
-asset = "real_economy:claim/tariff_trade_summary"
-target_hash = "sha256:5aaaf50dce23a62caf39afa099c4e6854de410f0a3885a284d1a82612b331014"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:47Z"

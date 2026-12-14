@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/exec_macro_equity_synthesis"
-target_hash = "sha256:ab255860ac3c251b61bec345addb2a142eef8722d0d76e6b4c68e2784e81359f"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T20:57:21Z"

@@ -1,3 +1,0 @@
-growth_spread = { value = 43.5, unit = "pct" }
-put_loss_avg = { value = -2.5, unit = "pct" }
-vix_median = { value = 17.4, unit = "pp" }

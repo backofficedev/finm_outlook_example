@@ -1,61 +1,29 @@
-# Part 04: The Financial System (Sections 24–27)
+# Part 04: The Financial System (OFR & Fed)
 
-Federal Reserve balance sheet runoff, reserves floor, money market funds and ON RRP, bank deposit recovery, and CRE delinquency divergence.
+Systemic liquidity, money market plumbing, commercial banking balance sheets, and commercial real estate credit quality from the **OFR Short-Term Funding Monitor** and **Federal Reserve H.4.1, H.8, and Charge-Off releases**.
 
 ![Financial System Summary Indicators](cb:financial_system:table/financial_system_indicators)
 
-## Section 24: The balance sheet has stopped shrinking
+## Section 19: Federal Reserve Balance Sheet & Reserves
 
-The Federal Reserve's balance sheet peaked near [$9 trillion](cb:financial_system:claim/qt_runoff#assets_peak) in early 2022 after two years of pandemic-era asset purchases. Four years of runoff brought total assets down to roughly [$6.6 trillion](cb:financial_system:claim/qt_runoff#assets_now) by late 2025—and there the decline ended. The flattening, and recent modest upturn, in total assets suggests quantitative tightening has largely run its course.
+Federal Reserve total assets sit at [$6.74T](cb:financial_system:claim/qt_runoff#assets_now), down from their [$8.97T](cb:financial_system:claim/qt_runoff#assets_peak) peak, while depository institution reserves hold near [$3.04T](cb:financial_system:claim/reserves_floor#reserves_now).
 
-Bank reserves tell the same story from the liability side. **Reserves have stabilized near [$3 trillion](cb:financial_system:claim/reserves_floor#reserves_now), a level consistent with the "ample reserves" regime the Fed has committed to operating.** Reserve scarcity—the condition that produced the 2019 repo spike—is precisely what the current regime is designed to avoid, and the smooth behavior of overnight rates back in the exhibit below suggests it is succeeding so far.
+![Federal Reserve Total Assets & Bank Reserves](cb:financial_system:chart/finsys_fed_balance_sheet)
 
-The end of runoff is not the end of the story. With the balance sheet roughly stable, reserves now move with the Fed's other liabilities: growth in currency or in the Treasury's cash balance drains them one-for-one even while total assets go nowhere. The floor on the balance sheet is therefore not a floor on reserves, and the liability-side plumbing deserves more attention than the headline asset number.
+## Section 20: Money Market Funds & ON RRP Drain
 
-How would we know if "ample" stopped being ample? Not from this chart first: Copeland (2025) show that in 2019 reserves turned scarce well before the aggregate level looked alarming. The tell would come from Part 02's money market rates—repo firming against the funds rate, SOFR crowding the top of the target range. The balance sheet sets the stage; the overnight rates deliver the verdict.
+The OFR Short-Term Funding Monitor reports [$8.47T](cb:financial_system:claim/mmf_record#mmf_now) in total money market fund assets even as ON RRP usage drained from [$2.55T](cb:financial_system:claim/mmf_record#rrp_peak) down to [$0.0T](cb:financial_system:claim/mmf_record#rrp_now).
 
-![Quantitative tightening has largely run its course](cb:financial_system:chart/outlook_fed_balance_sheet)
+![Money Market Funds (OFR) vs. ON RRP Usage](cb:financial_system:chart/finsys_mmf_on_rrp)
 
-*Federal Reserve total assets and bank reserves, $ trillions — Sources: Federal Reserve Board H.4.1 release via FRED. Weekly assets and monthly reserves, through July 2026.*
+## Section 21: Commercial Bank Deposits & Credit
 
-## Section 25: Money funds stayed large as ON RRP drained
+Commercial bank deposits stand at [$19.93T](cb:financial_system:claim/deposit_recovery#deposits_now) on the H.8 release, supporting [$20.2T](cb:financial_system:claim/bank_credit_scale#credit_now) in total bank credit.
 
-Money market funds did not shrink as the Fed's overnight reverse repo (ON RRP) facility drained. Total money market fund investments climbed above [$8 trillion](cb:financial_system:claim/mmf_record#mmf_now) by mid-2026, while ON RRP usage fell from more than $2 trillion at its peak to effectively zero. the exhibit below shows the rotation clearly: the cash stayed in money markets, but it stopped being parked at the Fed.
+![Commercial Bank Deposits & Bank Credit (H.8)](cb:financial_system:chart/finsys_bank_deposits_credit)
 
-That matters for the reserves story in the exhibit below. During quantitative tightening, declining ON RRP balances absorbed much of the liquidity drain before it reached bank reserves. With ON RRP now nearly exhausted, that buffer is mostly gone.
+## Section 22: CRE Delinquency Divergence by Bank Size
 
-**The next dollar of balance-sheet pressure is more likely to show up in reserves or money-market rates than in ON RRP.**
+Commercial real estate delinquency rates stand at [1.6%](cb:financial_system:claim/large_bank_cre_rate#large_bank_cre) at top-100 banks vs. [1.31%](cb:financial_system:claim/small_bank_cre_rate#small_bank_cre) at smaller banks—a [+0.29 pp](cb:financial_system:claim/cre_size_divergence#cre_gap) spread reflecting large-bank office exposure.
 
-The risk is not that money funds lack cash. The risk is that their cash is now invested outside the Fed's overnight facility, while the banking system has less balance-sheet cushion. As Copeland (2025) show, reserves can become scarce before the aggregate level looks alarming. The thing to watch is therefore not only the size of the Fed's balance sheet, but whether funding rates begin to firm as the ON RRP shock absorber disappears.
-
-![Money funds stayed large as ON RRP drained](cb:financial_system:chart/outlook_mmf_on_rrp)
-
-*Money market fund investments and ON RRP usage, $ trillions — Sources: Office of Financial Research Short-Term Funding Monitor; Federal Reserve Bank of New York via FRED. Money market fund data through June 2026; ON RRP data through July 2026.*
-
-## Section 26: The deposit base has healed
-
-The 2023 regional-bank failures were, at their core, a run on deposits. From their 2022 peak, deposits at all commercial banks fell by roughly [$1 trillion](cb:financial_system:claim/deposit_outflow_past#outflow_2023)—about 5 percent—to near [$17.2 trillion](cb:financial_system:claim/deposit_recovery#deposits_now) in the spring of 2023, the weeks when Silicon Valley Bank and two peers failed. The FDIC counts 2023 as the industry's first annual deposit decline since 1995 (Hoffman (2024)).
-
-**Three years on, the deposit base has more than healed: deposits stand at a record $19.4 trillion and are growing again at close to 6 percent a year.** Bank credit—the loans, leases, and securities that banks hold—barely paused through the episode and has climbed to about $19.8 trillion. The pandemic-era deposit glut, when deposits ran more than $1.5 trillion ahead of credit, has closed (the exhibit below): banks now fund roughly a dollar of credit with a dollar of deposits.
-
-The rebound is not a one-off. Commercial deposits, which bore the brunt of the 2022–23 outflows, returned to growth in late 2023, and Buksa (2024) expect them to keep expanding at up to 4 percent a year as quantitative tightening winds down.
-
-Deposits are the banking system's cheapest and stickiest funding, and a base that has not merely recovered its 2023 losses but set new highs is part of why the money-market calm of Part 02 and the stabilized reserves of this report have held. The acute deposit-flight risk that defined early 2023 has, for now, receded.
-
-![Deposits have recovered to new highs](cb:financial_system:chart/outlook_banking)
-
-*Deposits and bank credit at all commercial banks, $ trillions — Sources: Federal Reserve Board H.8 release via FRED. Weekly data through July 2026.*
-
-## Section 27: Commercial real estate stress is diverging by bank size
-
-Commercial real estate (CRE) credit conditions are moving in opposite directions across the banking system (the exhibit below). At the 100 largest commercial banks, the delinquency rate on CRE loans fell from [1.94 percent](cb:financial_system:claim/large_bank_cre_rate#large_bank_cre) in the first quarter of 2025 to [1.78 percent](cb:financial_system:claim/large_bank_cre_rate#large_prev) in the first quarter of 2026. At banks outside the top 100, however, the rate rose from [1.08 percent](cb:financial_system:claim/small_bank_cre_rate#small_bank_cre) to 1.25 percent over the same period.
-
-**CRE credit stress is easing at the largest banks, but it continues to build at smaller institutions.**
-
-The split by bank size makes a simple stabilization story misleading. Large banks still report the higher delinquency rate, but their recent direction is favorable. Other banks remain below that level, yet their delinquency rate has continued to rise through the latest quarter. For the outlook, the key question is whether that increase begins to flatten or continues closing the gap with the largest banks.
-
-The divergence also matters for bank risk. The FDIC continues to identify elevated delinquencies in parts of the commercial real estate market (Fdic (2026)).
-
-![CRE delinquencies are diverging by bank size](cb:financial_system:chart/outlook_commercial_real_estate)
-
-*Delinquency rates on commercial real estate loans excluding farmland, percent — Sources: Federal Reserve Board via FRED. Quarterly data through 2026 Q1.*
+![CRE Loan Delinquencies: Large vs. Small Banks](cb:financial_system:chart/finsys_cre_delinquencies)

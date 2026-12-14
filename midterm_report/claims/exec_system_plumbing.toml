@@ -1,5 +1,0 @@
-assets_now = { value = 6.6, unit = "USD:T" }
-deposits_now = { value = 17.2, unit = "USD:T" }
-large_bank_cre = { value = 1.94, unit = "pct" }
-mmf_now = { value = 8.0, unit = "USD:T" }
-reserves_now = { value = 3.0, unit = "USD:T" }

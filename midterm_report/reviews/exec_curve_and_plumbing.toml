@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/exec_curve_and_plumbing"
+target_hash = "sha256:e1d9c9c0f0d266647f8e74be1e07137303a5ef1a0fb7b6e443cb2f99f7977364"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:45Z"

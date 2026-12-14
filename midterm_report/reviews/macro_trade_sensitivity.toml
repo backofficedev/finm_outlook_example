@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/macro_trade_sensitivity"
+target_hash = "sha256:16b7273e6c148efe853767a49fa25183bf4d14df88e972e439173796bacd2999"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:43:08Z"

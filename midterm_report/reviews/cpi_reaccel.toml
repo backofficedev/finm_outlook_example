@@ -1,8 +1,0 @@
-[[review]]
-asset = "real_economy:claim/cpi_reaccel"
-target_hash = "sha256:2a2cc1b83ccef9b8cf464205bd1c2ca6a9d4422d86e1cd0dcb63b08f13852643"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:41Z"

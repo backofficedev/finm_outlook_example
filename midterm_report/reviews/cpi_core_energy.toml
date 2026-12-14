@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/cpi_core_energy"
+target_hash = "sha256:1bdd4e13bbb8807cb4e1bb8516afbca933a609600edf7eb3cdc7a8eba5afeaf2"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:43:02Z"

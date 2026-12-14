@@ -1,8 +1,0 @@
-[[review]]
-asset = "claim/exec_macro_tension"
-target_hash = "sha256:a7b8d583cfb2a608079c7dd59e8707272811b5807b9c926614fbd4e1f5929468"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:22Z"

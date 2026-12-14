@@ -1,0 +1,8 @@
+[[review]]
+asset = "claim/exec_macro_and_earnings"
+target_hash = "sha256:74c1ebf19d4a7e9c585845413aba1e94a01295eb8c078cc797c7c72ab3ed0bf2"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:44Z"

@@ -1,8 +1,8 @@
 [[review]]
 asset = "financial_system:claim/banking_stability_link"
-target_hash = "sha256:e9a28e5972d8552d9bf2e8930215a3ee1cff8ad1c072acf4c40083d58e304abd"
+target_hash = "sha256:3d53c5dc33910f112152b5deeea3a700c3e72ab757ffd4d536575545c88dafb3"
 scope = "definition"
 reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
-reviewed_at = "2026-12-14T17:01:03Z"
+reviewed_at = "2026-12-14T22:42:51Z"

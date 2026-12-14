@@ -1,5 +1,0 @@
-bills_dollar = { value = 1.19, unit = "USD" }
-long_dollar = { value = 1.04, unit = "USD" }
-slope_mid = { value = 60.0, unit = "bps" }
-sofr_spread = { value = -2.0, unit = "bps" }
-target_mid = { value = 3.625, unit = "pct" }

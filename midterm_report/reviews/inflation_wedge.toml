@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/inflation_wedge"
+target_hash = "sha256:098ea9c1fe51fd3838f141882d7ae614a85973cb43f4f6f05a84a9870d306499"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:43:07Z"

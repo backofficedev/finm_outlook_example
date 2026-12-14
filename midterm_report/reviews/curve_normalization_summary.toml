@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/curve_normalization_summary"
+target_hash = "sha256:81bf6c068c9008fcf20301d4fcbd37b627d8411c06fa5287241cdb6744d9767b"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:58Z"

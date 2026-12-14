@@ -1,8 +1,0 @@
-[[review]]
-asset = "equities_and_vol:claim/vol_risk_premium"
-target_hash = "sha256:eaed5b108d217fa2dd8d1091f470d4ad6d9bc3e44b6b47e5ea6d34f0c1f77d68"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:55Z"

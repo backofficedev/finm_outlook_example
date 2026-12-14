@@ -1,8 +1,0 @@
-[[review]]
-asset = "rates_and_credit:claim/credit_risk_consistent"
-target_hash = "sha256:b133630dcfed5ece1a300b1fdc9886cca03c6b8992553bdf33c6edde1c5e2978"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:57Z"

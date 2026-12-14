@@ -1,0 +1,8 @@
+[[review]]
+asset = "rates_and_curve:claim/long_end_anchors"
+target_hash = "sha256:c4a5a94f1266fdf60693b5cdff23d7f657a93f724b0edb0ef97015f9db8a3a5b"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:58Z"

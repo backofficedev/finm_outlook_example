@@ -1,0 +1,8 @@
+[[review]]
+asset = "macro_market_synthesis:claim/synth_capex_vs_real_rates"
+target_hash = "sha256:40590b77175dbe41c2d87c8f12860a2719f78041072a2e31d27d77d6bad64151"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:55Z"

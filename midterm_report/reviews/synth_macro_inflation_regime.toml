@@ -1,0 +1,8 @@
+[[review]]
+asset = "macro_market_synthesis:claim/synth_macro_inflation_regime"
+target_hash = "sha256:5415d4b598c7aaf1e0450d7a460444869139d724a22b8e35980619b1318ce620"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:57Z"

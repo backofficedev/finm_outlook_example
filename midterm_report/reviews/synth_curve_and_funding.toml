@@ -1,0 +1,8 @@
+[[review]]
+asset = "macro_market_synthesis:claim/synth_curve_and_funding"
+target_hash = "sha256:48b417182d9c57d2f0be1f0e93e446cf126de41e80304c8cfef68083e9469342"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:42:56Z"

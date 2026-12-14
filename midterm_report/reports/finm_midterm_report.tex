@@ -1,359 +1,285 @@
-% !TeX program = xelatex
-\documentclass[10pt]{article}
-\usepackage[english]{babel}
+\documentclass[10pt,letterpaper]{article}
 \usepackage{finm_outlook}
 \input{chartbook-values.tex}
-
-\runninghead{2026 Summer Outlook}
-
 \begin{document}
-
-\outlookcover
-  {FINM 32900}
-  {Full-Stack Quantitative Finance}
-  {Economic \&\\Market Outlook}
-  {Summer 2026}
-  {assets/wavy_building.jpeg}
-
-\displayheading{Foreword}
-\tanbar
-\vspace{14pt}
-\begin{introblock}
-This 27-section Summer 2026 edition is assembled from four upstream ChartBook pipelines (\texttt{real\_economy}, \texttt{equities\_and\_vol}, \texttt{rates\_and\_credit}, and \texttt{financial\_system}). Every number is verified at build time against its source claim.
-\end{introblock}
-\edgeportrait{2.9in}{5.1in}{assets/StockCake-Flowing_Modern_Skyscraper-3494202-medium.jpg}
-\clearpage
-
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\vspace*{0.6cm}
+{\fontsize{28}{32}\selectfont\sffamily\color{outlooknavy}\textbf{2026 Economic \& Market Outlook}}\par
+\vspace{0.3cm}
+{\large\color{outlookmuted}Public-Domain Multi-Pipeline ChartBook Reference Report (FRED, SEC EDGAR, Fed GSW, NY Fed, OFR)}\par
+\vspace{0.6cm}
 \tableofcontents
-
-\reportpart{01}{The real economy}{Growth\\Inflation\\Labor\\Housing \& Fiscal}\edgeportrait{2.9in}{5.1in}{assets/StockCake-Curved_Glass_Skyscraper-3494203-medium.jpg}\clearpage
+\clearpage
+\pagenumbering{arabic}
+\part{Real Economy (FRED)}
 \section{Growth keeps returning to trend}
 \begin{outlookcolumns}
-Ten-year average real GDP growth stands at \cbcheck{2.7\%}{real_economy:claim/gdp_trend\#trend_10y}. Quarterly growth swung from \cbcheck{5.2\%}{real_economy:claim/gdp_swings\#peak_post} to \cbcheck{-0.6\%}{real_economy:claim/gdp_swings\#trough_post} before reverting to trend. The \cbcheck{5.8 pp}{real_economy:claim/gdp_dispersion\#spread_pp} peak-to-trough swing reverted toward the \cbcheck{2.7\%}{real_economy:claim/gdp_dispersion\#trend_10y} trend.
+Real GDP growth averaged \cbcheck{2.8\%}{real_economy:claim/gdp_trend#trend_10y} over the past decade, with the latest quarter at \cbcheck{4.3\%}{real_economy:claim/gdp_trend#gdp_latest}. Post-2021 quarterly growth swung between \cbcheck{7.1\%}{real_economy:claim/gdp_swings#peak_post} and \cbcheck{-1.0\%}{real_economy:claim/gdp_swings#trough_post}.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Growth keeps returning to trend}
-  {Real GDP Growth (SAAR), Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_gdp_growth.png}
+  {Real GDP Growth (SAAR)}
+  {Quarterly annualized real GDP growth, percent (A191RL1Q225SBEA)}
+  {Sources: U.S. Bureau of Economic Analysis via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_gdp_growth.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Inflation has turned back up}
+\section{Headline inflation vs. cycle peak}
 \begin{outlookcolumns}
-After peaking at \cbcheck{9.1\%}{real_economy:claim/cpi_peak\#peak_2022} in 2022, inflation slowed before turning back up. Mid-2026 headline CPI sits at \cbcheck{4.3\%}{real_economy:claim/cpi_reaccel\#mid_2026}, well above the \cbcheck{2.0\%}{real_economy:claim/cpi_reaccel\#target} target. At \cbcheck{4.3\%}{real_economy:claim/cpi_target_gap\#mid_2026}, headline CPI exceeds the \cbcheck{2.0\%}{real_economy:claim/cpi_target_gap\#target} target by \cbcheck{2.3 pp}{real_economy:claim/cpi_target_gap\#excess_pp}.
+Headline CPI inflation stands at \cbcheck{3.7\%}{real_economy:claim/cpi_headline#cpi_now} year over year, down from its \cbcheck{9.0\%}{real_economy:claim/cpi_headline#cpi_peak} cycle peak.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Inflation has turned back up}
-  {Headline CPI Inflation (YoY), Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_cpi_inflation.png}
+  {Headline vs. Core CPI Inflation}
+  {12-month percent change in CPIAUCSL and CPILFESL}
+  {Sources: U.S. Bureau of Labor Statistics via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_cpi_inflation.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Core inflation never re-accelerated}
+\section{CPI composition: energy vs. core}
 \begin{outlookcolumns}
-Core CPI held near \cbcheck{2.9\%}{real_economy:claim/core_cpi_level\#core_mid} while headline energy and food pushed total CPI higher. Core services ran at \cbcheck{3.2\%}{real_economy:claim/core_services_goods\#services_mid} versus \cbcheck{1.1\%}{real_economy:claim/core_services_goods\#goods_mid} for core goods. Headline CPI (\cbcheck{4.3\%}{real_economy:claim/headline_core_wedge\#mid_2026}) outpaced core (\cbcheck{2.9\%}{real_economy:claim/headline_core_wedge\#core_mid}) by \cbcheck{1.4 pp}{real_economy:claim/headline_core_wedge\#core_gap_pp}.
+Core CPI sits at \cbcheck{2.9\%}{real_economy:claim/cpi_core_energy#core_now} YoY while energy CPI runs at \cbcheck{13.9\%}{real_economy:claim/cpi_core_energy#energy_now}, leaving a \cbcheck{0.8 pp}{real_economy:claim/inflation_wedge#wedge_pp} wedge.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Core inflation never re-accelerated}
-  {Core vs. Headline CPI Composition, Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_cpi_composition.png}
+  {CPI Composition: Energy vs. Core}
+  {12-month percent change in Core CPI and Energy CPI}
+  {Sources: U.S. Bureau of Labor Statistics via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_cpi_composition.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Consumer spending is outrunning income}
+\section{Consumer spending vs. disposable income}
 \begin{outlookcolumns}
-Real personal consumption expenditures rose \cbcheck{2.5\%}{real_economy:claim/pce_growth\#pce_yoy} YoY in early 2026. Real disposable income grew \cbcheck{1.7\%}{real_economy:claim/income_saving\#dpi_yoy} as the personal saving rate eased to \cbcheck{3.8\%}{real_economy:claim/income_saving\#saving_rate}. Real spending (\cbcheck{2.5\%}{real_economy:claim/spending_income_gap\#pce_yoy}) outpaced income (\cbcheck{1.7\%}{real_economy:claim/spending_income_gap\#dpi_yoy}) by \cbcheck{0.8 pp}{real_economy:claim/spending_income_gap\#spend_gap_pp}.
+Real personal consumption rose \cbcheck{2.5\%}{real_economy:claim/pce_growth#pce_yoy} YoY against \cbcheck{1.6\%}{real_economy:claim/dpi_growth#dpi_yoy} real disposable income, a \cbcheck{0.9 pp}{real_economy:claim/consumer_income_gap#gap_pp} gap.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Consumer spending is outrunning income}
-  {Real Consumption vs. Disposable Income, Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_consumer_spending.png}
+  {Real PCE vs. Disposable Income}
+  {Indexed to Jan 2021 = 100}
+  {Sources: U.S. Bureau of Economic Analysis via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_consumer_spending.png}
 \end{outlookfigure}
 \clearpage
-
-\section{The labor market cools only gradually}
+\section{Unemployment holds near cycle normalization}
 \begin{outlookcolumns}
-The unemployment rate reached a post-pandemic low of \cbcheck{3.4\%}{real_economy:claim/unemp_trough\#unemp_low} in 2023. By mid-2026, unemployment stood at \cbcheck{4.1\%}{real_economy:claim/unemp_mid26\#unemp_mid} after touching \cbcheck{4.5\%}{real_economy:claim/unemp_mid26\#unemp_peak}. The \cbcheck{0.7 pp}{real_economy:claim/unemp_normalization\#drift_pp} rise from \cbcheck{3.4\%}{real_economy:claim/unemp_normalization\#unemp_low} to \cbcheck{4.1\%}{real_economy:claim/unemp_normalization\#unemp_mid} reflects gradual cooling.
+The unemployment rate sits at \cbcheck{4.0\%}{real_economy:claim/unemp_level#unemp_now} above its \cbcheck{3.4\%}{real_economy:claim/unemp_level#unemp_low} post-2022 low.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {The labor market cools only gradually}
-  {U.S. Unemployment Rate, Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_unemployment.png}
+  {U.S. Unemployment Rate}
+  {Civilian unemployment rate, percent (UNRATE)}
+  {Sources: U.S. Bureau of Labor Statistics via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_unemployment.png}
 \end{outlookfigure}
 \clearpage
-
-\section{The cooling is on the hiring side}
+\section{JOLTS hiring, quits, and layoffs}
 \begin{outlookcolumns}
-The hiring rate eased to \cbcheck{3.4\%}{real_economy:claim/hires_slowdown\#hires_rate} in 2026 compared with \cbcheck{3.9\%}{real_economy:claim/hires_slowdown\#hires_2019} in 2019. Layoffs remained muted at \cbcheck{1.1\%}{real_economy:claim/layoffs_quits\#layoffs_rate} alongside a \cbcheck{2.0\%}{real_economy:claim/layoffs_quits\#quits_rate} quits rate. Slow hiring (\cbcheck{3.4\%}{real_economy:claim/low_hire_low_fire\#hires_rate}) and low layoffs (\cbcheck{1.1\%}{real_economy:claim/low_hire_low_fire\#layoffs_rate}) explain the \cbcheck{4.1\%}{real_economy:claim/low_hire_low_fire\#unemp_mid} jobless rate.
+Monthly hires (\cbcheck{5.4}{real_economy:claim/jolts_flows#hires_now}M) outpace quits (\cbcheck{3.3}{real_economy:claim/jolts_flows#quits_now}M) and layoffs (\cbcheck{1.6}{real_economy:claim/jolts_flows#layoffs_now}M), a \cbcheck{1.64}{real_economy:claim/labor_cooling_balance#hq_ratio}x hires-to-quits ratio.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {The cooling is on the hiring side}
-  {JOLTS Hires vs. Separations Rate, Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_labor_market_flows.png}
+  {JOLTS Labor Market Flows}
+  {Monthly hires, quits, and layoffs, millions (SA)}
+  {Sources: U.S. Bureau of Labor Statistics via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_labor_market_flows.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Real wages: the cushion is wearing thin}
+\section{Nominal and real hourly wages}
 \begin{outlookcolumns}
-Average hourly earnings rose \cbcheck{3.8\%}{real_economy:claim/nominal_wages\#nom_wage_yoy} nominally in 2026. Real wage gains slowed from \cbcheck{1.8\%}{real_economy:claim/real_wages\#wage_2023} in 2023 to \cbcheck{0.6\%}{real_economy:claim/real_wages\#real_wage_yoy} in 2026. Real wage growth fell \cbcheck{1.2 pp}{real_economy:claim/wage_cushion_erosion\#erosion_pp} from \cbcheck{1.8\%}{real_economy:claim/wage_cushion_erosion\#wage_2023} to \cbcheck{0.6\%}{real_economy:claim/wage_cushion_erosion\#real_wage_yoy}.
+Nominal wages grew \cbcheck{3.0\%}{real_economy:claim/real_wages#nom_wage_yoy} YoY, yielding \cbcheck{-0.8\%}{real_economy:claim/real_wages#real_wage_yoy} real wage growth.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Real wages: the cushion is wearing thin}
-  {Real Hourly Earnings Growth (YoY), Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_real_wage_growth.png}
+  {Nominal vs. Real Hourly Wage Growth}
+  {12-month percent change in average hourly earnings}
+  {Sources: U.S. Bureau of Labor Statistics via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_real_wage_growth.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Tariffs shook trade; the dollar fell}
+\section{Broad dollar and monthly trade deficit}
 \begin{outlookcolumns}
-After widening to \cbcheck{\$133B}{real_economy:claim/trade_deficit_swing\#deficit_peak} ahead of tariffs from \cbcheck{\$80B}{real_economy:claim/trade_deficit_swing\#deficit_2024}, the deficit narrowed to \cbcheck{\$60B}{real_economy:claim/trade_deficit_swing\#deficit_2025}. The broad dollar index declined \cbcheck{-6.0\%}{real_economy:claim/broad_dollar_fall\#dollar_drop} over 2025--2026. Front-running pushed the deficit to \cbcheck{\$133B}{real_economy:claim/tariff_trade_summary\#deficit_peak} while the dollar slid \cbcheck{-6.0\%}{real_economy:claim/tariff_trade_summary\#dollar_drop}.
+The broad dollar stands at \cbcheck{124.7}{real_economy:claim/dollar_and_trade#dollar_now} alongside a \cbcheck{\$120.3B}{real_economy:claim/dollar_and_trade#trade_bal} monthly trade deficit.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Tariffs shook trade; the dollar fell}
-  {Trade Balance \& Broad Dollar Index, USD Billions / Index}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_dollar_trade.png}
+  {Nominal Broad Dollar & Trade Balance}
+  {Broad dollar index (top); monthly trade balance in \$B (bottom)}
+  {Sources: Federal Reserve Board, Census, BEA via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_dollar_trade.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Rates fell but mortgages stayed locked in}
+\section{Census housing starts and permits}
 \begin{outlookcolumns}
-The 30-year fixed mortgage rate hovered near \cbcheck{6.6\%}{real_economy:claim/mortgage_level\#mtg_30y}, \cbcheck{2.4\%}{real_economy:claim/mortgage_level\#spread_10y} above the 10-year Treasury. Existing home sales remained \cbcheck{-18.0\%}{real_economy:claim/housing_lockin\#existing_drop} below pre-tightening norms due to a \cbcheck{2.8\%}{real_economy:claim/housing_lockin\#lockin_gap} effective-rate gap. Even after rate cuts, \cbcheck{6.6\%}{real_economy:claim/mortgage_lockin_link\#mtg_30y} mortgages preserved a \cbcheck{2.8\%}{real_economy:claim/mortgage_lockin_link\#lockin_gap} homeowner lock-in gap.
+Housing starts run at \cbcheck{1.31}{real_economy:claim/housing_activity#houst_now}M SAAR against \cbcheck{1.3}{real_economy:claim/housing_activity#permit_now}M building permits.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Rates fell but mortgages stayed locked in}
-  {30-Year Mortgage Rate vs. Fed Funds, Percent}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_housing.png}
+  {Housing Starts & Building Permits}
+  {Millions of units, seasonally adjusted annual rate}
+  {Sources: U.S. Census Bureau via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_housing_starts.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Rate cuts have not eased the interest burden}
+\section{Federal interest payments as share of GDP}
 \begin{outlookcolumns}
-Federal interest expense climbed to \cbcheck{3.8\%}{real_economy:claim/interest_gdp_now\#int_gdp_2026} of GDP in 2026 from \cbcheck{2.3\%}{real_economy:claim/interest_gdp_now\#int_gdp_2015} in 2015. Rolling low-rate debt pushed the average Treasury coupon up to \cbcheck{3.3\%}{real_economy:claim/debt_rollover_cost\#avg_coupon}. Interest costs climbed \cbcheck{1.5 pp}{real_economy:claim/interest_burden_rise\#rise_pp} of GDP to \cbcheck{3.8\%}{real_economy:claim/interest_burden_rise\#int_gdp_2026} despite cuts.
+Federal interest outlays rose to \cbcheck{4.0\%}{real_economy:claim/federal_interest#int_gdp_now} of GDP, up \cbcheck{1.6 pp}{real_economy:claim/federal_interest#int_rise_pp} from 2020.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Rate cuts have not eased the interest burden}
-  {Federal Net Interest / GDP, Percent of GDP}
-  {Sources: real economy pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_federal_interest.png}
+  {Federal Interest Payments as % of GDP}
+  {Quarterly federal interest outlays divided by nominal GDP}
+  {Sources: U.S. Bureau of Economic Analysis via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/outlook_federal_interest.png}
 \end{outlookfigure}
 \clearpage
-\reportpart{02}{Financial markets}{Equities\\Rates\\Treasuries\\Credit}\edgeportrait{2.9in}{5.1in}{assets/StockCake-Curved_Architecture_Rising-3494204-medium.jpg}\clearpage
-\section{The rally rides on its largest names}
+\part{Corporate Fundamentals (SEC EDGAR)}
+\section{Mega-cap 10-K revenue scale}
 \begin{outlookcolumns}
-A \$1 investment since 2020 grew to \cbcheck{\$1.84}{equities_and_vol:claim/vw_vs_ew_dollar\#vw_dollar} value-weighted vs. \cbcheck{\$1.34}{equities_and_vol:claim/vw_vs_ew_dollar\#ew_dollar} equal-weighted. Cap-weighted outperformance created a \cbcheck{\$0.50}{equities_and_vol:claim/mega_cap_lead\#vw_ew_gap} gap per dollar invested. Value-weighted growth (\cbcheck{\$1.84}{equities_and_vol:claim/concentration_summary\#vw_dollar}) beat equal weight (\cbcheck{\$1.34}{equities_and_vol:claim/concentration_summary\#ew_dollar}) by \cbcheck{\$0.50}{equities_and_vol:claim/concentration_summary\#vw_ew_gap}.
+Combined 10-K revenue across the six mega-cap tech leaders reached \cbcheck{\$2234.6B}{edgar_fundamentals:claim/megacap_revenue_now#mega_rev_now}, up \cbcheck{145.6\%}{edgar_fundamentals:claim/megacap_revenue_now#mega_rev_pct} since FY2019 vs. \cbcheck{34.6\%}{edgar_fundamentals:claim/bellwether_revenue_growth#bell_rev_pct} for bellwethers.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {The rally rides on its largest names}
-  {Value- vs. Equal-Weighted Equity Growth (\$1), Dollars}
-  {Sources: equities and vol pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_equity_market.png}
+  {SEC 10-K Revenue Growth (Indexed)}
+  {Annual 10-K revenue indexed to FY2019 = 100}
+  {Sources: SEC EDGAR XBRL CompanyFacts API.}
+  \includegraphics[width=0.78\linewidth]{../_output/edgar_megacap_revenue.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Breadth has yet to confirm the rally}
+\section{Operating margin divergence}
 \begin{outlookcolumns}
-Only \cbcheck{54.0\%}{equities_and_vol:claim/breadth_level\#breadth_2026} of stocks traded above long-term trends in 2026, vs. \cbcheck{93.0\%}{equities_and_vol:claim/breadth_level\#breadth_2021} in 2021. Participation rose from \cbcheck{23.0\%}{equities_and_vol:claim/breadth_cycle\#breadth_2022} in 2022 to \cbcheck{51.0\%}{equities_and_vol:claim/breadth_cycle\#breadth_2024} in 2024. With \cbcheck{54.0\%}{equities_and_vol:claim/breadth_lag_check\#breadth_2026} participation, breadth lags the \cbcheck{\$1.84}{equities_and_vol:claim/breadth_lag_check\#vw_dollar} cap-weighted rally.
+Mega-cap tech posted a \cbcheck{30.6\%}{edgar_fundamentals:claim/megacap_op_margin#mega_margin} operating margin vs. \cbcheck{6.4\%}{edgar_fundamentals:claim/bellwether_op_margin#bell_margin} for bellwethers, a \cbcheck{24.2 pp}{edgar_fundamentals:claim/margin_concentration_gap#margin_gap_pp} gap.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Breadth has yet to confirm the rally}
-  {Share of Stocks Above 200-Day Moving Average, Percent}
-  {Sources: equities and vol pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_equity_breadth.png}
+  {Operating Margin Divergence (SEC 10-K)}
+  {Aggregate operating income / revenue, percent}
+  {Sources: SEC EDGAR XBRL CompanyFacts API.}
+  \includegraphics[width=0.78\linewidth]{../_output/edgar_operating_margins.png}
 \end{outlookfigure}
 \clearpage
-
-\section{The concentration extends to earnings}
+\section{Hyperscaler AI CapEx surge}
 \begin{outlookcolumns}
-The most profitable U.S. firms sustained \cbcheck{18.9\%}{equities_and_vol:claim/top_margins\#top_margin} operating margins. The median firm earned \cbcheck{9.4\%}{equities_and_vol:claim/median_margins\#median_margin} operating margins in 2024--2026. Top margins (\cbcheck{18.9\%}{equities_and_vol:claim/profit_dispersion\#top_margin}) exceeded median (\cbcheck{9.4\%}{equities_and_vol:claim/profit_dispersion\#median_margin}) by \cbcheck{9.5 pp}{equities_and_vol:claim/profit_dispersion\#margin_gap}.
+Annual CapEx across MSFT, GOOGL, AMZN, and META scaled \cbcheck{5.15}{edgar_fundamentals:claim/hyperscaler_capex_surge#hc_mult}x from \cbcheck{\$69.4B}{edgar_fundamentals:claim/hyperscaler_capex_now#hc_capex_base} to \cbcheck{\$357.5B}{edgar_fundamentals:claim/hyperscaler_capex_now#hc_capex_now}.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {The concentration extends to earnings}
-  {Top-Decile vs. Median Operating Margin, Percent}
-  {Sources: equities and vol pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_corporate_profitability.png}
+  {Hyperscaler Annual Capital Expenditures}
+  {Annual 10-K capital expenditures, \$ billions}
+  {Sources: SEC EDGAR XBRL CompanyFacts API.}
+  \includegraphics[width=0.78\linewidth]{../_output/edgar_ai_capex_surge.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Volatility spikes, but does not stay elevated}
+\section{Mega-cap net income concentration}
 \begin{outlookcolumns}
-Implied volatility averaged \cbcheck{17.4}{equities_and_vol:claim/vix_baseline\#vix_median} even with brief spikes toward \cbcheck{50.0}{equities_and_vol:claim/vix_baseline\#vix_spike}. Post-shock volatility normalized back near \cbcheck{20.0}{equities_and_vol:claim/vix_decay\#post_spike} rapidly. Spikes to \cbcheck{50.0}{equities_and_vol:claim/vol_mean_reversion\#vix_spike} quickly mean-reverted toward \cbcheck{17.4}{equities_and_vol:claim/vol_mean_reversion\#vix_median}.
+Combined mega-cap net income reached \cbcheck{\$604.2B}{edgar_fundamentals:claim/megacap_net_income#mega_ni_now} (up from \cbcheck{\$161.7B}{edgar_fundamentals:claim/megacap_net_income#mega_ni_base}), including \cbcheck{\$120.1B}{edgar_fundamentals:claim/nvidia_net_income#nvda_ni} from NVIDIA.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Volatility spikes, but does not stay elevated}
-  {VIX \& SVIX Implied Volatility Regime, Vol Points}
-  {Sources: equities and vol pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_implied_volatility.png}
+  {Mega-Cap Tech Combined Net Income}
+  {Aggregate 10-K net income, \$ billions}
+  {Sources: SEC EDGAR XBRL CompanyFacts API.}
+  \includegraphics[width=0.78\linewidth]{../_output/edgar_net_income_concentration.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Money market rates sit on target}
+\part{Rates & Yield Curve (Fed & NY Fed)}
+\section{FOMC target range, SOFR, and EFFR}
 \begin{outlookcolumns}
-The federal funds target fell from \cbcheck{5.38\%}{rates_and_credit:claim/policy_stepdown\#target_peak} to \cbcheck{3.63\%}{rates_and_credit:claim/policy_stepdown\#target_mid} by mid-2026. SOFR averaged \cbcheck{-2.0 bps}{rates_and_credit:claim/sofr_inside_band\#sofr_spread} inside the target range. Cuts from \cbcheck{5.38\%}{rates_and_credit:claim/smooth_policy_transmission\#target_peak} to \cbcheck{3.63\%}{rates_and_credit:claim/smooth_policy_transmission\#target_mid} kept SOFR at \cbcheck{-2.0 bps}{rates_and_credit:claim/smooth_policy_transmission\#sofr_spread}.
+With the target range at \cbcheck{4.0\%}{rates_and_curve:claim/policy_target#target_lower}--\cbcheck{4.25\%}{rates_and_curve:claim/policy_target#target_upper} (midpoint \cbcheck{4.12\%}{rates_and_curve:claim/policy_target#target_mid}), SOFR prints at \cbcheck{4.13\%}{rates_and_curve:claim/sofr_effr_rates#sofr_now} and EFFR at \cbcheck{4.14\%}{rates_and_curve:claim/sofr_effr_rates#effr_now}.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Money market rates sit on target}
-  {SOFR \& EFFR vs. Fed Target Midpoint, Percent}
-  {Sources: rates and credit pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_rates_vs_target.png}
+  {SOFR & EFFR vs. FOMC Target Range}
+  {Daily overnight rates vs. FOMC target band, percent}
+  {Sources: NY Fed Markets API; Federal Reserve Board via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/rates_policy_and_sofr.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Bills have beaten bonds for six years}
+\section{GSW zero-coupon Treasury curve}
 \begin{outlookcolumns}
-Since 2020, T-bills reached \cbcheck{\$1.19}{rates_and_credit:claim/bills_outperform\#bills_dollar} while 5-year notes reached \cbcheck{\$1.08}{rates_and_credit:claim/bills_outperform\#notes_dollar}. Short-dated Treasury bills averaged \cbcheck{4.5\%}{rates_and_credit:claim/bill_carry\#bill_yield} annualized yield. T-bills (\cbcheck{\$1.19}{rates_and_credit:claim/bills_edge\#bills_dollar}) beat 5-year notes (\cbcheck{\$1.08}{rates_and_credit:claim/bills_edge\#notes_dollar}) on \cbcheck{4.5\%}{rates_and_credit:claim/bills_edge\#bill_yield} carry.
+Zero-coupon yields stand at \cbcheck{4.75\%}{rates_and_curve:claim/gsw_curve_levels#gsw_2y} (2Y), \cbcheck{5.0\%}{rates_and_curve:claim/gsw_curve_levels#gsw_10y} (10Y), and \cbcheck{5.43\%}{rates_and_curve:claim/gsw_curve_levels#gsw_30y} (30Y).
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Bills have beaten bonds for six years}
-  {T-Bills vs. 5Y Treasury Cumulative Return (\$1), Dollars}
-  {Sources: rates and credit pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_treasury_duration.png}
+  {GSW Zero-Coupon Treasury Yield Curve}
+  {Latest vs. 6m and 12m ago across 1Y--30Y maturities}
+  {Sources: Federal Reserve Board (feds200628).}
+  \includegraphics[width=0.78\linewidth]{../_output/rates_yield_curve_shape.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Longer-duration bonds' recovery has stalled}
+\section{10Y--2Y curve normalization}
 \begin{outlookcolumns}
-Long-duration Treasuries sat near \cbcheck{\$1.04}{rates_and_credit:claim/long_bond_recovery\#long_dollar} in 2026 after a \cbcheck{-30.2\%}{rates_and_credit:claim/long_bond_recovery\#dd_2022} drawdown. Longer-duration Treasuries stayed \cbcheck{-13.3\%}{rates_and_credit:claim/long_bond_drawdown\#dd_recent} below high-water marks. A \cbcheck{-13.3\%}{rates_and_credit:claim/duration_drag\#dd_recent} remaining drawdown left long bonds trailing \cbcheck{\$1.19}{rates_and_credit:claim/duration_drag\#bills_dollar} bills.
+The 10Y--2Y slope sits at \cbcheck{+25.2 bps}{rates_and_curve:claim/slope_10y2y#slope_now} after exiting its \cbcheck{-104.3 bps}{rates_and_curve:claim/slope_10y2y#slope_min} trough.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Longer-duration bonds' recovery has stalled}
-  {10Y-30Y Treasury Drawdown \& Recovery (\$1), Dollars}
-  {Sources: rates and credit pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_treasury_long_duration.png}
+  {10Y--2Y Zero-Coupon Treasury Slope}
+  {10-year minus 2-year GSW yield spread, basis points}
+  {Sources: Federal Reserve Board (feds200628).}
+  \includegraphics[width=0.78\linewidth]{../_output/rates_slope_10y2y.png}
 \end{outlookfigure}
 \clearpage
-
-\section{The curve has flattened from the front}
+\section{10Y TIPS real yields and breakevens}
 \begin{outlookcolumns}
-From \cbcheck{-70 bps}{rates_and_credit:claim/curve_uninversion\#slope_trough} in 2022--2024, the 10y-2y slope steepened to \cbcheck{+60 bps}{rates_and_credit:claim/curve_uninversion\#slope_mid}. Front-end cuts drove a \cbcheck{130 bps}{rates_and_credit:claim/front_end_led\#steepen_bps} swing in the curve. Easing to \cbcheck{3.63\%}{rates_and_credit:claim/curve_policy_link\#target_mid} lifted the 10y-2y slope to \cbcheck{+60 bps}{rates_and_credit:claim/curve_policy_link\#slope_mid}.
+The 10Y TIPS real yield stands at \cbcheck{2.79\%}{rates_and_curve:claim/tips_real_yield#tips_10y} alongside a \cbcheck{2.1\%}{rates_and_curve:claim/breakeven_inflation#breakeven_10y} 10Y breakeven.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {The curve has flattened from the front}
-  {10Y-2Y Treasury Yield Curve Slope, Basis Points}
-  {Sources: rates and credit pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_yield_curve.png}
+  {10Y Nominal, Real (TIPS), and Breakeven Yields}
+  {Percent}
+  {Sources: Federal Reserve Board GSW & H.15 via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/rates_real_vs_breakeven.png}
 \end{outlookfigure}
 \clearpage
-
-\section{The price of Treasury liquidity is normal}
+\part{Financial System (OFR & Fed)}
+\section{Fed balance sheet and bank reserves}
 \begin{outlookcolumns}
-The on-the-run Treasury premium averaged \cbcheck{3.0 bps}{rates_and_credit:claim/otr_normal\#otr_now} in 2026. Liquidity costs remained far below the \cbcheck{8.5 bps}{rates_and_credit:claim/otr_stress_comp\#otr_2020}--\cbcheck{10.0 bps}{rates_and_credit:claim/otr_stress_comp\#otr_stress} stress episodes. Calm OTR spreads (\cbcheck{3.0 bps}{rates_and_credit:claim/treasury_plumbing_ok\#otr_now}) match smooth SOFR funding (\cbcheck{-2.0 bps}{rates_and_credit:claim/treasury_plumbing_ok\#sofr_spread}).
+Fed total assets sit at \cbcheck{\$6.74T}{financial_system:claim/qt_runoff#assets_now} (down from \cbcheck{\$8.97T}{financial_system:claim/qt_runoff#assets_peak}) with bank reserves at \cbcheck{\$3.04T}{financial_system:claim/reserves_floor#reserves_now}.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {The price of Treasury liquidity is normal}
-  {On-the-Run vs. Off-the-Run 10Y Spread, Basis Points}
-  {Sources: rates and credit pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_otr_premium.png}
+  {Federal Reserve Total Assets & Bank Reserves}
+  {H.4.1 balances, \$ trillions}
+  {Sources: Federal Reserve Board H.4.1 via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/finsys_fed_balance_sheet.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Crash insurance has been expensive}
+\section{Money market funds and ON RRP}
 \begin{outlookcolumns}
-Out-of-the-money S\&P 500 puts returned \cbcheck{-2.5\%}{equities_and_vol:claim/put_carry_drag\#put_loss_avg} monthly, and deep OTM puts \cbcheck{-7.5\%}{equities_and_vol:claim/put_carry_drag\#deep_otm_loss}. Implied vs. realized option carry left a \cbcheck{5.0 pp}{equities_and_vol:claim/vol_risk_premium\#put_spread} spread. With VIX near \cbcheck{17.4}{equities_and_vol:claim/crash_insurance_cost\#vix_median}, OTM puts bled \cbcheck{-2.5\%}{equities_and_vol:claim/crash_insurance_cost\#put_loss_avg} monthly.
+OFR reports \cbcheck{\$8.47T}{financial_system:claim/mmf_record#mmf_now} in MMFs while ON RRP drained from \cbcheck{\$2.55T}{financial_system:claim/mmf_record#rrp_peak} to \cbcheck{\$0.0T}{financial_system:claim/mmf_record#rrp_now}.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Crash insurance has been expensive}
-  {Out-of-the-Money S\&P 500 Put Returns, Percent}
-  {Sources: equities and vol pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_option_returns.png}
+  {Money Market Funds (OFR) vs. ON RRP Usage}
+  {\$ trillions}
+  {Sources: OFR Short-Term Funding Monitor; NY Fed via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/finsys_mmf_on_rrp.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Credit risk paid off during the easing cycle}
+\section{Commercial bank deposits and credit}
 \begin{outlookcolumns}
-High-yield corporate credit reached \cbcheck{\$1.10}{rates_and_credit:claim/hy_outperforms_ig\#hy_dollar} versus \cbcheck{\$1.04}{rates_and_credit:claim/hy_outperforms_ig\#ig_dollar} for investment grade. High-yield bonds returned \cbcheck{10.4\%}{rates_and_credit:claim/hy_annualized\#hy_ann} annualized through the easing cycle. HY credit (\cbcheck{\$1.10}{rates_and_credit:claim/credit_easing_winner\#hy_dollar}, \cbcheck{10.4\%}{rates_and_credit:claim/credit_easing_winner\#hy_ann}) outperformed \cbcheck{\$1.04}{rates_and_credit:claim/credit_easing_winner\#long_dollar} long bonds.
+H.8 commercial bank deposits stand at \cbcheck{\$19.93T}{financial_system:claim/deposit_recovery#deposits_now} supporting \cbcheck{\$20.2T}{financial_system:claim/bank_credit_scale#credit_now} in bank credit.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Credit risk paid off during the easing cycle}
-  {IG \& HY Corporate Bond Returns (\$1), Dollars}
-  {Sources: rates and credit pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_corp_credit.png}
+  {Commercial Bank Deposits & Credit (H.8)}
+  {\$ trillions}
+  {Sources: Federal Reserve Board H.8 via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/finsys_bank_deposits_credit.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Riskier credit paid more through the rate shock}
+\section{CRE delinquencies by bank size}
 \begin{outlookcolumns}
-High-yield CDS indices returned \cbcheck{11.7\%}{rates_and_credit:claim/cdx_hy_vs_ig\#cdx_hy} versus \cbcheck{1.9\%}{rates_and_credit:claim/cdx_hy_vs_ig\#cdx_ig} for investment grade. Default-free carry produced a \cbcheck{9.8 pp}{rates_and_credit:claim/cdx_spread_carry\#cds_gap_pp} cumulative CDS spread. CDX HY (\cbcheck{11.7\%}{rates_and_credit:claim/credit_risk_consistent\#cdx_hy}) confirmed the cash HY rally (\cbcheck{\$1.10}{rates_and_credit:claim/credit_risk_consistent\#hy_dollar}).
+Top-100 CRE delinquencies sit at \cbcheck{1.6\%}{financial_system:claim/large_bank_cre_rate#large_bank_cre} vs. \cbcheck{1.31\%}{financial_system:claim/small_bank_cre_rate#small_bank_cre} at smaller banks.
 \end{outlookcolumns}
+\vfill
 \begin{outlookfigure}
-  {Riskier credit paid more through the rate shock}
-  {CDX IG vs. HY Cumulative Excess Return, Percent}
-  {Sources: rates and credit pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_cds_returns.png}
+  {CRE Loan Delinquencies: Large vs. Small Banks}
+  {Delinquency rate on commercial real estate loans, percent}
+  {Sources: Federal Reserve Board via FRED.}
+  \includegraphics[width=0.78\linewidth]{../_output/finsys_cre_delinquencies.png}
 \end{outlookfigure}
 \clearpage
-
-\section{Large-cap value has left its historical range}
-\begin{outlookcolumns}
-Recent style dispersion reached \cbcheck{43.5\%}{equities_and_vol:claim/style_spread_level\#growth_spread} relative to a \cbcheck{17.9\%}{equities_and_vol:claim/style_spread_level\#hist_mean} historical mean. Value spreads reached \cbcheck{37.1\%}{equities_and_vol:claim/value_dispersion\#val_cum} and extreme tails of \cbcheck{118.3\%}{equities_and_vol:claim/value_dispersion\#extreme_pct} since 1926. Style dispersion (\cbcheck{43.5\%}{equities_and_vol:claim/style_concentration_link\#growth_spread}) aligns with the \cbcheck{\$1.84}{equities_and_vol:claim/style_concentration_link\#vw_dollar} cap-weighted lead.
-\end{outlookcolumns}
-\begin{outlookfigure}
-  {Large-cap value has left its historical range}
-  {Fama-French Style Factor Cumulative Spread, Percent}
-  {Sources: equities and vol pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_factor_style_returns.png}
-\end{outlookfigure}
-\clearpage
-\reportpart{03}{The financial system}{Fed Balance Sheet\\Money Funds\\Banking\\CRE}\edgeportrait{2.9in}{5.1in}{assets/StockCake-Curved_Architecture_Rising-3494205-medium.jpg}\clearpage
-\section{The balance sheet has stopped shrinking}
-\begin{outlookcolumns}
-Quantitative tightening reduced Fed assets from \cbcheck{\$9.0T}{financial_system:claim/qt_runoff\#assets_peak} in 2022 to \cbcheck{\$6.6T}{financial_system:claim/qt_runoff\#assets_now}. Bank reserves leveled off near \cbcheck{\$3.0T}{financial_system:claim/reserves_floor\#reserves_now} under the ample-reserves regime. Holding \cbcheck{\$3.0T}{financial_system:claim/ample_reserves_end_qt\#reserves_now} reserves out of \cbcheck{\$6.6T}{financial_system:claim/ample_reserves_end_qt\#assets_now} assets marks the end of runoff.
-\end{outlookcolumns}
-\begin{outlookfigure}
-  {The balance sheet has stopped shrinking}
-  {Fed Total Assets \& Bank Reserves (\$T), USD Trillions}
-  {Sources: financial system pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_fed_balance_sheet.png}
-\end{outlookfigure}
-\clearpage
-
-\section{Money funds stayed large as ON RRP drained}
-\begin{outlookcolumns}
-Total money market fund assets reached \cbcheck{\$8.0T}{financial_system:claim/mmf_record\#mmf_now} in 2026. Usage of the Fed's ON RRP facility fell from \cbcheck{\$2.5T}{financial_system:claim/on_rrp_drain\#on_rrp_peak} to \cbcheck{\$0.2T}{financial_system:claim/on_rrp_drain\#on_rrp_now}. With ON RRP down to \cbcheck{\$0.2T}{financial_system:claim/mmf_absorbed_tbills\#on_rrp_now}, \cbcheck{\$8.0T}{financial_system:claim/mmf_absorbed_tbills\#mmf_now} MMFs absorbed T-bill supply.
-\end{outlookcolumns}
-\begin{outlookfigure}
-  {Money funds stayed large as ON RRP drained}
-  {MMF Assets vs. ON RRP Facility (\$T), USD Trillions}
-  {Sources: financial system pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_mmf_on_rrp.png}
-\end{outlookfigure}
-\clearpage
-
-\section{The deposit base has healed}
-\begin{outlookcolumns}
-Following \cbcheck{\$1.0T}{financial_system:claim/deposit_outflow_past\#outflow_2023} of outflows in 2022--2023, deposit flight subsided. Bank deposits climbed back to \cbcheck{\$17.2T}{financial_system:claim/deposit_recovery\#deposits_now}, growing \cbcheck{5.0\%}{financial_system:claim/deposit_recovery\#growth_pct} off the trough. A \cbcheck{\$17.2T}{financial_system:claim/banking_stability_link\#deposits_now} deposit base alongside \cbcheck{\$3.0T}{financial_system:claim/banking_stability_link\#reserves_now} reserves keeps funding stable.
-\end{outlookcolumns}
-\begin{outlookfigure}
-  {The deposit base has healed}
-  {U.S. Commercial Bank Deposits (\$T), USD Trillions}
-  {Sources: financial system pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_banking.png}
-\end{outlookfigure}
-\clearpage
-
-\section{Commercial real estate stress is diverging by bank size}
-\begin{outlookcolumns}
-At top-100 banks, CRE delinquency rates climbed from \cbcheck{1.78\%}{financial_system:claim/large_bank_cre_rate\#large_prev} to \cbcheck{1.94\%}{financial_system:claim/large_bank_cre_rate\#large_bank_cre}. Banks outside the top 100 reported \cbcheck{1.08\%}{financial_system:claim/small_bank_cre_rate\#small_bank_cre} CRE delinquencies. Top-100 banks (\cbcheck{1.94\%}{financial_system:claim/cre_size_divergence\#large_bank_cre}) exceed smaller banks (\cbcheck{1.08\%}{financial_system:claim/cre_size_divergence\#small_bank_cre}) by \cbcheck{0.86 pp}{financial_system:claim/cre_size_divergence\#cre_gap}.
-\end{outlookcolumns}
-\begin{outlookfigure}
-  {Commercial real estate stress is diverging by bank size}
-  {CRE Delinquency Rate by Bank Size, Percent}
-  {Sources: financial system pipeline.}
-  \includegraphics[width=0.86\linewidth]{../_output/outlook_commercial_real_estate.png}
-\end{outlookfigure}
-\clearpage
-
-
-\section*{Fact-Checking Appendix}
-\addcontentsline{toc}{section}{Fact-Checking Appendix}
+\section*{Verified Claim Audit Appendix}
 \input{fact-check.tex}
-
 \end{document}

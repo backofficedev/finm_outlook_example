@@ -1,8 +1,0 @@
-[[review]]
-asset = "equities_and_vol:claim/vw_vs_ew_dollar"
-target_hash = "sha256:49289a92fc3a62e40e97d542b7e973de3a6b9536ba56e4f8c4019ce00fb6abaf"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:55Z"

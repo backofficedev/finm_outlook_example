@@ -17,18 +17,16 @@ def task_results():
         "actions": [[sys.executable, "src/build_report.py"]],
         "file_dep": ["src/build_report.py", "chartbook.lock"],
         "targets": [
-            "claims/exec_macro_tension.toml",
-            "claims/exec_consumer_squeeze.toml",
-            "claims/exec_housing_fiscal_drag.toml",
-            "claims/exec_equity_concentration.toml",
-            "claims/exec_vol_and_style.toml",
-            "claims/exec_rates_and_curve.toml",
-            "claims/exec_credit_outperformance.toml",
-            "claims/exec_system_plumbing.toml",
-            "tables/key_indicators_dashboard.csv",
-            "_output/key_indicators_dashboard.tex",
-            "_output/outlook_scorecard.html",
-            "_output/outlook_scorecard.png",
+            "claims/exec_macro_and_earnings.toml",
+            "claims/exec_ai_capex_and_rates.toml",
+            "claims/exec_curve_and_plumbing.toml",
+            "claims/exec_2026_outlook_pillar.toml",
+            "notes/executive_summary.md",
+            "notes/part1_real_economy.md",
+            "notes/part2_edgar_fundamentals.md",
+            "notes/part3_rates_and_curve.md",
+            "notes/part4_financial_system.md",
+            "reports/finm_midterm_report.tex",
         ],
     }
 
@@ -36,7 +34,7 @@ def task_results():
 def task_export_tex():
     return {
         "actions": [["chartbook", "export", "tex", "reports/chartbook-values.tex", "--catalog-url", CATALOG_URL]],
-        "file_dep": ["chartbook.toml", "tables/key_indicators_dashboard.csv", "claims/exec_macro_tension.toml"],
+        "file_dep": ["chartbook.toml", "claims/exec_macro_and_earnings.toml", "reports/finm_midterm_report.tex"],
         "targets": ["reports/chartbook-values.tex"],
     }
 
@@ -69,7 +67,7 @@ def task_paper_pdf():
 
     return {
         "actions": [_compile],
-        "file_dep": ["reports/finm_midterm_report.tex", "reports/chartbook-values.tex", "reports/fact-check.tex", "_output/outlook_scorecard.png"],
+        "file_dep": ["reports/finm_midterm_report.tex", "reports/chartbook-values.tex", "reports/fact-check.tex"],
         "targets": ["reports/finm_midterm_report.pdf"],
     }
 
@@ -77,6 +75,6 @@ def task_paper_pdf():
 def task_docs():
     return {
         "actions": [["chartbook", "docs", "build", "./docs", "-f"]],
-        "file_dep": ["chartbook.toml", "notes/executive_summary.md", "_output/outlook_scorecard.html"],
+        "file_dep": ["chartbook.toml", "notes/executive_summary.md", "notes/part2_edgar_fundamentals.md"],
         "targets": ["docs/index.html"],
     }

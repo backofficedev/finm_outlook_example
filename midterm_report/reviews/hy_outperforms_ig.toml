@@ -1,8 +1,0 @@
-[[review]]
-asset = "rates_and_credit:claim/hy_outperforms_ig"
-target_hash = "sha256:f9cbcc185080dae4c6b8d7a46397362562a47712b357bd2482aef26057f771ba"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:59Z"

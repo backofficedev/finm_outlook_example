@@ -1,8 +1,0 @@
-[[review]]
-asset = "equities_and_vol:claim/breadth_lag_check"
-target_hash = "sha256:c800e6d8a943ff27792b8ce334dab566a3fc7cc9ab8d37e6602292d0c241924b"
-scope = "definition"
-reviewer = "jeremy"
-reviewer_type = "human"
-verdict = "approved"
-reviewed_at = "2026-12-14T17:00:50Z"

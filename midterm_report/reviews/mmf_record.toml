@@ -1,8 +1,8 @@
 [[review]]
 asset = "financial_system:claim/mmf_record"
-target_hash = "sha256:8c49736722fbfc273a768e399d935d65522094771b6bd17f1e2239d4cb71eb58"
+target_hash = "sha256:e8117e22cad24ee2ccbca76ce347fd9acecb2b1ae8b37b0d63a838b88ef3d9ab"
 scope = "definition"
 reviewer = "jeremy"
 reviewer_type = "human"
 verdict = "approved"
-reviewed_at = "2026-12-14T17:01:05Z"
+reviewed_at = "2026-12-14T22:42:53Z"

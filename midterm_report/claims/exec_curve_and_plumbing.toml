@@ -1,0 +1,5 @@
+deposits_now = { value = 19.93, unit = "USD:T" }
+large_bank_cre = { value = 1.6, unit = "pct" }
+mmf_now = { value = 8.47, unit = "USD:T" }
+reserves_now = { value = 3.04, unit = "USD:T" }
+slope_now = { value = 25.2, unit = "bps" }

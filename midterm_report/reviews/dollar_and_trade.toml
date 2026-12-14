@@ -1,0 +1,8 @@
+[[review]]
+asset = "real_economy:claim/dollar_and_trade"
+target_hash = "sha256:0e2f0d50c6aa64e40d41aa550a4d3e7df996b585d92b196754cea76c75737825"
+scope = "definition"
+reviewer = "jeremy"
+reviewer_type = "human"
+verdict = "approved"
+reviewed_at = "2026-12-14T22:43:03Z"

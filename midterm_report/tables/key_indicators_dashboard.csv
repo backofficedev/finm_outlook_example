@@ -1,9 +1,0 @@
-domain,metric,value,unit
-real_economy,gdp_trend_10y,2.7,pct
-real_economy,cpi_mid_2026,4.3,pct
-real_economy,unemp_mid_2026,4.1,pct
-equities_and_vol,vw_dollar,1.84,USD
-equities_and_vol,breadth_2026,54.0,pct
-rates_and_credit,target_mid_2026,3.625,pct
-rates_and_credit,cdx_hy_cum,11.7,pct
-financial_system,large_bank_cre,1.94,pct

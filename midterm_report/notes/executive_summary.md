@@ -1,21 +1,20 @@
-# Executive Summary: Summer 2026 Economic & Market Outlook
+# Executive Summary: 2026 Economic & Market Outlook
 
-This briefing synthesizes all **4 domain pipelines** (**Real Economy**, **Equities & Volatility**, **Rates & Credit**, and **Financial System**) and **89 verified claims** across the 27-section Summer 2026 report.
+This briefing synthesizes a **3-tier, 6-pipeline ChartBook network** built entirely on live public-domain data (**FRED**, **SEC EDGAR XBRL**, **Federal Reserve Board GSW & H.15**, **NY Fed Markets API**, and **OFR Short-Term Funding Monitor**).
 
-- **Macro Tension:** Trend GDP stands at [2.7%](cb:real_economy:claim/gdp_trend#trend_10y) with [4.1%](cb:real_economy:claim/unemp_mid26#unemp_mid) unemployment, while headline CPI re-accelerated to [4.3%](cb:real_economy:claim/cpi_reaccel#mid_2026) vs. [2.9%](cb:real_economy:claim/core_cpi_level#core_mid) core.
-- **Consumer & Fiscal:** Real consumption grew [2.5%](cb:real_economy:claim/pce_growth#pce_yoy) vs. [1.7%](cb:real_economy:claim/income_saving#dpi_yoy) income, 30Y mortgages held at [6.6%](cb:real_economy:claim/mortgage_level#mtg_30y), and federal interest reached [3.8%](cb:real_economy:claim/interest_gdp_now#int_gdp_2026) of GDP.
-- **Equities & Vol:** Value-weighted $1 grew to [$1.84](cb:equities_and_vol:claim/vw_vs_ew_dollar#vw_dollar) vs. [$1.34](cb:equities_and_vol:claim/vw_vs_ew_dollar#ew_dollar) equal-weighted on [54.0%](cb:equities_and_vol:claim/breadth_level#breadth_2026) breadth, while median VIX stayed near [17.4](cb:equities_and_vol:claim/vix_baseline#vix_median).
-- **Rates & Credit:** Fed cuts to [3.63%](cb:rates_and_credit:claim/policy_stepdown#target_mid) left SOFR at [-2.0 bps](cb:rates_and_credit:claim/sofr_inside_band#sofr_spread) and lifted the 10y-2y curve to [+60 bps](cb:rates_and_credit:claim/curve_uninversion#slope_mid), while CDX HY gained [11.7%](cb:rates_and_credit:claim/cdx_hy_vs_ig#cdx_hy).
-- **Financial System:** Reserves stabilized at [$3.0T](cb:financial_system:claim/reserves_floor#reserves_now) and deposits healed to [$17.2T](cb:financial_system:claim/deposit_recovery#deposits_now), while large-bank CRE delinquencies rose to [1.94%](cb:financial_system:claim/large_bank_cre_rate#large_bank_cre).
+- **Real Economy (FRED):** Real GDP averaged [2.8%](cb:real_economy:claim/gdp_trend#trend_10y) over the past decade ([4.3%](cb:real_economy:claim/gdp_trend#gdp_latest) latest), while headline CPI stands at [3.7%](cb:real_economy:claim/cpi_headline#cpi_now) vs. [2.9%](cb:real_economy:claim/cpi_core_energy#core_now) core, unemployment is [4.0%](cb:real_economy:claim/unemp_level#unemp_now), and federal interest outlays reached [4.0%](cb:real_economy:claim/federal_interest#int_gdp_now) of GDP.
+- **Corporate Fundamentals (SEC EDGAR):** Across 10-K filings, six mega-cap tech leaders generated [$2234.6B](cb:edgar_fundamentals:claim/megacap_revenue_now#mega_rev_now) in revenue and [$604.2B](cb:edgar_fundamentals:claim/megacap_net_income#mega_ni_now) in net income with a [24.2 pp](cb:edgar_fundamentals:claim/margin_concentration_gap#margin_gap_pp) operating margin lead over broad bellwethers, while hyperscaler CapEx scaled [5.15](cb:edgar_fundamentals:claim/hyperscaler_capex_surge#hc_mult)x to [$357.5B](cb:edgar_fundamentals:claim/hyperscaler_capex_now#hc_capex_now).
+- **Rates & Yield Curve (Fed & NY Fed):** With the FOMC target midpoint at [4.12%](cb:rates_and_curve:claim/policy_target#target_mid), SOFR prints at [4.13%](cb:rates_and_curve:claim/sofr_effr_rates#sofr_now), the 10Y–2Y GSW slope sits at [+25.2 bps](cb:rates_and_curve:claim/slope_10y2y#slope_now), and 10Y TIPS real yields hold at [2.79%](cb:rates_and_curve:claim/tips_real_yield#tips_10y).
+- **Financial System (OFR & Fed):** Fed assets sit at [$6.74T](cb:financial_system:claim/qt_runoff#assets_now) and bank reserves at [$3.04T](cb:financial_system:claim/reserves_floor#reserves_now), OFR reports [$8.47T](cb:financial_system:claim/mmf_record#mmf_now) in money market funds as ON RRP drained to [$0.0T](cb:financial_system:claim/mmf_record#rrp_now), commercial bank deposits stand at [$19.93T](cb:financial_system:claim/deposit_recovery#deposits_now), and top-100 bank CRE delinquencies are [1.6%](cb:financial_system:claim/large_bank_cre_rate#large_bank_cre).
 
-![Mid-Year 2026 Key Indicators Dashboard](cb:table/key_indicators_dashboard)
+![Cross-Domain Public-Data Dashboard](cb:macro_market_synthesis:table/cross_domain_dashboard)
 
-![Summer 2026 Cross-Domain Scorecard](cb:chart/outlook_scorecard)
+![Cross-Domain 2026 Scorecard](cb:macro_market_synthesis:chart/cross_domain_scorecard)
 
-![Trend growth meets 4.3% headline inflation](cb:claim/exec_macro_tension)
+![2026 Outlook: Resilient growth, AI CapEx concentration, and ample bank liquidity](cb:claim/exec_2026_outlook_pillar)
 
-## Full Report Sections (Embedded Tables, Claims & Charts)
-- [Part 01: The Real Economy (Sections 1–10)](cb:note/part1_real_economy)
-- [Part 02: Equities & Volatility (Sections 11–14, 20, 23)](cb:note/part2_equities_and_vol)
-- [Part 03: Rates & Credit (Sections 15–19, 21–22)](cb:note/part3_rates_and_credit)
-- [Part 04: The Financial System (Sections 24–27)](cb:note/part4_financial_system)
+## Full Report Sections
+- [Part 01: The Real Economy (FRED)](cb:note/part1_real_economy)
+- [Part 02: Corporate Fundamentals (SEC EDGAR)](cb:note/part2_edgar_fundamentals)
+- [Part 03: Rates & Yield Curve (Fed & NY Fed)](cb:note/part3_rates_and_curve)
+- [Part 04: The Financial System (OFR & Fed)](cb:note/part4_financial_system)
